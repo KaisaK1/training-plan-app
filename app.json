@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "training-plan-app",
+    "slug": "training-plan-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "trainingplanapp",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "icon": "./assets/expo.icon"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "server"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
