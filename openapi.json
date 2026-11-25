@@ -35,10 +35,33 @@
         }
       }
     },
+    "/api/strength/plans": {
+      "get": {
+        "tags": [
+          "Strength"
+        ],
+        "operationId": "getStrengthPlans",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StrengthPlanResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/activities/weekly-summary/{weekStart}": {
       "get": {
         "tags": [
-          "Activities"
+          "Activity"
         ],
         "operationId": "getActivitiesSummary",
         "parameters": [
@@ -69,7 +92,7 @@
     "/api/activities/historic-progress": {
       "get": {
         "tags": [
-          "Activities"
+          "Activity"
         ],
         "operationId": "getHistoricProgress",
         "responses": {
@@ -92,6 +115,95 @@
   },
   "components": {
     "schemas": {
+      "ExerciseResponse": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "muscleGroup": {
+            "type": "string"
+          },
+          "equipment": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "externalId"
+        ]
+      },
+      "StrengthPlanExerciseResponse": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "position": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "targetSets": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "targetReps": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "targetWeightKg": {
+            "type": "number"
+          },
+          "exercise": {
+            "$ref": "#/components/schemas/ExerciseResponse"
+          }
+        },
+        "required": [
+          "externalId"
+        ]
+      },
+      "StrengthPlanResponse": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "MANUAL",
+              "AI"
+            ]
+          },
+          "exercises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StrengthPlanExerciseResponse"
+            }
+          }
+        },
+        "required": [
+          "externalId",
+          "name"
+        ]
+      },
       "WeeklySummaryResponse": {
         "type": "object",
         "properties": {

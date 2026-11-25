@@ -10,20 +10,20 @@ import {ProgressChart, Navigator, HeartRateZones, SportList} from '@/components'
 import {Colors} from '@/constants';
 import {formatDate, formatDuration, getMonday, prettifySport} from '@/utils';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import {ActivitiesService, HistoricProgressResponse, WeeklySummaryResponse} from '@/client';
+import {ActivityService, HistoricProgressResponse, WeeklySummaryResponse} from '@/client';
 import {useFetch} from "@/hooks";
 
 export default function DashboardScreen() {
     const [weekStart, setWeekStart] = useState(() => formatDate(getMonday(new Date())));
     const currentWeekStart = formatDate(getMonday(new Date()));
 
-    const {data: historicProgress} = useFetch<HistoricProgressResponse[]>(() => ActivitiesService.getHistoricProgress());
+    const {data: historicProgress} = useFetch<HistoricProgressResponse[]>(() => ActivityService.getHistoricProgress());
     const {
         data: stats,
         loading,
         error,
         refetch,
-    } = useFetch<WeeklySummaryResponse>(() => ActivitiesService.getActivitiesSummary(weekStart),
+    } = useFetch<WeeklySummaryResponse>(() => ActivityService.getActivitiesSummary(weekStart),
         {
             key: weekStart,
         });

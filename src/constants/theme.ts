@@ -20,4 +20,9 @@ export const Colors = {
     threshold: '#E8782B',
     maximum: '#B3261E',
     noZone: '#9CA3AF',
+    card: '#FBFAF7',
+    border: '#DAD8D0',
+    borderDark: '#9A9890',
+    badgeBackground: '#DDEBD8',
+    badgeText: '#2F6B3A',
 } as const;
