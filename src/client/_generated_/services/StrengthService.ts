@@ -3,10 +3,114 @@
 /* tslint:disable */
 /* eslint-disable */
 import type { StrengthPlanResponse } from '../models/StrengthPlanResponse';
+import type { StrengthSessionResponse } from '../models/StrengthSessionResponse';
+import type { StrengthSessionSetResponse } from '../models/StrengthSessionSetResponse';
+import type { UpdateStrengthSetRequest } from '../models/UpdateStrengthSetRequest';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import { OpenAPI } from '../core/OpenAPI';
 import { request as __request } from '../core/request';
 export class StrengthService {
+    /**
+     * @param strengthPlanExternalId
+     * @returns StrengthSessionResponse OK
+     * @throws ApiError
+     */
+    public static startStrengthSession(
+        strengthPlanExternalId: string,
+    ): CancelablePromise<StrengthSessionResponse> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/strength/session/{strengthPlanExternalId}/start',
+            path: {
+                strengthPlanExternalId: strengthPlanExternalId,
+            },
+        });
+    }
+    /**
+     * @param sessionExternalId
+     * @param exerciseExternalId
+     * @returns StrengthSessionSetResponse OK
+     * @throws ApiError
+     */
+    public static addSet(
+        sessionExternalId: string,
+        exerciseExternalId: string,
+    ): CancelablePromise<StrengthSessionSetResponse> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/strength/session/{sessionExternalId}/exercises/{exerciseExternalId}/sets',
+            path: {
+                sessionExternalId: sessionExternalId,
+                exerciseExternalId: exerciseExternalId,
+            },
+        });
+    }
+    /**
+     * @param sessionExternalId
+     * @returns StrengthSessionResponse OK
+     * @throws ApiError
+     */
+    public static finishStrengthSession(
+        sessionExternalId: string,
+    ): CancelablePromise<StrengthSessionResponse> {
+        return __request(OpenAPI, {
+            method: 'PATCH',
+            url: '/api/strength/session/{sessionExternalId}/finish',
+            path: {
+                sessionExternalId: sessionExternalId,
+            },
+        });
+    }
+    /**
+     * @param setExternalId
+     * @returns any OK
+     * @throws ApiError
+     */
+    public static removeSet(setExternalId: string): CancelablePromise<any> {
+        return __request(OpenAPI, {
+            method: 'DELETE',
+            url: '/api/strength/session/sets/{setExternalId}',
+            path: {
+                setExternalId: setExternalId,
+            },
+        });
+    }
+    /**
+     * @param setExternalId
+     * @param requestBody
+     * @returns StrengthSessionSetResponse OK
+     * @throws ApiError
+     */
+    public static updateSet(
+        setExternalId: string,
+        requestBody: UpdateStrengthSetRequest,
+    ): CancelablePromise<StrengthSessionSetResponse> {
+        return __request(OpenAPI, {
+            method: 'PATCH',
+            url: '/api/strength/session/sets/{setExternalId}',
+            path: {
+                setExternalId: setExternalId,
+            },
+            body: requestBody,
+            mediaType: 'application/json',
+        });
+    }
+    /**
+     * @param sessionExternalId
+     * @returns StrengthSessionResponse OK
+     * @throws ApiError
+     */
+    public static getStrengthSession(
+        sessionExternalId: string,
+    ): CancelablePromise<StrengthSessionResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/strength/session/{sessionExternalId}',
+            path: {
+                sessionExternalId: sessionExternalId,
+            },
+        });
+    }
     /**
      * @returns StrengthPlanResponse OK
      * @throws ApiError

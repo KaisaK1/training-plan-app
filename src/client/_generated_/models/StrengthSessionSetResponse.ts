@@ -2,10 +2,10 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-export type ExerciseResponse = {
+export type StrengthSessionSetResponse = {
     externalId: string;
-    name?: string;
-    muscleGroup?: string;
-    equipment?: string;
-    description?: string;
+    setNumber?: number;
+    weightKg?: number;
+    reps?: number;
+    completed?: boolean;
 };

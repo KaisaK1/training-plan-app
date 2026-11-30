@@ -2,9 +2,28 @@ import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
 import { StrengthPlanResponse, StrengthService} from "@/client";
 import {useFetch} from "@/hooks";
 import {Colors} from "@/constants";
+import {useRouter} from "expo-router";
 
 export default function StrengthScreen() {
+    const router = useRouter();
+
     const {data: plans} = useFetch<StrengthPlanResponse[]>(() => StrengthService.getStrengthPlans());
+
+    const handleStartSession = async (plan: StrengthPlanResponse) => {
+        try {
+            const session = await StrengthService.startStrengthSession(plan.externalId);
+
+            router.push({
+                pathname: "/(tabs)/strength/[externalId]",
+                params: {
+                    externalId: session.externalId,
+                },
+            });
+
+        } catch (error) {
+            console.error("Failed to start strength session:", error);
+        }
+    };
 
     return (
         <ScrollView
@@ -25,12 +44,12 @@ export default function StrengthScreen() {
                                     <Text style={styles.planName}>{p.name}</Text>
                                 </View>
                                 <Text style={styles.planMeta}>
-                                    {p.exercises?.length} exercises
+                                    {p.exercisesCount} exercises
                                 </Text>
                             </View>
                             <Pressable
                                 style={styles.startButton}
-                                onPress={() => {}}
+                                onPress={() => handleStartSession(p)}
                                 accessibilityRole="button"
                                 accessibilityLabel={`Start ${p.name}`}
                             >

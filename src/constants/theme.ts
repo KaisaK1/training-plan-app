@@ -25,4 +25,5 @@ export const Colors = {
     borderDark: '#9A9890',
     badgeBackground: '#DDEBD8',
     badgeText: '#2F6B3A',
+    alert: '#B04444',
 } as const;

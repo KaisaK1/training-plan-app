@@ -7,10 +7,12 @@ export { CancelablePromise, CancelError } from './core/CancelablePromise';
 export { OpenAPI } from './core/OpenAPI';
 export type { OpenAPIConfig } from './core/OpenAPI';
 
-export type { ExerciseResponse } from './models/ExerciseResponse';
 export type { HistoricProgressResponse } from './models/HistoricProgressResponse';
-export type { StrengthPlanExerciseResponse } from './models/StrengthPlanExerciseResponse';
-export { StrengthPlanResponse } from './models/StrengthPlanResponse';
+export type { StrengthPlanResponse } from './models/StrengthPlanResponse';
+export type { StrengthSessionExerciseResponse } from './models/StrengthSessionExerciseResponse';
+export { StrengthSessionResponse } from './models/StrengthSessionResponse';
+export type { StrengthSessionSetResponse } from './models/StrengthSessionSetResponse';
+export type { UpdateStrengthSetRequest } from './models/UpdateStrengthSetRequest';
 export type { WeeklySummaryResponse } from './models/WeeklySummaryResponse';
 
 export { ActivityService } from './services/ActivityService';
