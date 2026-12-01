@@ -11,7 +11,7 @@
     }
   ],
   "paths": {
-    "/api/strength/session/{strengthPlanExternalId}/start": {
+    "/api/strength-sessions/{strengthPlanExternalId}/start": {
       "post": {
         "tags": [
           "Strength"
@@ -42,7 +42,7 @@
         }
       }
     },
-    "/api/strength/session/{sessionExternalId}/exercises/{exerciseExternalId}/sets": {
+    "/api/strength-sessions/{sessionExternalId}/exercises/{exerciseExternalId}/sets": {
       "post": {
         "tags": [
           "Strength"
@@ -106,7 +106,7 @@
         }
       }
     },
-    "/api/strength/session/{sessionExternalId}/finish": {
+    "/api/strength-sessions/{sessionExternalId}/finish": {
       "patch": {
         "tags": [
           "Strength"
@@ -137,7 +137,7 @@
         }
       }
     },
-    "/api/strength/session/sets/{setExternalId}": {
+    "/api/strength-sessions/sets/{setExternalId}": {
       "delete": {
         "tags": [
           "Strength"
@@ -200,7 +200,7 @@
         }
       }
     },
-    "/api/strength/session/{sessionExternalId}": {
+    "/api/strength-sessions/{sessionExternalId}": {
       "get": {
         "tags": [
           "Strength"
@@ -231,7 +231,7 @@
         }
       }
     },
-    "/api/strength/plans": {
+    "/api/strength-plans": {
       "get": {
         "tags": [
           "Strength"
@@ -382,7 +382,8 @@
         "required": [
           "exerciseExternalId",
           "exerciseName",
-          "externalId"
+          "externalId",
+          "position"
         ]
       },
       "StrengthSessionResponse": {
@@ -453,7 +454,11 @@
           }
         },
         "required": [
-          "externalId"
+          "completed",
+          "externalId",
+          "reps",
+          "setNumber",
+          "weightKg"
         ]
       },
       "UpdateStrengthSetRequest": {
@@ -536,7 +541,7 @@
           "name": {
             "type": "string"
           },
-          "duration": {
+          "movingTime": {
             "type": "number"
           },
           "avgHeartRate": {
@@ -588,7 +593,6 @@
           }
         },
         "required": [
-          "duration",
           "garminActivityId",
           "startTime"
         ]

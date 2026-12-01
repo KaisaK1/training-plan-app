@@ -55,7 +55,10 @@ export default function CalendarView({
         return new Date(y, m - 1, d);
     }, [selectedKey]);
 
-    const selectedTotal = selectedActivities.reduce((s, a) => s + a.duration, 0);
+    const selectedTotal = selectedActivities.reduce(
+        (s, a) => s + (a.movingTime ?? 0),
+        0
+    );
 
     return (
         <>
@@ -184,14 +187,14 @@ export default function CalendarView({
                                 style={styles.activityCard}
                                 onPress={() => onOpenActivity(a.garminActivityId)}
                                 accessibilityRole="button"
-                                accessibilityLabel={`${a.name}, ${formatDuration(a.duration)}. Open details`}
+                                accessibilityLabel={`${a.name}, ${formatDuration(a.movingTime)}. Open details`}
                             >
                                 <View style={[styles.activityBar, { backgroundColor: Sports[a.activityType ?? "OTHER"].color }]} />
                                 <View style={{ flex: 1 }}>
                                     <Text style={styles.activityTitle}>{a.name}</Text>
                                 </View>
                                 <View style={{ alignItems: 'flex-end' }}>
-                                    <Text style={styles.activityDuration}>{formatDuration(a.duration)}</Text>
+                                    <Text style={styles.activityDuration}>{formatDuration(a.movingTime)}</Text>
                                     {a.avgHeartRate != null && <Text style={styles.activityHr}>{a.avgHeartRate} bpm</Text>}
                                 </View>
                             </Pressable>

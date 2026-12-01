@@ -7,6 +7,6 @@ export type StrengthSessionExerciseResponse = {
     externalId: string;
     exerciseExternalId: string;
     exerciseName: string;
-    position?: number;
+    position: number;
     sets?: Array<StrengthSessionSetResponse>;
 };

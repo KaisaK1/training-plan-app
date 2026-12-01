@@ -151,7 +151,7 @@ export default function ActivitySheet({visible, activity, onClose}: ActivityShee
                             </View>
 
                             <View style={styles.statRow}>
-                                <Stat label="Duration" value={formatDuration(activity.duration)} />
+                                <Stat label="Duration" value={formatDuration(activity.movingTime)} />
                                 {activity.distance != null && activity.distance > 0 && (
                                     <Stat
                                         label="Distance"

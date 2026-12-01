@@ -7,7 +7,7 @@ export type ActivityResponse = {
     garminActivityId: string;
     activityType?: ActivityResponse.activityType;
     name?: string;
-    duration: number;
+    movingTime?: number;
     avgHeartRate?: number;
     maxHeartRate?: number;
     avgPower?: number;

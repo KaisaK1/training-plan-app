@@ -20,7 +20,7 @@ export class StrengthService {
     ): CancelablePromise<StrengthSessionResponse> {
         return __request(OpenAPI, {
             method: 'POST',
-            url: '/api/strength/session/{strengthPlanExternalId}/start',
+            url: '/api/strength-sessions/{strengthPlanExternalId}/start',
             path: {
                 strengthPlanExternalId: strengthPlanExternalId,
             },
@@ -38,7 +38,7 @@ export class StrengthService {
     ): CancelablePromise<StrengthSessionSetResponse> {
         return __request(OpenAPI, {
             method: 'POST',
-            url: '/api/strength/session/{sessionExternalId}/exercises/{exerciseExternalId}/sets',
+            url: '/api/strength-sessions/{sessionExternalId}/exercises/{exerciseExternalId}/sets',
             path: {
                 sessionExternalId: sessionExternalId,
                 exerciseExternalId: exerciseExternalId,
@@ -55,7 +55,7 @@ export class StrengthService {
     ): CancelablePromise<StrengthSessionResponse> {
         return __request(OpenAPI, {
             method: 'PATCH',
-            url: '/api/strength/session/{sessionExternalId}/finish',
+            url: '/api/strength-sessions/{sessionExternalId}/finish',
             path: {
                 sessionExternalId: sessionExternalId,
             },
@@ -69,7 +69,7 @@ export class StrengthService {
     public static removeSet(setExternalId: string): CancelablePromise<any> {
         return __request(OpenAPI, {
             method: 'DELETE',
-            url: '/api/strength/session/sets/{setExternalId}',
+            url: '/api/strength-sessions/sets/{setExternalId}',
             path: {
                 setExternalId: setExternalId,
             },
@@ -87,7 +87,7 @@ export class StrengthService {
     ): CancelablePromise<StrengthSessionSetResponse> {
         return __request(OpenAPI, {
             method: 'PATCH',
-            url: '/api/strength/session/sets/{setExternalId}',
+            url: '/api/strength-sessions/sets/{setExternalId}',
             path: {
                 setExternalId: setExternalId,
             },
@@ -105,7 +105,7 @@ export class StrengthService {
     ): CancelablePromise<StrengthSessionResponse> {
         return __request(OpenAPI, {
             method: 'GET',
-            url: '/api/strength/session/{sessionExternalId}',
+            url: '/api/strength-sessions/{sessionExternalId}',
             path: {
                 sessionExternalId: sessionExternalId,
             },
@@ -120,7 +120,7 @@ export class StrengthService {
     > {
         return __request(OpenAPI, {
             method: 'GET',
-            url: '/api/strength/plans',
+            url: '/api/strength-plans',
         });
     }
 }

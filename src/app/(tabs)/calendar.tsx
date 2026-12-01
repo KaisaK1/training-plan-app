@@ -15,14 +15,8 @@ export default function CalendarScreen() {
     const from = new Date(month.getFullYear(), month.getMonth(), 1);
     const to = new Date(month.getFullYear(), month.getMonth() + 1, 0, 23, 59, 59);
 
-    const toLocalDateTimeString = (date: Date) => {
-        const pad = (n: number) => String(n).padStart(2, '0');
-
-        return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
-    };
-
     const { data: activities } = useFetch<ActivityResponse[]>(
-        () => ActivityService.getActivitiesForTimeRange(toLocalDateTimeString(from), toLocalDateTimeString(to)),
+        () => ActivityService.getActivitiesForTimeRange(from.toISOString(), to.toISOString()),
         {
             key: from.toString()
         }
