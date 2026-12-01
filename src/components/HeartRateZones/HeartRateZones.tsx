@@ -1,24 +1,14 @@
 import { View, Text } from 'react-native';
 import { formatDuration } from '@/utils';
 import { styles } from './HeartRateZones.styles';
-import {Colors} from "@/constants";
+import { HrZones } from "@/constants";
 
 interface HeartRateZonesProps {
     zoneSeconds: number[];
 }
 
-type ZoneId = 'Z1' | 'Z2' | 'Z3' | 'Z4' | 'Z5' | 'Z0';
-
 export default function HeartRateZones({zoneSeconds}: HeartRateZonesProps) {
-    const zones: { id: ZoneId; label: string; color: string }[] = [
-        { id: 'Z1', label: 'Recovery', color: Colors.recovery },
-        { id: 'Z2', label: 'Endurance', color: Colors.endurance },
-        { id: 'Z3', label: 'Tempo', color: Colors.tempo },
-        { id: 'Z4', label: 'Threshold', color: Colors.threshold },
-        { id: 'Z5', label: 'Maximum', color: Colors.maximum },
-        {id: 'Z0', label: 'No Zone', color: Colors.noZone },
-    ];
-    const displayZones = [zones[5], ...zones.slice(0, 5)];
+    const displayZones = [HrZones[5], ...HrZones.slice(0, 5)];
 
     const totalZone = zoneSeconds.reduce((sum, seconds) => sum + seconds, 0);
 

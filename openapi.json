@@ -285,6 +285,49 @@
         }
       }
     },
+    "/api/activities/start/{start}/end/{end}": {
+      "get": {
+        "tags": [
+          "Activity"
+        ],
+        "operationId": "getActivitiesForTimeRange",
+        "parameters": [
+          {
+            "name": "start",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "end",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ActivityResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/activities/historic-progress": {
       "get": {
         "tags": [
@@ -470,6 +513,85 @@
             }
           }
         }
+      },
+      "ActivityResponse": {
+        "type": "object",
+        "properties": {
+          "garminActivityId": {
+            "type": "string"
+          },
+          "activityType": {
+            "type": "string",
+            "enum": [
+              "RUNNING",
+              "CYCLING",
+              "STRENGTH_TRAINING",
+              "WALKING",
+              "HIKING",
+              "XC_SKIING",
+              "SWIMMING",
+              "OTHER"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "avgHeartRate": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxHeartRate": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "avgPower": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "avgSpeed": {
+            "type": "number"
+          },
+          "distance": {
+            "type": "number",
+            "format": "double"
+          },
+          "secondsInHrZone": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "secondsInPwrZone": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "exercises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StrengthSessionExerciseResponse"
+            }
+          }
+        },
+        "required": [
+          "duration",
+          "garminActivityId",
+          "startTime"
+        ]
       },
       "HistoricProgressResponse": {
         "type": "object",

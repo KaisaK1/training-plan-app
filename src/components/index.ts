@@ -6,3 +6,5 @@ export * from './HeartRateZones';
 export * from './SportList';
 export * from './ExerciseCard';
 export * from './SetRowView';
+export * from './ActivitySheet';
+export * from './Calendar';

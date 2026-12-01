@@ -38,3 +38,8 @@ export const getMonday = (date: Date) => {
 
     return monday;
 };
+
+export const pad = (n: number) => n.toString().padStart(2, '0');
+
+export const dateKey = (d: Date) =>
+    `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;

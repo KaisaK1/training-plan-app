@@ -18,6 +18,11 @@ export default function Tabs() {
             <NativeTabs.Trigger.Icon sf="figure.run"/>
         </NativeTabs.Trigger>
 
+        <NativeTabs.Trigger name="calendar">
+            <NativeTabs.Trigger.Label>Calendar</NativeTabs.Trigger.Label>
+            <NativeTabs.Trigger.Icon sf="calendar"/>
+        </NativeTabs.Trigger>
+
         <NativeTabs.Trigger name="strength">
             <NativeTabs.Trigger.Label>Strength</NativeTabs.Trigger.Label>
             <NativeTabs.Trigger.Icon sf="dumbbell.fill"/>
