@@ -1,1 +1,1 @@
-export { default as HeartRateZones } from './HeartRateZones';
+export { default as HeartRateZones } from "./HeartRateZones";

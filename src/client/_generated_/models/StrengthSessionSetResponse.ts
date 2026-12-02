@@ -3,9 +3,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export type StrengthSessionSetResponse = {
-    externalId: string;
-    setNumber: number;
-    weightKg: number;
-    reps: number;
-    completed: boolean;
+  externalId: string;
+  setNumber: number;
+  weightKg: number;
+  reps: number;
+  completed: boolean;
 };

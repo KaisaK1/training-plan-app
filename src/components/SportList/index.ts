@@ -1,1 +1,1 @@
-export { default as SportList } from './SportList';
+export { default as SportList } from "./SportList";

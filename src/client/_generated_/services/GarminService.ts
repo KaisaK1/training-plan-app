@@ -2,22 +2,22 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { CancelablePromise } from '../core/CancelablePromise';
-import { OpenAPI } from '../core/OpenAPI';
-import { request as __request } from '../core/request';
+import type { CancelablePromise } from "../core/CancelablePromise";
+import { OpenAPI } from "../core/OpenAPI";
+import { request as __request } from "../core/request";
 export class GarminService {
-    /**
-     * @param from
-     * @returns any OK
-     * @throws ApiError
-     */
-    public static syncGarminData(from?: string): CancelablePromise<any> {
-        return __request(OpenAPI, {
-            method: 'POST',
-            url: '/api/garmin/sync',
-            query: {
-                from: from,
-            },
-        });
-    }
+  /**
+   * @param from
+   * @returns any OK
+   * @throws ApiError
+   */
+  public static syncGarminData(from?: string): CancelablePromise<any> {
+    return __request(OpenAPI, {
+      method: "POST",
+      url: "/api/garmin/sync",
+      query: {
+        from: from,
+      },
+    });
+  }
 }

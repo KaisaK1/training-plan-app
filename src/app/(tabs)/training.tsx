@@ -1,5 +1,5 @@
-import {Screen} from '@/components';
+import { Screen } from "@/components";
 
 export default function TrainingScreen() {
-    return <Screen/>;
+  return <Screen />;
 }

@@ -42,7 +42,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "npx eslint",
-    "prettier": "prettier --write \"src/**/*.{ts,js,css,html}\"",
+    "prettier": "prettier --write .",
     "fetch:openapi": "node ./scripts/fetch-openapi-spec.mjs",
     "generate:openapi": "openapi --input ./openapi.json --output src/client/_generated_ --client fetch",
     "sync:openapi": "npm run fetch:openapi && npm run generate:openapi && npm run prettier"

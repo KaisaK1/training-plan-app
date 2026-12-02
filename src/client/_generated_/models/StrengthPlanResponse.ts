@@ -3,7 +3,8 @@
 /* tslint:disable */
 /* eslint-disable */
 export type StrengthPlanResponse = {
-    externalId: string;
-    name: string;
-    exercisesCount?: number;
+  externalId: string;
+  name: string;
+  exercisesCount?: number;
+  active: boolean;
 };

@@ -1,5 +1,5 @@
-import {Screen} from '@/components';
+import { Screen } from "@/components";
 
 export default function ProfileScreen() {
-    return <Screen/>;
+  return <Screen />;
 }

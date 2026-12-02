@@ -2,11 +2,11 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { StrengthSessionSetResponse } from './StrengthSessionSetResponse';
+import type { StrengthSessionSetResponse } from "./StrengthSessionSetResponse";
 export type StrengthSessionExerciseResponse = {
-    externalId: string;
-    exerciseExternalId: string;
-    exerciseName: string;
-    position: number;
-    sets?: Array<StrengthSessionSetResponse>;
+  externalId: string;
+  exerciseExternalId: string;
+  exerciseName: string;
+  position: number;
+  sets?: Array<StrengthSessionSetResponse>;
 };

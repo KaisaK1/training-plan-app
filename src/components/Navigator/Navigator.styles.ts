@@ -1,35 +1,35 @@
-import { StyleSheet } from 'react-native';
-import { Colors } from '@/constants';
+import { StyleSheet } from "react-native";
+import { Colors } from "@/constants";
 
 export const styles = StyleSheet.create({
-    container: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        width: '100%',
-    },
+  container: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    width: "100%",
+  },
 
-    arrow: {
-        width: 36,
-        height: 36,
-        borderRadius: 18,
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: Colors.track,
-    },
+  arrow: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: Colors.track,
+  },
 
-    arrowText: {
-        fontSize: 26,
-        lineHeight: 30,
-        color: Colors.ink,
-    },
+  arrowText: {
+    fontSize: 26,
+    lineHeight: 30,
+    color: Colors.ink,
+  },
 
-    disabledArrow: {
-        opacity: 0.3,
-    },
+  disabledArrow: {
+    opacity: 0.3,
+  },
 
-    range: {
-        fontSize: 14,
-        color: Colors.textSecondary,
-    },
+  range: {
+    fontSize: 14,
+    color: Colors.textSecondary,
+  },
 });

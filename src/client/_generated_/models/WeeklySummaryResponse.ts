@@ -3,7 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export type WeeklySummaryResponse = {
-    weekStart?: string;
-    secondsInHrZone?: Array<number>;
-    secondsByType?: Record<string, number>;
+  weekStart?: string;
+  secondsInHrZone?: Array<number>;
+  secondsByType?: Record<string, number>;
 };

@@ -3,7 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export type UpdateStrengthSetRequest = {
-    weightKg?: number;
-    reps?: number;
-    completed?: boolean;
+  weightKg?: number;
+  reps?: number;
+  completed?: boolean;
 };

@@ -3,6 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 export type HistoricProgressResponse = {
-    weekStart?: string;
-    totalTrainingSeconds?: number;
+  weekStart?: string;
+  totalTrainingSeconds?: number;
 };
