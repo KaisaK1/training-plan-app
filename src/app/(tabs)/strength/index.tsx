@@ -1,4 +1,13 @@
-import { View, Text, ScrollView, Pressable, StyleSheet } from "react-native";
+import { useState } from "react";
+import {
+  View,
+  Text,
+  ScrollView,
+  Pressable,
+  StyleSheet,
+  Alert,
+} from "react-native";
+import Swipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import {
   StrengthPlanResponse,
   StrengthPlanService,
@@ -11,9 +20,13 @@ import { useRouter } from "expo-router";
 export default function StrengthScreen() {
   const router = useRouter();
 
-  const { data: plans } = useFetch<StrengthPlanResponse[]>(() =>
+  const { data: plans, refetch } = useFetch<StrengthPlanResponse[]>(() =>
     StrengthPlanService.getStrengthPlans(),
   );
+
+  const activePlans = plans?.filter((p) => p.active);
+
+  const [loadingId, setLoadingId] = useState<string | null>(null);
 
   const handleStartSession = async (plan: StrengthPlanResponse) => {
     try {
@@ -23,78 +36,137 @@ export default function StrengthScreen() {
 
       router.push({
         pathname: "/(tabs)/strength/[externalId]",
-        params: {
-          externalId: session.externalId,
-        },
+        params: { externalId: session.externalId },
       });
     } catch (error) {
-      console.error("Failed to start strength session:", error);
+      console.error("Failed to start session:", error);
+      Alert.alert("Error", "Could not start workout.");
     }
   };
 
+  const handleEdit = (plan: StrengthPlanResponse) => {
+    router.push({
+      pathname: "/(tabs)/strength/create-plan",
+      params: {
+        externalId: plan.externalId,
+      },
+    });
+  };
+
+  const handleDeactivate = (plan: StrengthPlanResponse) => {
+    Alert.alert(
+      "Deactivate plan?",
+      `Are you sure you want to deactivate "${plan.name}"? You can reactivate it later.`,
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Deactivate",
+          style: "destructive",
+          onPress: async () => {
+            try {
+              setLoadingId(plan.externalId);
+
+              await StrengthPlanService.deactivateStrengthPlan(plan.externalId);
+
+              await refetch();
+            } catch (error) {
+              Alert.alert("Error", "Could not deactivate plan.");
+            } finally {
+              setLoadingId(null);
+            }
+          },
+        },
+      ],
+    );
+  };
+
+  const renderRightActions = (plan: StrengthPlanResponse) => (
+    <View style={styles.actions}>
+      <Pressable
+        style={styles.editAction}
+        onPress={() => handleEdit(plan)}
+        accessibilityRole="button"
+      >
+        <Text style={styles.actionText}>Edit</Text>
+      </Pressable>
+
+      <Pressable
+        style={styles.deactivateAction}
+        disabled={loadingId === plan.externalId}
+        onPress={() => handleDeactivate(plan)}
+        accessibilityRole="button"
+      >
+        <Text style={styles.actionText}>
+          {loadingId === plan.externalId ? "..." : "Deactivate"}
+        </Text>
+      </Pressable>
+    </View>
+  );
+
   return (
-    <ScrollView
-      style={styles.screen}
-      contentContainerStyle={styles.content}
-      contentInsetAdjustmentBehavior="automatic"
-    >
-      <Text style={styles.title} accessibilityRole="header">
-        Workout plans
-      </Text>
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      <Text style={styles.title}>Workout plans</Text>
 
       <View style={styles.planList}>
-        {plans?.map((p) => {
-          return (
-            <View key={p.externalId} style={styles.plan}>
+        {activePlans?.map((plan) => (
+          <Swipeable
+            key={plan.externalId}
+            renderRightActions={() => renderRightActions(plan)}
+            overshootRight={false}
+            rightThreshold={40}
+          >
+            <View style={styles.plan}>
               <View style={{ flex: 1 }}>
-                <View style={styles.planNameRow}>
-                  <Text style={styles.planName}>{p.name}</Text>
-                </View>
+                <Text style={styles.planName}>{plan.name}</Text>
                 <Text style={styles.planMeta}>
-                  {p.exercisesCount} exercises
+                  {plan.exercises?.length} exercises
                 </Text>
               </View>
+
               <Pressable
                 style={styles.startButton}
-                onPress={() => handleStartSession(p)}
+                onPress={() => handleStartSession(plan)}
                 accessibilityRole="button"
-                accessibilityLabel={`Start ${p.name}`}
+                accessibilityLabel={`Start ${plan.name}`}
               >
                 <Text style={styles.startButtonText}>Start</Text>
               </Pressable>
             </View>
-          );
-        })}
+          </Swipeable>
+        ))}
       </View>
 
       <Pressable
         style={styles.createButton}
-        onPress={() => {}}
+        onPress={() => router.push("/(tabs)/strength/create-plan")}
         accessibilityRole="button"
       >
-        <Text style={styles.createButtonText}>Create new plan</Text>
+        <Text style={styles.createButtonText}>+ Create new plan</Text>
       </Pressable>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: Colors.background },
+  screen: {
+    flex: 1,
+    backgroundColor: Colors.background,
+  },
   content: {
     paddingHorizontal: 20,
     paddingTop: 38,
     paddingBottom: 32,
-    gap: 10,
+    gap: 12,
   },
   title: {
     fontSize: 26,
     fontWeight: "700",
-    letterSpacing: -0.5,
     color: Colors.ink,
-    paddingBottom: 20,
+    paddingBottom: 12,
   },
-
-  planList: { gap: 10 },
+  planList: {
+    gap: 10,
+  },
   plan: {
     flexDirection: "row",
     alignItems: "center",
@@ -105,10 +177,16 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     padding: 14,
   },
-  planNameRow: { flexDirection: "row", alignItems: "center" },
-  planName: { fontSize: 16, fontWeight: "700", color: Colors.ink },
-  planMeta: { marginTop: 2, fontSize: 13, color: Colors.subtitle },
-
+  planName: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: Colors.ink,
+  },
+  planMeta: {
+    marginTop: 3,
+    fontSize: 13,
+    color: Colors.subtitle,
+  },
   startButton: {
     minHeight: 44,
     minWidth: 76,
@@ -119,14 +197,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
   },
   startButtonText: {
-    fontSize: 15,
-    fontWeight: "600",
     color: Colors.background,
+    fontWeight: "600",
   },
-
   createButton: {
-    marginTop: 2,
-    minHeight: 48,
+    marginTop: 4,
+    minHeight: 50,
     borderRadius: 12,
     borderWidth: 1,
     borderStyle: "dashed",
@@ -134,5 +210,33 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  createButtonText: { fontSize: 15, color: Colors.ink },
+  createButtonText: {
+    fontSize: 15,
+    color: Colors.ink,
+  },
+  actions: {
+    flexDirection: "row",
+    marginLeft: 8,
+    marginBottom: 0,
+    gap: 6,
+  },
+  editAction: {
+    width: 76,
+    borderRadius: 12,
+    backgroundColor: "#333333",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  deactivateAction: {
+    width: 100,
+    borderRadius: 12,
+    backgroundColor: "#D92D20",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  actionText: {
+    color: "#FFFFFF",
+    fontSize: 13,
+    fontWeight: "600",
+  },
 });

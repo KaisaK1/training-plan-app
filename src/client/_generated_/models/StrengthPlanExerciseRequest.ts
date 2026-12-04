@@ -3,8 +3,10 @@
 /* tslint:disable */
 /* eslint-disable */
 export type StrengthPlanExerciseRequest = {
+  externalId?: string;
   exerciseExternalId: string;
   targetSets?: number;
   targetReps?: number;
   targetWeightKg?: number;
+  position?: number;
 };

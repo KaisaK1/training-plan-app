@@ -2,9 +2,10 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
+import type { StrengthPlanExerciseResponse } from "./StrengthPlanExerciseResponse";
 export type StrengthPlanResponse = {
   externalId: string;
   name: string;
-  exercisesCount?: number;
+  exercises?: Array<StrengthPlanExerciseResponse>;
   active: boolean;
 };

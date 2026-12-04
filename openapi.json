@@ -11,6 +11,72 @@
     }
   ],
   "paths": {
+    "/api/strength-plans/{externalId}": {
+      "get": {
+        "tags": ["Strength plan"],
+        "operationId": "getStrengthPlanByExternalId",
+        "parameters": [
+          {
+            "name": "externalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StrengthPlanResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["Strength plan"],
+        "operationId": "updateStrengthPlan",
+        "parameters": [
+          {
+            "name": "externalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StrengthPlanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StrengthPlanResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/races/{externalId}": {
       "put": {
         "tags": ["Race"],
@@ -462,13 +528,13 @@
         }
       }
     },
-    "/api/strength-plans/{planExternalId}/deactivate": {
+    "/api/strength-plans/{externalId}/deactivate": {
       "patch": {
         "tags": ["Strength plan"],
         "operationId": "deactivateStrengthPlan",
         "parameters": [
           {
-            "name": "planExternalId",
+            "name": "externalId",
             "in": "path",
             "required": true,
             "schema": {
@@ -614,6 +680,111 @@
   },
   "components": {
     "schemas": {
+      "StrengthPlanExerciseRequest": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "exerciseExternalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "targetSets": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "targetReps": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "targetWeightKg": {
+            "type": "number"
+          },
+          "position": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": ["exerciseExternalId"]
+      },
+      "StrengthPlanRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "exerciseRequests": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StrengthPlanExerciseRequest"
+            },
+            "minItems": 1
+          }
+        },
+        "required": ["exerciseRequests", "name"]
+      },
+      "StrengthPlanExerciseResponse": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "exerciseExternalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "position": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sets": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "reps": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "weightKg": {
+            "type": "number"
+          },
+          "muscleGroup": {
+            "type": "string"
+          }
+        },
+        "required": ["exerciseExternalId", "externalId", "name", "reps", "sets"]
+      },
+      "StrengthPlanResponse": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "exercises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StrengthPlanExerciseResponse"
+            }
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": ["active", "externalId", "name"]
+      },
       "RaceUpdateRequest": {
         "type": "object",
         "properties": {
@@ -805,66 +976,6 @@
           }
         },
         "required": ["completed", "externalId", "reps", "setNumber", "weightKg"]
-      },
-      "StrengthPlanExerciseRequest": {
-        "type": "object",
-        "properties": {
-          "exerciseExternalId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "targetSets": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "targetReps": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "targetWeightKg": {
-            "type": "number"
-          }
-        },
-        "required": ["exerciseExternalId"]
-      },
-      "StrengthPlanRequest": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "exerciseRequests": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StrengthPlanExerciseRequest"
-            },
-            "minItems": 1
-          }
-        },
-        "required": ["exerciseRequests", "name"]
-      },
-      "StrengthPlanResponse": {
-        "type": "object",
-        "properties": {
-          "externalId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string"
-          },
-          "exercisesCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "active": {
-            "type": "boolean"
-          }
-        },
-        "required": ["active", "externalId", "name"]
       },
       "RaceCreateRequest": {
         "type": "object",

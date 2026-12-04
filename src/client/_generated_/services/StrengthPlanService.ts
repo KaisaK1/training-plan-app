@@ -9,6 +9,42 @@ import { OpenAPI } from "../core/OpenAPI";
 import { request as __request } from "../core/request";
 export class StrengthPlanService {
   /**
+   * @param externalId
+   * @returns StrengthPlanResponse OK
+   * @throws ApiError
+   */
+  public static getStrengthPlanByExternalId(
+    externalId: string,
+  ): CancelablePromise<StrengthPlanResponse> {
+    return __request(OpenAPI, {
+      method: "GET",
+      url: "/api/strength-plans/{externalId}",
+      path: {
+        externalId: externalId,
+      },
+    });
+  }
+  /**
+   * @param externalId
+   * @param requestBody
+   * @returns StrengthPlanResponse OK
+   * @throws ApiError
+   */
+  public static updateStrengthPlan(
+    externalId: string,
+    requestBody: StrengthPlanRequest,
+  ): CancelablePromise<StrengthPlanResponse> {
+    return __request(OpenAPI, {
+      method: "PUT",
+      url: "/api/strength-plans/{externalId}",
+      path: {
+        externalId: externalId,
+      },
+      body: requestBody,
+      mediaType: "application/json",
+    });
+  }
+  /**
    * @returns StrengthPlanResponse OK
    * @throws ApiError
    */
@@ -36,18 +72,18 @@ export class StrengthPlanService {
     });
   }
   /**
-   * @param planExternalId
+   * @param externalId
    * @returns StrengthPlanResponse OK
    * @throws ApiError
    */
   public static deactivateStrengthPlan(
-    planExternalId: string,
+    externalId: string,
   ): CancelablePromise<StrengthPlanResponse> {
     return __request(OpenAPI, {
       method: "PATCH",
-      url: "/api/strength-plans/{planExternalId}/deactivate",
+      url: "/api/strength-plans/{externalId}/deactivate",
       path: {
-        planExternalId: planExternalId,
+        externalId: externalId,
       },
     });
   }

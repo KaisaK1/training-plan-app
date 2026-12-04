@@ -5,6 +5,7 @@ export default function StrengthLayout() {
     <Stack>
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen name="[externalId]" options={{ headerShown: false }} />
+      <Stack.Screen name="create-plan" options={{ headerShown: false }} />
     </Stack>
   );
 }

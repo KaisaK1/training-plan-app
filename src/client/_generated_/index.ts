@@ -15,6 +15,7 @@ export { RaceCreateRequest } from "./models/RaceCreateRequest";
 export { RaceResponse } from "./models/RaceResponse";
 export { RaceUpdateRequest } from "./models/RaceUpdateRequest";
 export type { StrengthPlanExerciseRequest } from "./models/StrengthPlanExerciseRequest";
+export type { StrengthPlanExerciseResponse } from "./models/StrengthPlanExerciseResponse";
 export type { StrengthPlanRequest } from "./models/StrengthPlanRequest";
 export type { StrengthPlanResponse } from "./models/StrengthPlanResponse";
 export type { StrengthSessionExerciseResponse } from "./models/StrengthSessionExerciseResponse";
