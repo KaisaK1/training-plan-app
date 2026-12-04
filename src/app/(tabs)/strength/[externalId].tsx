@@ -6,12 +6,15 @@ import {
   StyleSheet,
   Alert,
 } from "react-native";
-import { ExerciseCard } from "@/components";
+import { ExerciseCard, ExerciseLibraryModal } from "@/components";
 import { useFetch } from "@/hooks";
 import {
+  ExerciseService,
   StrengthSessionService,
   StrengthSessionExerciseResponse,
   StrengthSessionResponse,
+  ExerciseResponse,
+  ExerciseRequest,
 } from "@/client";
 import { Colors } from "@/constants";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -26,6 +29,10 @@ export default function StrengthSessionScreen() {
     StrengthSessionService.getStrengthSession(externalId),
   );
   const [session, setSession] = useState<StrengthSessionResponse | null>(null);
+  const [exerciseModalVisible, setExerciseModalVisible] = useState(false);
+  const [availableExercises, setAvailableExercises] = useState<
+    ExerciseResponse[]
+  >([]);
 
   useEffect(() => {
     if (fetchedSession) {
@@ -120,23 +127,117 @@ export default function StrengthSessionScreen() {
         text: "Remove",
         style: "destructive",
         onPress: async () => {
-          await StrengthSessionService.removeSet(setId);
-          updateExercise(exerciseId, (e) => ({
-            ...e,
-            sets: (e.sets ?? [])
-              .filter((s) => s.externalId !== setId)
-              .map((s, index) => ({
-                ...s,
-                setNumber: index + 1,
-              })),
-          }));
+          try {
+            await StrengthSessionService.removeSet(setId);
+
+            updateExercise(exerciseId, (e) => ({
+              ...e,
+              sets: (e.sets ?? [])
+                .filter((s) => s.externalId !== setId)
+                .map((s, index) => ({
+                  ...s,
+                  setNumber: index + 1,
+                })),
+            }));
+          } catch {
+            Alert.alert("Error", "Could not remove set. Please try again.");
+          }
         },
       },
     ]);
   };
 
-  const onAddExercise = () => {
-    //TODO
+  const onAddExercise = async () => {
+    setExerciseModalVisible(true);
+
+    try {
+      const response = await ExerciseService.getExercises();
+      const mappedExercises = response.filter(
+        (exercise) =>
+          !session?.exercises?.some(
+            (existing) => existing.exerciseExternalId === exercise.externalId,
+          ),
+      );
+      setAvailableExercises(mappedExercises);
+    } catch (error) {
+      console.log("Exercise loading error:", error);
+      Alert.alert("Error", "Could not load exercises. Please try again.");
+    }
+  };
+
+  const onSelectExercise = async (exercise: ExerciseResponse) => {
+    try {
+      const updatedSession = await StrengthSessionService.addExerciseToSession(
+        externalId,
+        exercise.externalId,
+      );
+
+      setSession(updatedSession);
+      setExerciseModalVisible(false);
+    } catch (error) {
+      console.log("Add exercise error:", error);
+      Alert.alert("Error", "Could not add exercise to workout.");
+      throw error;
+    }
+  };
+
+  const onCreateCustomExercise = async (values: ExerciseRequest) => {
+    try {
+      const createdExercise = await ExerciseService.createExercise({
+        name: values.name,
+        muscleGroup: values.muscleGroup,
+        equipment: values.equipment,
+        description: values.description,
+      });
+
+      await onSelectExercise({
+        externalId: createdExercise.externalId,
+        name: createdExercise.name,
+        muscleGroup: createdExercise.muscleGroup ?? "",
+      });
+    } catch (error) {
+      console.log("Create exercise error:", error);
+      throw error;
+    }
+  };
+
+  const onDeleteExercise = (sessionExerciseId: string, exerciseId: string) => {
+    Alert.alert(
+      "Remove exercise?",
+      "Are you sure you want to remove this exercise from your workout?",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Remove",
+          style: "destructive",
+          onPress: async () => {
+            try {
+              await StrengthSessionService.removeExerciseFromSession(
+                externalId,
+                exerciseId,
+              );
+
+              setSession((prev) => {
+                if (!prev) return prev;
+
+                return {
+                  ...prev,
+                  exercises: (prev.exercises ?? []).filter(
+                    (e) => e.externalId !== sessionExerciseId,
+                  ),
+                };
+              });
+            } catch (error) {
+              console.log(error);
+              Alert.alert(
+                "Error",
+                "Could not remove exercise. Please try again.",
+              );
+            }
+          },
+        },
+      ],
+    );
   };
 
   const onFinish = () => {
@@ -147,8 +248,12 @@ export default function StrengthSessionScreen() {
     );
 
     const finish = async () => {
-      await StrengthSessionService.finishStrengthSession(externalId);
-      router.replace("/strength");
+      try {
+        await StrengthSessionService.finishStrengthSession(externalId);
+        router.replace("/strength");
+      } catch {
+        Alert.alert("Error", "Could not finish workout. Please try again.");
+      }
     };
 
     if (remaining > 0) {
@@ -162,60 +267,73 @@ export default function StrengthSessionScreen() {
   };
 
   return (
-    <ScrollView
-      style={styles.screen}
-      contentContainerStyle={styles.content}
-      contentInsetAdjustmentBehavior="automatic"
-      keyboardShouldPersistTaps="handled"
-      keyboardDismissMode="interactive"
-    >
-      <View style={styles.topRow}>
-        <Pressable
-          onPress={() => router.back()}
-          style={styles.backButton}
-          accessibilityRole="button"
-          accessibilityLabel="Go back"
-        >
-          <Ionicons name="arrow-back" size={28} color={Colors.text} />
-        </Pressable>
-
-        <Text style={styles.sessionTitle} accessibilityRole="header">
-          {session?.planName}
-        </Text>
-
-        <Pressable
-          style={styles.finish}
-          onPress={onFinish}
-          accessibilityRole="button"
-        >
-          <Text style={styles.finishText}>Finish</Text>
-        </Pressable>
-      </View>
-
-      {session?.exercises?.map((ex, i) => (
-        <ExerciseCard
-          key={ex.externalId}
-          exercise={ex}
-          defaultExpanded={i === activeIndex}
-          onChangeSet={(setId, patch) =>
-            onChangeSet(ex.externalId, setId, patch)
-          }
-          onCommitSet={(setId, patch) =>
-            onCommitSet(ex.externalId, setId, patch)
-          }
-          onAddSet={() => onAddSet(ex.externalId, ex.exerciseExternalId)}
-          onRemoveSet={(setId) => onRemoveSet(ex.externalId, setId)}
-        />
-      ))}
-
-      <Pressable
-        style={styles.addExercise}
-        onPress={onAddExercise}
-        accessibilityRole="button"
+    <>
+      <ScrollView
+        style={styles.screen}
+        contentContainerStyle={styles.content}
+        contentInsetAdjustmentBehavior="automatic"
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive"
       >
-        <Text style={styles.addExerciseText}>+ Add exercise</Text>
-      </Pressable>
-    </ScrollView>
+        <View style={styles.topRow}>
+          <Pressable
+            onPress={() => router.back()}
+            style={styles.backButton}
+            accessibilityRole="button"
+            accessibilityLabel="Go back"
+          >
+            <Ionicons name="arrow-back" size={28} color={Colors.text} />
+          </Pressable>
+
+          <Text style={styles.sessionTitle} accessibilityRole="header">
+            {session?.planName}
+          </Text>
+
+          <Pressable
+            style={styles.finish}
+            onPress={onFinish}
+            accessibilityRole="button"
+          >
+            <Text style={styles.finishText}>Finish</Text>
+          </Pressable>
+        </View>
+
+        {session?.exercises?.map((ex, i) => (
+          <ExerciseCard
+            key={ex.externalId}
+            exercise={ex}
+            defaultExpanded={i === activeIndex}
+            onChangeSet={(setId, patch) =>
+              onChangeSet(ex.externalId, setId, patch)
+            }
+            onCommitSet={(setId, patch) =>
+              onCommitSet(ex.externalId, setId, patch)
+            }
+            onAddSet={() => onAddSet(ex.externalId, ex.exerciseExternalId)}
+            onRemoveSet={(setId) => onRemoveSet(ex.externalId, setId)}
+            onDeleteExercise={() =>
+              onDeleteExercise(ex.externalId, ex.exerciseExternalId)
+            }
+          />
+        ))}
+
+        <Pressable
+          style={styles.addExercise}
+          onPress={onAddExercise}
+          accessibilityRole="button"
+        >
+          <Text style={styles.addExerciseText}>+ Add exercise</Text>
+        </Pressable>
+      </ScrollView>
+
+      <ExerciseLibraryModal
+        visible={exerciseModalVisible}
+        exercises={availableExercises}
+        onClose={() => setExerciseModalVisible(false)}
+        onAddExercise={onSelectExercise}
+        onCreateExercise={onCreateCustomExercise}
+      />
+    </>
   );
 }
 

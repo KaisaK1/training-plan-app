@@ -9,6 +9,16 @@ import { OpenAPI } from "../core/OpenAPI";
 import { request as __request } from "../core/request";
 export class ExerciseService {
   /**
+   * @returns ExerciseResponse OK
+   * @throws ApiError
+   */
+  public static getExercises(): CancelablePromise<Array<ExerciseResponse>> {
+    return __request(OpenAPI, {
+      method: "GET",
+      url: "/api/exercises",
+    });
+  }
+  /**
    * @param requestBody
    * @returns ExerciseResponse OK
    * @throws ApiError

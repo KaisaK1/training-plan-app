@@ -36,4 +36,5 @@ export const Colors = {
   other: "#808080",
   anaerobic: "#E85D75",
   neuromuscular: "#9B59B6",
+  chip: "#E8E6DF",
 } as const;

@@ -1,5 +1,9 @@
 import { View, Text, ScrollView, Pressable, StyleSheet } from "react-native";
-import {StrengthPlanResponse, StrengthPlanService, StrengthSessionService} from "@/client";
+import {
+  StrengthPlanResponse,
+  StrengthPlanService,
+  StrengthSessionService,
+} from "@/client";
 import { useFetch } from "@/hooks";
 import { Colors } from "@/constants";
 import { useRouter } from "expo-router";

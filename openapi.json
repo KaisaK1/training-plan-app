@@ -328,6 +328,25 @@
       }
     },
     "/api/exercises": {
+      "get": {
+        "tags": ["Exercise"],
+        "operationId": "getExercises",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ExerciseResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
       "post": {
         "tags": ["Exercise"],
         "operationId": "createExercise",

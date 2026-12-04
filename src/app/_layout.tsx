@@ -1,6 +1,7 @@
 import { DefaultTheme, ThemeProvider, Stack } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { Colors } from "@/constants/theme";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 const AppTheme = {
   ...DefaultTheme,
@@ -13,10 +14,12 @@ const AppTheme = {
 
 export default function RootLayout() {
   return (
-    <SafeAreaProvider>
-      <ThemeProvider value={AppTheme}>
-        <Stack screenOptions={{ headerShown: false }} />
-      </ThemeProvider>
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <ThemeProvider value={AppTheme}>
+          <Stack screenOptions={{ headerShown: false }} />
+        </ThemeProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }
