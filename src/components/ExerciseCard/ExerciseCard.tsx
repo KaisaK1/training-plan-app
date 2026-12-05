@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { Pressable, View, Text } from "react-native";
 import Swipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import { Ionicons } from "@expo/vector-icons";
-
 import { styles } from "@/components/ExerciseCard/ExerciseCard.styles";
 import { SetRowView } from "../SetRowView";
 import { SetPatch } from "@/components/SetRowView/SetRowView";

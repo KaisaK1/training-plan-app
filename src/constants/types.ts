@@ -25,7 +25,7 @@ export const HrZones: { id: HrZoneId; label: string; color: string }[] = [
   { id: "Z2", label: "Endurance", color: Colors.endurance },
   { id: "Z3", label: "Tempo", color: Colors.tempo },
   { id: "Z4", label: "Threshold", color: Colors.threshold },
-  { id: "Z5", label: "Maximum", color: Colors.maximum },
+  { id: "Z5", label: "Maximum", color: Colors.error },
   { id: "Z0", label: "No Zone", color: Colors.noZone },
 ];
 
@@ -50,7 +50,7 @@ export const PwrZones: { id: PwrZoneId; label: string; color: string }[] = [
   { id: "Z2", label: "Endurance", color: Colors.endurance },
   { id: "Z3", label: "Tempo", color: Colors.tempo },
   { id: "Z4", label: "Threshold", color: Colors.threshold },
-  { id: "Z5", label: "VO2 Max", color: Colors.maximum },
+  { id: "Z5", label: "VO2 Max", color: Colors.error },
   { id: "Z6", label: "Anaerobic", color: Colors.anaerobic },
   { id: "Z7", label: "Neuromuscular", color: Colors.neuromuscular },
 ];

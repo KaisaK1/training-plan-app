@@ -18,7 +18,6 @@ export const Colors = {
   endurance: "#4FA3C7",
   tempo: "#F2B544",
   threshold: "#E8782B",
-  maximum: "#B3261E",
   noZone: "#9CA3AF",
   card: "#FBFAF7",
   border: "#DAD8D0",
@@ -38,4 +37,6 @@ export const Colors = {
   neuromuscular: "#9B59B6",
   chip: "#E8E6DF",
   dark: "#17191A",
+  race: "#C58B00",
+  raceBackground: "#F4E9C9",
 } as const;

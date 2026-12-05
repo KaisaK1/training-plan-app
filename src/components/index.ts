@@ -9,3 +9,5 @@ export * from "./SetRowView";
 export * from "./ActivitySheet";
 export * from "./Calendar";
 export * from "./ExerciseLibraryModal";
+export * from "./AddRaceSheet";
+export * from "./RaceCard";

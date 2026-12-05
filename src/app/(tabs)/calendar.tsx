@@ -1,8 +1,18 @@
 import { useState } from "react";
-import { Calendar } from "@/components";
+import { AddRaceSheet, Calendar } from "@/components";
 import { useFetch } from "@/hooks";
-import { ActivityResponse, ActivityService } from "@/client";
+import {
+  ActivityResponse,
+  ActivityService,
+  RaceCreateRequest,
+  RaceResponse,
+  RaceService,
+} from "@/client";
 import { dateKey } from "@/utils";
+import {
+  parseGoalTime,
+  toLocalDateString,
+} from "@/components/AddRaceSheet/AddRaceSheet";
 
 export default function CalendarScreen() {
   const today = new Date();
@@ -13,6 +23,9 @@ export default function CalendarScreen() {
 
   const [detail, setDetail] = useState<ActivityResponse | null>(null);
   const [detailVisible, setDetailVisible] = useState(false);
+
+  const [raceSheet, setRaceSheet] = useState(false);
+  const [editingRace, setEditingRace] = useState<RaceResponse | null>(null);
 
   const from = new Date(month.getFullYear(), month.getMonth(), 1);
   const to = new Date(month.getFullYear(), month.getMonth() + 1, 0, 23, 59, 59);
@@ -26,6 +39,14 @@ export default function CalendarScreen() {
     {
       key: from.toString(),
     },
+  );
+
+  const { data: races } = useFetch<RaceResponse[]>(() =>
+    RaceService.getRaces(),
+  );
+
+  const plannedRaces = races?.filter(
+    (race) => race.status == RaceResponse.status.PLANNED,
   );
 
   const groupedActivities: Record<string, ActivityResponse[]> = {};
@@ -58,18 +79,78 @@ export default function CalendarScreen() {
     }
   };
 
+  const onAddRace = () => {
+    setEditingRace(null);
+    setRaceSheet(true);
+  };
+
+  const onEditRace = (race: RaceResponse) => {
+    setEditingRace(race);
+    setRaceSheet(true);
+  };
+
+  const onSaveRace = async (race: RaceCreateRequest) => {
+    try {
+      const payload = {
+        adaptTrainingPlan: race.adaptTrainingPlan,
+        name: race.name.trim(),
+        date: toLocalDateString(race.date),
+        type: race.type,
+        priority: race.priority,
+        distance: race.distance,
+        goalTime: race.goalTime,
+      };
+
+      if (editingRace) {
+        await RaceService.updateRace(editingRace.externalId, payload);
+      } else {
+        await RaceService.createRace(payload);
+      }
+
+      setRaceSheet(false);
+      setEditingRace(null);
+    } catch (error) {
+      console.error("Failed to save race:", error);
+    }
+  };
+
+  const onCancelRace = async (externalId: string) => {
+    try {
+      await RaceService.deleteRace(externalId);
+      setRaceSheet(false);
+    } catch (error) {
+      console.error("Failed to cancel race:", error);
+    }
+  };
+
   return (
-    <Calendar
-      month={month}
-      selectedKey={selectedKey}
-      todayKey={dateKey(today)}
-      groupedActivities={groupedActivities}
-      detail={detail}
-      detailVisible={detailVisible}
-      onSelectDate={onSelectDate}
-      onChangeMonth={onChangeMonth}
-      onOpenActivity={onOpenActivity}
-      onCloseDetail={() => setDetailVisible(false)}
-    />
+    <>
+      <Calendar
+        month={month}
+        selectedKey={selectedKey}
+        todayKey={dateKey(today)}
+        groupedActivities={groupedActivities}
+        detail={detail}
+        detailVisible={detailVisible}
+        onSelectDate={onSelectDate}
+        onChangeMonth={onChangeMonth}
+        onOpenActivity={onOpenActivity}
+        onCloseDetail={() => setDetailVisible(false)}
+        races={plannedRaces ?? []}
+        onAddRace={onAddRace}
+        onEditRace={onEditRace}
+        onCancelRace={onCancelRace}
+      />
+
+      <AddRaceSheet
+        visible={raceSheet}
+        initial={editingRace ?? undefined}
+        onClose={() => {
+          setRaceSheet(false);
+          setEditingRace(null);
+        }}
+        onSave={onSaveRace}
+      />
+    </>
   );
 }

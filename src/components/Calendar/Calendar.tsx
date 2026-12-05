@@ -1,12 +1,13 @@
 import React, { useMemo } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
-import { Sports, Weekdays } from "@/constants";
+import { Colors, Sports, Weekdays } from "@/constants";
 import { styles } from "@/components/Calendar/Calendar.styles";
-import { dateKey, formatDuration } from "@/utils";
-import { ActivityResponse } from "@/client";
+import { dateKey, formatDuration, parseRaceDate } from "@/utils";
+import { ActivityResponse, RaceResponse } from "@/client";
 import { ActivitySheet } from "../ActivitySheet";
+import RaceCard from "@/components/RaceCard/RaceCard";
 
-interface CalendarViewProps {
+interface CalendarProps {
   month: Date;
   selectedKey: string;
   todayKey: string;
@@ -17,9 +18,13 @@ interface CalendarViewProps {
   onChangeMonth: (delta: number) => void;
   onOpenActivity: (activityId: string) => void;
   onCloseDetail: () => void;
+  races: RaceResponse[];
+  onAddRace: () => void;
+  onEditRace: (race: RaceResponse) => void;
+  onCancelRace: (externalId: string) => void;
 }
 
-export default function CalendarView({
+export default function Calendar({
   month,
   selectedKey,
   todayKey,
@@ -30,7 +35,11 @@ export default function CalendarView({
   onChangeMonth,
   onOpenActivity,
   onCloseDetail,
-}: CalendarViewProps) {
+  races,
+  onAddRace,
+  onEditRace,
+  onCancelRace,
+}: CalendarProps) {
   function buildMonthGrid(month: Date): { date: Date; inMonth: boolean }[] {
     const first = new Date(month.getFullYear(), month.getMonth(), 1);
     const offset = (first.getDay() + 6) % 7;
@@ -64,9 +73,18 @@ export default function CalendarView({
   }, [selectedKey]);
 
   const selectedTotal = selectedActivities.reduce(
-    (s, a) => s + (a.movingTime ?? 0),
+    (sum, activity) => sum + (activity.movingTime ?? 0),
     0,
   );
+
+  const hasRacesInMonth = races.some((race) => {
+    const raceDate = parseRaceDate(race.date);
+
+    return (
+      raceDate.getFullYear() === month.getFullYear() &&
+      raceDate.getMonth() === month.getMonth()
+    );
+  });
 
   return (
     <>
@@ -98,9 +116,9 @@ export default function CalendarView({
         </View>
 
         <View style={styles.weekRow}>
-          {Weekdays.map((w, i) => (
-            <Text key={i} style={styles.weekday}>
-              {w}
+          {Weekdays.map((weekday, index) => (
+            <Text key={index} style={styles.weekday}>
+              {weekday}
             </Text>
           ))}
         </View>
@@ -111,6 +129,11 @@ export default function CalendarView({
             const items = groupedActivities[key] ?? [];
             const selected = key === selectedKey;
             const today = key === todayKey;
+
+            const hasRace = races.some(
+              (race) => dateKey(parseRaceDate(race.date)) === key,
+            );
+
             return (
               <Pressable
                 key={key}
@@ -138,19 +161,25 @@ export default function CalendarView({
                   </Text>
                 </View>
                 <View style={styles.dotsRow}>
-                  {items.slice(0, 3).map((a) => (
+                  {items.slice(0, 3).map((activity) => (
                     <View
-                      key={a.garminActivityId}
+                      key={activity.garminActivityId}
                       style={[
                         styles.dot,
                         {
                           backgroundColor:
-                            Sports[a.activityType ?? "OTHER"].color,
+                            Sports[activity.activityType ?? "OTHER"].color,
                         },
                         !inMonth && { opacity: 0.4 },
                       ]}
                     />
                   ))}
+
+                  {hasRace && (
+                    <View
+                      style={[styles.dot, { backgroundColor: Colors.race }]}
+                    />
+                  )}
                 </View>
               </Pressable>
             );
@@ -162,16 +191,23 @@ export default function CalendarView({
             new Set(
               Object.values(groupedActivities)
                 .flat()
-                .map((a) => a.activityType ?? "OTHER"),
+                .map((activity) => activity.activityType ?? "OTHER"),
             ),
-          ).map((s) => (
-            <View key={s} style={styles.legendItem}>
+          ).map((sport) => (
+            <View key={sport} style={styles.legendItem}>
               <View
-                style={[styles.dot, { backgroundColor: Sports[s].color }]}
+                style={[styles.dot, { backgroundColor: Sports[sport].color }]}
               />
-              <Text style={styles.legendText}>{Sports[s].label}</Text>
+              <Text style={styles.legendText}>{Sports[sport].label}</Text>
             </View>
           ))}
+
+          {hasRacesInMonth && (
+            <View style={styles.legendItem}>
+              <View style={[styles.dot, { backgroundColor: Colors.race }]} />
+              <Text style={styles.legendText}>Race</Text>
+            </View>
+          )}
         </View>
 
         <View style={styles.dayHeader}>
@@ -193,37 +229,48 @@ export default function CalendarView({
           <Text style={styles.emptyText}>No activities on this day</Text>
         ) : (
           <View style={{ gap: 8 }}>
-            {selectedActivities.map((a) => (
+            {selectedActivities.map((activity) => (
               <Pressable
-                key={a.garminActivityId}
+                key={activity.garminActivityId}
                 style={styles.activityCard}
-                onPress={() => onOpenActivity(a.garminActivityId)}
+                onPress={() => onOpenActivity(activity.garminActivityId)}
                 accessibilityRole="button"
-                accessibilityLabel={`${a.name}, ${formatDuration(a.movingTime)}. Open details`}
+                accessibilityLabel={`${activity.name}, ${formatDuration(activity.movingTime)}. Open details`}
               >
                 <View
                   style={[
                     styles.activityBar,
                     {
-                      backgroundColor: Sports[a.activityType ?? "OTHER"].color,
+                      backgroundColor:
+                        Sports[activity.activityType ?? "OTHER"].color,
                     },
                   ]}
                 />
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.activityTitle}>{a.name}</Text>
+                  <Text style={styles.activityTitle}>{activity.name}</Text>
                 </View>
                 <View style={{ alignItems: "flex-end" }}>
                   <Text style={styles.activityDuration}>
-                    {formatDuration(a.movingTime)}
+                    {formatDuration(activity.movingTime)}
                   </Text>
-                  {a.avgHeartRate != null && (
-                    <Text style={styles.activityHr}>{a.avgHeartRate} bpm</Text>
+
+                  {activity.avgHeartRate != null && (
+                    <Text style={styles.activityHr}>
+                      {activity.avgHeartRate} bpm
+                    </Text>
                   )}
                 </View>
               </Pressable>
             ))}
           </View>
         )}
+
+        <RaceCard
+          races={races}
+          onAddRace={onAddRace}
+          onEditRace={onEditRace}
+          onCancelRace={onCancelRace}
+        />
       </ScrollView>
 
       <ActivitySheet
