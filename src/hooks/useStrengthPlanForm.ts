@@ -1,14 +1,13 @@
-// hooks/useStrengthPlanForm.ts
 import {
   ExerciseResponse,
   StrengthPlanExerciseResponse,
   StrengthPlanService,
 } from "@/client";
 import { useEffect, useState } from "react";
-import { useFetch } from "@/hooks/useFetch";
+import { useFetch } from "./useFetch";
 
 export interface PlanExerciseDraft {
-  externalId?: string; // set only for exercises already saved in the plan
+  externalId?: string;
   exerciseExternalId: string;
   name: string;
   muscleGroup?: string;

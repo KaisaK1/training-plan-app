@@ -1,13 +1,15 @@
 import { Pressable, View } from "react-native";
 import { styles } from "./ExerciseCard.styles";
 import { StrengthSessionSetResponse } from "@/client";
-import {IconButton} from "../Button";
+import { IconButton } from "../Button";
 import { Colors } from "@/constants";
 import { Ionicons } from "@expo/vector-icons";
-import {NumberField} from "../Form";
+import { NumberField } from "../Form";
 import { AppText } from "../AppText";
 
-export type SetPatch = Partial<Pick<StrengthSessionSetResponse, "weightKg" | "reps" | "completed">>;
+export type SetPatch = Partial<
+  Pick<StrengthSessionSetResponse, "weightKg" | "reps" | "completed">
+>;
 
 const COL = { number: 20, check: 44, remove: 36, gap: 8 } as const;
 

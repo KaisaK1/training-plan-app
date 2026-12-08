@@ -9,7 +9,7 @@ import {
   StyleSheet,
   View,
 } from "react-native";
-import {styles} from "./BottomSheet.styles";
+import { styles } from "./BottomSheet.styles";
 
 interface BottomSheetProps {
   visible: boolean;
@@ -61,5 +61,3 @@ export default function BottomSheet({
     </Modal>
   );
 }
-
-

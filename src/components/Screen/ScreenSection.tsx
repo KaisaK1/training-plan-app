@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { View } from "react-native";
 import { AppText } from "../AppText";
-import {styles} from "./Screen.styles";
+import { styles } from "./Screen.styles";
 
 interface ScreenSectionProps {
   title?: string;

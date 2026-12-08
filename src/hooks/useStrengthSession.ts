@@ -1,14 +1,13 @@
-// hooks/useStrengthSession.ts: all session state and API calls, no UI
 import {
   ExerciseResponse,
   StrengthSessionExerciseResponse,
   StrengthSessionResponse,
   StrengthSessionService,
 } from "@/client";
-import { withErrorAlert } from "@/utils/alert";
-import { useFetch } from "@/hooks/useFetch";
-import { SetPatch } from "@/components/SetRowView/SetRowView";
+import { withErrorAlert } from "@/utils";
+import { useFetch } from "./useFetch";
 import { Alert } from "react-native";
+import { SetPatch } from "@/components";
 
 type SessionExercise = StrengthSessionExerciseResponse;
 
@@ -63,7 +62,6 @@ export function useStrengthSession(sessionId: string) {
       });
     } catch (error) {
       console.error(error);
-      // `set` is the pre-toggle value here, so this undoes the optimistic checkmark
       if (patch?.completed !== undefined)
         updateSet(exerciseId, setId, { completed: set.completed });
       Alert.alert(

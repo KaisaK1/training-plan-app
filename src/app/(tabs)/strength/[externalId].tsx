@@ -1,7 +1,15 @@
-import {Button, ExerciseCard, ScreenSection, Screen, ScreenHeader, BackButton, ExercisePicker} from "@/components";
+import {
+  Button,
+  ExerciseCard,
+  ScreenSection,
+  Screen,
+  ScreenHeader,
+  BackButton,
+  ExercisePicker,
+} from "@/components";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import {useAsyncAction, useSheet, useStrengthSession} from "@/hooks";
-import {confirmDestructive, pluralize} from "@/utils";
+import { useAsyncAction, useSheet, useStrengthSession } from "@/hooks";
+import { confirmDestructive, pluralize } from "@/utils";
 
 export default function StrengthSessionScreen() {
   const router = useRouter();

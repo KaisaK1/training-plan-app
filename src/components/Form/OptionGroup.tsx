@@ -1,6 +1,6 @@
 import { Pressable, View } from "react-native";
 import { AppText } from "../AppText";
-import {styles} from "./Form.styles";
+import { styles } from "./Form.styles";
 
 export interface Option<T extends string> {
   value: T;

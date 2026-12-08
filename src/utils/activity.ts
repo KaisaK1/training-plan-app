@@ -1,7 +1,7 @@
 import { formatDuration } from "./duration";
 import { ActivityResponse } from "@/client";
-import {Sports} from "@/constants";
-import {Stat} from "@/components";
+import { Sports } from "@/constants";
+import { Stat } from "@/components";
 
 export const getActivityStats = (a: ActivityResponse): Stat[] => {
   const bpm = (v?: number | null) => (v != null ? `${v} bpm` : "–");
@@ -22,4 +22,4 @@ export const getActivityStats = (a: ActivityResponse): Stat[] => {
 };
 
 export const getSport = (type?: string | null) =>
-    Sports[(type ?? "OTHER") as ActivityResponse.activityType] ?? Sports.OTHER;
+  Sports[(type ?? "OTHER") as ActivityResponse.activityType] ?? Sports.OTHER;

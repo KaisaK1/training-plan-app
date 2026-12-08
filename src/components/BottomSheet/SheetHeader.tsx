@@ -1,6 +1,6 @@
 import { View } from "react-native";
 import { AppText } from "../AppText";
-import {IconButton} from "../Button";
+import { IconButton } from "../Button";
 import { ReactNode } from "react";
 
 interface SheetHeaderProps {

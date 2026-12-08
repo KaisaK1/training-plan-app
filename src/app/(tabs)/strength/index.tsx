@@ -4,16 +4,17 @@ import {
   StrengthPlanService,
   StrengthSessionService,
 } from "@/client";
-import {useAsyncAction, useFetch, useRemovePlan} from "@/hooks";
+import { useAsyncAction, useFetch, useRemovePlan } from "@/hooks";
 import { useRouter } from "expo-router";
 import {
   AppText,
   Screen,
   SwipeableCard,
   Button,
-  ScreenSection, EmptyState,
+  ScreenSection,
+  EmptyState,
 } from "@/components";
-import {pluralize} from "@/utils";
+import { pluralize } from "@/utils";
 
 export default function StrengthScreen() {
   const router = useRouter();

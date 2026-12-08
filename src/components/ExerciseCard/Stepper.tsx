@@ -1,7 +1,7 @@
 import { View } from "react-native";
-import {IconButton} from "../Button";
+import { IconButton } from "../Button";
 import { AppText } from "../AppText";
-import {styles} from "./ExerciseCard.styles";
+import { styles } from "./ExerciseCard.styles";
 
 interface StepperProps {
   label: string;

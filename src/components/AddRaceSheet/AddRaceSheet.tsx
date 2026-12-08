@@ -1,17 +1,18 @@
 import { RaceCreateRequest, RaceResponse } from "@/client";
-import {SheetHeader, BottomSheet} from "../BottomSheet";
-import {Button} from "../Button";
+import { SheetHeader, BottomSheet } from "../BottomSheet";
+import { Button } from "../Button";
 import {
   DateField,
   DurationInput,
-  FormField, NumberField,
+  FormField,
+  NumberField,
   OptionGroup,
   Select,
   TextField,
   ToggleRow,
 } from "../Form";
 import { useRaceForm } from "@/hooks";
-import {getSport, startOfToday} from "@/utils";
+import { getSport, startOfToday } from "@/utils";
 
 interface AddRaceSheetProps {
   visible: boolean;
@@ -89,11 +90,11 @@ export default function AddRaceSheet({
         helper="Enter the race distance in kilometres"
       >
         <NumberField
-            decimal
-            suffix="km"
-            value={values.distance}
-            onChange={(v) => set("distance", v)}
-            placeholder="e.g. 10"
+          decimal
+          suffix="km"
+          value={values.distance}
+          onChange={(v) => set("distance", v)}
+          placeholder="e.g. 10"
         />
       </FormField>
 

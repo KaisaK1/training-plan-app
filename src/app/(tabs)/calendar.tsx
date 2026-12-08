@@ -3,14 +3,20 @@ import {
   AddRaceSheet,
   AppText,
   ScreenSection,
-  Screen, MonthGrid, ActivityCard, RaceList, Navigator
+  Screen,
+  MonthGrid,
+  ActivityCard,
+  RaceList,
+  Navigator,
 } from "@/components";
 import {
   dateKey,
   formatDayLabel,
   formatTotalTime,
   parseLocalDate,
-  parseRaceDate, confirmDestructive, groupBy
+  parseRaceDate,
+  confirmDestructive,
+  groupBy,
 } from "@/utils";
 import {
   ActivityResponse,
@@ -19,7 +25,7 @@ import {
   RaceResponse,
   RaceService,
 } from "@/client";
-import {useAsyncAction, useCalendarMonth, useFetch, useSheet} from "@/hooks";
+import { useAsyncAction, useCalendarMonth, useFetch, useSheet } from "@/hooks";
 import { useMemo } from "react";
 
 export default function CalendarScreen() {

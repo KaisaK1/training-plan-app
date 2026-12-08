@@ -1,7 +1,6 @@
-import {Card} from "../Card";
-import {AppText} from "../AppText";
-import {Button} from "../Button";
-
+import { Card } from "../Card";
+import { AppText } from "../AppText";
+import { Button } from "../Button";
 
 interface EmptyStateProps {
   title: string;

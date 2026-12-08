@@ -21,5 +21,5 @@ export const styles = StyleSheet.create({
     alignItems: "stretch",
     gap: 8,
     marginLeft: 8,
-  }
+  },
 });

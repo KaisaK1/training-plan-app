@@ -1,1 +1,1 @@
-export {default as ZoneDistribution} from "./ZoneDistribution";
+export { default as ZoneDistribution } from "./ZoneDistribution";

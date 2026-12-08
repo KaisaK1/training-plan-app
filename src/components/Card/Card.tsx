@@ -6,7 +6,7 @@ import {
   View,
   ViewStyle,
 } from "react-native";
-import {styles} from "./Card.styles";
+import { styles } from "./Card.styles";
 
 export type CardPadding = "none" | "small" | "medium" | "large";
 

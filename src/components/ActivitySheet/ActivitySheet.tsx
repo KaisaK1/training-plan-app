@@ -1,11 +1,17 @@
 import { ActivityIndicator, View } from "react-native";
 import { styles } from "./ActivitySheet.styles";
-import {formatClock, formatDayLabel, getActivityStats, getExerciseSummary, getSport} from "@/utils";
+import {
+  formatClock,
+  formatDayLabel,
+  getActivityStats,
+  getExerciseSummary,
+  getSport,
+} from "@/utils";
 import { ActivityResponse } from "@/client";
 import { HrZones, PwrZones } from "@/constants";
 import StatGrid from "./StatGrid";
-import {BottomSheet, SheetHeader} from "../BottomSheet";
-import {Badge} from "../Badge";
+import { BottomSheet, SheetHeader } from "../BottomSheet";
+import { Badge } from "../Badge";
 import { ScreenSection } from "../Screen";
 import { ZoneDistribution } from "../ZoneDistribution";
 import { AppText } from "../AppText";

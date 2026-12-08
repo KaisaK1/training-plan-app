@@ -1,6 +1,6 @@
 import { Pressable } from "react-native";
 import { AppText } from "../AppText";
-import {styles} from "./ExercisePicker.styles";
+import { styles } from "./ExercisePicker.styles";
 
 export default function Chip({
   label,

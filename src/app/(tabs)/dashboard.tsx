@@ -4,7 +4,9 @@ import {
   SportList,
   ScreenSection,
   Screen,
-  AppText, ZoneDistribution, Navigator
+  AppText,
+  ZoneDistribution,
+  Navigator,
 } from "@/components";
 import {
   formatDate,

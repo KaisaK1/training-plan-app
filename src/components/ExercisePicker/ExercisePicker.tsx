@@ -1,22 +1,17 @@
-import {
-  ActivityIndicator,
-  FlatList,
-  Modal,
-  View,
-} from "react-native";
+import { ActivityIndicator, FlatList, Modal, View } from "react-native";
 import { ExerciseRequest, ExerciseResponse, ExerciseService } from "@/client";
 import { useState } from "react";
-import {useAsyncAction, useFetch} from "@/hooks";
+import { useAsyncAction, useFetch } from "@/hooks";
 import { parseMuscleGroups } from "@/utils";
-import {SheetHeader} from "../BottomSheet";
+import { SheetHeader } from "../BottomSheet";
 import { TextField } from "../Form";
 import { MUSCLE_GROUPS } from "@/constants";
 import ExerciseCreateForm from "./ExerciseCreateForm";
 import ChipGroup from "./ChipGroup";
-import {AppText} from "../AppText";
-import {Button} from "../Button";
+import { AppText } from "../AppText";
+import { Button } from "../Button";
 import { Card } from "../Card";
-import {styles} from "./ExercisePicker.styles";
+import { styles } from "./ExercisePicker.styles";
 
 interface ExercisePickerProps {
   visible: boolean;

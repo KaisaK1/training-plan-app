@@ -1,12 +1,12 @@
 import { AppText } from "../AppText";
 import { View } from "react-native";
-import {NumberField, FormField} from "../Form";
+import { NumberField, FormField } from "../Form";
 import Stepper from "./Stepper";
 import { Colors } from "@/constants";
 import { PlanExerciseDraft } from "@/hooks";
-import {IconButton} from "../Button";
-import {styles} from "./ExerciseCard.styles";
-import {Card} from "../Card";
+import { IconButton } from "../Button";
+import { styles } from "./ExerciseCard.styles";
+import { Card } from "../Card";
 
 interface PlanExerciseCardProps {
   exercise: PlanExerciseDraft;

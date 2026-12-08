@@ -126,8 +126,7 @@ export default function Button({
             : { paddingHorizontal: s.paddingHorizontal }),
           alignSelf:
             (fullWidth || fullHeight) && !iconOnly ? "stretch" : "flex-start",
-          backgroundColor:
-            isDisabled && !transparent ? Colors.track : v.bg,
+          backgroundColor: isDisabled && !transparent ? Colors.track : v.bg,
           borderColor: isDisabled ? Colors.track : v.border,
           borderWidth: v.border ? 1.5 : 0,
           borderStyle: v.borderStyle ?? "solid",

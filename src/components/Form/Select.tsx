@@ -32,11 +32,7 @@ export default function Select<T extends string>({
   return (
     <FormField label={label}>
       <Pressable
-        style={[
-          styles.box,
-          styles.boxRow,
-          disabled && styles.disabled,
-        ]}
+        style={[styles.box, styles.boxRow, disabled && styles.disabled]}
         disabled={disabled}
         onPress={() => setOpen((o) => !o)}
         accessibilityRole="button"

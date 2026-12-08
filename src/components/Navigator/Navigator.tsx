@@ -1,7 +1,7 @@
 import { View } from "react-native";
 import { AppText } from "../AppText";
-import {styles} from "./Navigator.styles";
-import {IconButton} from "../Button";
+import { styles } from "./Navigator.styles";
+import { IconButton } from "../Button";
 
 interface NavigatorProps {
   label: string;

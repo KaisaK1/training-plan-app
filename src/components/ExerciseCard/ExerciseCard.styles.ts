@@ -69,7 +69,6 @@ export const styles = StyleSheet.create({
     color: Colors.ink,
   },
 
-
   flex: { flex: 1 },
 
   row: {

@@ -4,10 +4,10 @@ import { Pressable, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { styles } from "./ExerciseCard.styles";
 import { Colors } from "@/constants";
-import SetRowView, {SetPatch, SetTableHeader} from "./SetRowView";
-import {SwipeableCard} from "../Card";
-import {AppText} from "../AppText";
-import {Button} from "../Button";
+import SetRowView, { SetPatch, SetTableHeader } from "./SetRowView";
+import { SwipeableCard } from "../Card";
+import { AppText } from "../AppText";
+import { Button } from "../Button";
 
 interface ExerciseCardProps {
   exercise: StrengthSessionExerciseResponse;

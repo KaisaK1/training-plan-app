@@ -1,6 +1,6 @@
 import { ScrollView, View } from "react-native";
 import Chip from "./Chip";
-import {styles} from "./ExercisePicker.styles";
+import { styles } from "./ExercisePicker.styles";
 
 export default function ChipGroup({
   options,

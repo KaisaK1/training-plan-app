@@ -1,12 +1,12 @@
-// hooks/useRaceForm.ts
 import {
   addDays,
   parseLocalDate,
   startOfToday,
   toLocalDateString,
+  parseDuration,
+  toDurationParts,
 } from "@/utils";
 import { RaceCreateRequest, RaceResponse } from "@/client";
-import { parseDuration, toDurationParts } from "@/utils/duration";
 import { useEffect, useState } from "react";
 
 const initialValues = (race?: RaceResponse) => ({
@@ -41,14 +41,18 @@ export function useRaceForm(
   const errors = {
     date:
       values.date < startOfToday() ? "Pick a date in the future" : undefined,
-    distance: distanceKm === 0 ? "Enter a distance greater than zero" : undefined,
+    distance:
+      distanceKm === 0 ? "Enter a distance greater than zero" : undefined,
     goalTime: goal.valid
       ? undefined
       : "Minutes and seconds must be between 00 and 59",
   };
 
   const canSave =
-      values.name.trim() !== "" && !!distanceKm && !errors.date && !errors.goalTime;
+    values.name.trim() !== "" &&
+    !!distanceKm &&
+    !errors.date &&
+    !errors.goalTime;
 
   const toRequest = (): RaceCreateRequest => ({
     name: values.name.trim(),

@@ -1,6 +1,6 @@
 import { ActivityResponse } from "@/client";
 import { View } from "react-native";
-import {formatDuration, getSport} from "@/utils";
+import { formatDuration, getSport } from "@/utils";
 import { Card } from "../Card";
 import { AppText } from "../AppText";
 

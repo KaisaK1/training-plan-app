@@ -7,14 +7,15 @@ import {
   formatDayLabel,
   formatDistance,
   formatGoalTime,
-  getDaysUntil, getSport,
+  getDaysUntil,
+  getSport,
   parseRaceDate,
 } from "@/utils";
 import { styles } from "./RaceList.styles";
-import {SwipeableCard} from "../Card";
-import {Button} from "../Button";
-import {EmptyState} from "../EmptyState";
-import {Badge} from "../Badge";
+import { SwipeableCard } from "../Card";
+import { Button } from "../Button";
+import { EmptyState } from "../EmptyState";
+import { Badge } from "../Badge";
 
 interface RaceListProps {
   races: RaceResponse[];

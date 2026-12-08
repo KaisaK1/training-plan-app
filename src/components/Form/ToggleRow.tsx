@@ -1,7 +1,7 @@
 import { Switch, View } from "react-native";
 import { AppText } from "../AppText";
 import { Colors } from "@/constants";
-import {styles} from "./Form.styles";
+import { styles } from "./Form.styles";
 
 interface ToggleRowProps {
   title: string;

@@ -1,7 +1,7 @@
 import { View } from "react-native";
 import { AppText } from "../AppText";
 import { formatDuration } from "@/utils";
-import {styles} from "./ZoneDistribution.styles";
+import { styles } from "./ZoneDistribution.styles";
 
 interface Zone {
   id: string;
@@ -42,21 +42,23 @@ export default function ZoneDistribution({
 
   return (
     <View style={{ gap: detailed ? 14 : 8 }}>
-
       <View
-          style={{
-            flexDirection: "row",
-            height,
-            borderRadius: height / 2.4,
-            overflow: "hidden",
-            gap: 2,
-          }}
+        style={{
+          flexDirection: "row",
+          height,
+          borderRadius: height / 2.4,
+          overflow: "hidden",
+          gap: 2,
+        }}
       >
         {zones.map((z, i) => {
           const value = values[i] ?? 0;
 
           return value > 0 ? (
-              <View key={z.id} style={{ flex: value, backgroundColor: z.color }} />
+            <View
+              key={z.id}
+              style={{ flex: value, backgroundColor: z.color }}
+            />
           ) : null;
         })}
       </View>

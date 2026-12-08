@@ -1,9 +1,9 @@
 import { Pressable, View } from "react-native";
-import {Colors} from "@/constants";
+import { Colors } from "@/constants";
 import { styles } from "./MonthGrid.styles";
 import { AppText } from "../AppText";
 import Dot from "./Dot";
-import {getSport} from "@/utils";
+import { getSport } from "@/utils";
 
 interface DayCellProps {
   date: Date;

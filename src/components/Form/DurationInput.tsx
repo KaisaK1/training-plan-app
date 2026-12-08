@@ -3,7 +3,7 @@ import { TextInput, View } from "react-native";
 import { AppText } from "../AppText";
 import { Colors } from "@/constants";
 import { DurationParts } from "@/utils";
-import {styles} from "./Form.styles";
+import { styles } from "./Form.styles";
 
 interface DurationInputProps {
   value: DurationParts;

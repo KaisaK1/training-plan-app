@@ -1,7 +1,7 @@
 import { View } from "react-native";
-import {Colors, Weekdays} from "@/constants";
+import { Colors, Weekdays } from "@/constants";
 import { styles } from "./MonthGrid.styles";
-import {getMonthGrid, getSport} from "@/utils";
+import { getMonthGrid, getSport } from "@/utils";
 import { ActivityResponse } from "@/client";
 import { AppText } from "../AppText";
 import DayCell from "./DayCell";

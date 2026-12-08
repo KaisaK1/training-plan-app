@@ -1,5 +1,4 @@
-// hooks/useRemovePlan.ts: the one place that confirms and deactivates a plan
-import { confirmDestructive, withErrorAlert } from "@/utils/alert";
+import { confirmDestructive, withErrorAlert } from "@/utils";
 import { StrengthPlanService } from "@/client";
 
 export function useRemovePlan(onRemoved?: () => void) {

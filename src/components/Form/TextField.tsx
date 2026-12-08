@@ -12,12 +12,7 @@ export default function TextField({ suffix, style, ...rest }: TextFieldProps) {
     <TextInput
       placeholderTextColor={Colors.subtitle}
       {...rest}
-      style={[
-        styles.box,
-        styles.input,
-        suffix ? styles.grow : null,
-        style,
-      ]}
+      style={[styles.box, styles.input, suffix ? styles.grow : null, style]}
     />
   );
 
