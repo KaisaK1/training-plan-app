@@ -14,23 +14,23 @@ import { confirmDestructive, pluralize } from "@/utils";
 export default function StrengthSessionScreen() {
   const router = useRouter();
   const { externalId } = useLocalSearchParams<{ externalId: string }>();
-  const s = useStrengthSession(externalId);
+  const session = useStrengthSession(externalId);
   const picker = useSheet();
 
   const finish = useAsyncAction(
     async () => {
-      await s.finish();
+      await session.finish();
       router.replace("/strength");
     },
     { errorTitle: "Could not finish workout" },
   );
 
   const onFinish = () =>
-    s.remainingSets === 0
+    session.remainingSets === 0
       ? finish.run()
       : confirmDestructive({
           title: "Finish workout?",
-          message: `${pluralize(s.remainingSets, "set")} not marked done.`,
+          message: `${pluralize(session.remainingSets, "set")} not marked done.`,
           confirmText: "Finish",
           cancelText: "Keep going",
           destructive: false,
@@ -41,12 +41,11 @@ export default function StrengthSessionScreen() {
     <Screen
       header={
         <ScreenHeader
-          title={s.session?.planName ?? ""}
+          title={session.session?.planName ?? ""}
           left={<BackButton />}
           right={
             <Button
               title="Finish"
-              size="medium"
               loading={finish.loading}
               onPress={onFinish}
             />
@@ -55,23 +54,23 @@ export default function StrengthSessionScreen() {
       }
     >
       <ScreenSection gap={10}>
-        {s.exercises.map((ex, i) => (
+        {session.exercises.map((exercise, i) => (
           <ExerciseCard
-            key={ex.externalId}
-            exercise={ex}
-            defaultExpanded={i === s.activeIndex}
+            key={exercise.externalId}
+            exercise={exercise}
+            defaultExpanded={i === session.activeIndex}
             onChangeSet={(setId, patch) =>
-              s.updateSet(ex.externalId, setId, patch)
+              session.updateSet(exercise.externalId, setId, patch)
             }
             onCommitSet={(setId, patch) =>
-              s.commitSet(ex.externalId, setId, patch)
+              session.commitSet(exercise.externalId, setId, patch)
             }
-            onAddSet={() => s.addSet(ex)}
+            onAddSet={() => session.addSet(exercise)}
             onRemoveSet={(setId) =>
               confirmDestructive({
                 title: "Remove set?",
                 message: "Are you sure you want to remove this set?",
-                onConfirm: () => s.removeSet(ex, setId),
+                onConfirm: () => session.removeSet(exercise, setId),
               })
             }
             onDeleteExercise={() =>
@@ -79,7 +78,7 @@ export default function StrengthSessionScreen() {
                 title: "Remove exercise?",
                 message:
                   "Are you sure you want to remove this exercise from your workout?",
-                onConfirm: () => s.removeExercise(ex),
+                onConfirm: () => session.removeExercise(exercise),
               })
             }
           />
@@ -95,9 +94,9 @@ export default function StrengthSessionScreen() {
 
       <ExercisePicker
         visible={picker.visible}
-        excludeIds={s.exercises.map((e) => e.exerciseExternalId)}
+        excludeIds={session.exercises.map((e) => e.exerciseExternalId)}
         onClose={picker.close}
-        onPick={s.addExercise}
+        onPick={session.addExercise}
       />
     </Screen>
   );

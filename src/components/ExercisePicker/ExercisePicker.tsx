@@ -1,11 +1,11 @@
 import { ActivityIndicator, FlatList, Modal, View } from "react-native";
-import { ExerciseRequest, ExerciseResponse, ExerciseService } from "@/client";
 import { useState } from "react";
+import { ExerciseRequest, ExerciseResponse, ExerciseService } from "@/client";
 import { useAsyncAction, useFetch } from "@/hooks";
 import { parseMuscleGroups } from "@/utils";
+import { MUSCLE_GROUPS } from "@/constants";
 import { SheetHeader } from "../BottomSheet";
 import { TextField } from "../Form";
-import { MUSCLE_GROUPS } from "@/constants";
 import ExerciseCreateForm from "./ExerciseCreateForm";
 import ChipGroup from "./ChipGroup";
 import { AppText } from "../AppText";
@@ -22,26 +22,10 @@ interface ExercisePickerProps {
 
 export default function ExercisePicker({
   visible,
-  onClose,
-  ...rest
-}: ExercisePickerProps) {
-  return (
-    <Modal
-      visible={visible}
-      animationType="slide"
-      presentationStyle="pageSheet"
-      onRequestClose={onClose}
-    >
-      <PickerContent onClose={onClose} {...rest} />
-    </Modal>
-  );
-}
-
-function PickerContent({
   excludeIds = [],
   onClose,
   onPick,
-}: Omit<ExercisePickerProps, "visible">) {
+}: ExercisePickerProps) {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [creating, setCreating] = useState(false);
@@ -83,67 +67,76 @@ function PickerContent({
   );
 
   return (
-    <View style={styles.screen}>
-      <SheetHeader
-        title={creating ? "Create exercise" : "Add exercise"}
-        onClose={onClose}
-      />
-
-      {creating ? (
-        <ExerciseCreateForm
-          loading={create.loading}
-          onSubmit={create.run}
-          onCancel={() => setCreating(false)}
+    <Modal
+      visible={visible}
+      animationType="slide"
+      presentationStyle="pageSheet"
+      onRequestClose={onClose}
+    >
+      <View style={styles.screen}>
+        <SheetHeader
+          title={creating ? "Create exercise" : "Add exercise"}
+          onClose={onClose}
         />
-      ) : (
-        <>
-          <TextField
-            value={search}
-            onChangeText={setSearch}
-            placeholder="Search exercises"
-          />
-          <ChipGroup
-            scrollable
-            options={["All", ...MUSCLE_GROUPS]}
-            selected={[category]}
-            onToggle={setCategory}
-          />
 
-          <FlatList
-            data={exercises}
-            keyExtractor={(e) => e.externalId}
-            keyboardShouldPersistTaps="handled"
-            contentContainerStyle={styles.list}
-            ListEmptyComponent={
-              loading ? (
-                <ActivityIndicator />
-              ) : (
-                <AppText variant="caption" align="center">
-                  No exercises found.
-                </AppText>
-              )
-            }
-            renderItem={({ item }) => (
-              <Card padding="small" onPress={() => pick.run(item)}>
-                <View style={{ flex: 1 }}>
-                  <AppText variant="title">{item.name}</AppText>
-                  <AppText variant="caption" size="xs">
-                    {item.muscleGroup}
+        {creating ? (
+          <ExerciseCreateForm
+            loading={create.loading}
+            onSubmit={create.run}
+            onCancel={() => setCreating(false)}
+          />
+        ) : (
+          <>
+            <TextField
+              value={search}
+              onChangeText={setSearch}
+              placeholder="Search exercises"
+            />
+
+            <ChipGroup
+              scrollable
+              options={["All", ...MUSCLE_GROUPS]}
+              selected={[category]}
+              onToggle={setCategory}
+            />
+
+            <FlatList
+              style={{ flex: 1 }}
+              data={exercises}
+              keyExtractor={(e) => e.externalId}
+              keyboardShouldPersistTaps="handled"
+              contentContainerStyle={styles.list}
+              ListEmptyComponent={
+                loading ? (
+                  <ActivityIndicator />
+                ) : (
+                  <AppText variant="caption" align="center">
+                    No exercises found.
                   </AppText>
-                </View>
-                <AppText weight="semibold">+ Add</AppText>
-              </Card>
-            )}
-          />
+                )
+              }
+              renderItem={({ item }) => (
+                <Card padding="small" onPress={() => pick.run(item)}>
+                  <View style={{ flex: 1 }}>
+                    <AppText variant="title">{item.name}</AppText>
+                    <AppText variant="caption" size="xs">
+                      {item.muscleGroup}
+                    </AppText>
+                  </View>
+                  <AppText weight="semibold">+ Add</AppText>
+                </Card>
+              )}
+            />
 
-          <Button
-            title="Create custom exercise"
-            variant="outline"
-            fullWidth
-            onPress={() => setCreating(true)}
-          />
-        </>
-      )}
-    </View>
+            <Button
+              title="Create custom exercise"
+              variant="outline"
+              fullWidth
+              onPress={() => setCreating(true)}
+            />
+          </>
+        )}
+      </View>
+    </Modal>
   );
 }

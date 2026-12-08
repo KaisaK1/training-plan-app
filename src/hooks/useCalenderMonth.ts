@@ -1,10 +1,10 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { dateKey, getMonthGrid, startOfMonth } from "@/utils";
 
 export function useCalendarMonth() {
   const [month, setMonth] = useState(() => startOfMonth(new Date()));
   const [selectedKey, setSelectedKey] = useState(() => dateKey(new Date()));
-  const grid = useMemo(() => getMonthGrid(month), [month]);
+  const grid = getMonthGrid(month);
 
   const changeMonth = (delta: number) => {
     const next = new Date(month.getFullYear(), month.getMonth() + delta, 1);

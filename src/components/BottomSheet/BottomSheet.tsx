@@ -31,12 +31,7 @@ export default function BottomSheet({
   keyboardAvoiding = false,
 }: BottomSheetProps) {
   return (
-    <Modal
-      visible={visible}
-      transparent
-      animationType="slide"
-      onRequestClose={onClose}
-    >
+    <Modal visible={visible} transparent onRequestClose={onClose}>
       <KeyboardAvoidingView
         style={styles.root}
         enabled={keyboardAvoiding}

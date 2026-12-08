@@ -11,7 +11,7 @@ export type SetPatch = Partial<
   Pick<StrengthSessionSetResponse, "weightKg" | "reps" | "completed">
 >;
 
-const COL = { number: 20, check: 44, remove: 36, gap: 8 } as const;
+const COL = { number: 25, check: 44, remove: 36, gap: 8 } as const;
 
 export function SetTableHeader() {
   return (

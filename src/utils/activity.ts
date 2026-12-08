@@ -3,22 +3,38 @@ import { ActivityResponse } from "@/client";
 import { Sports } from "@/constants";
 import { Stat } from "@/components";
 
-export const getActivityStats = (a: ActivityResponse): Stat[] => {
-  const bpm = (v?: number | null) => (v != null ? `${v} bpm` : "–");
+export const getActivityStats = (activity: ActivityResponse): Stat[] => {
+  const bpm = (value?: number | null) => (value != null ? `${value} bpm` : "–");
+
+  const pace =
+    activity.avgSpeed != null && activity.avgSpeed > 0
+      ? `${Math.floor(1000 / activity.avgSpeed / 60)}:${String(
+          Math.floor((1000 / activity.avgSpeed) % 60),
+        ).padStart(2, "0")} min/km`
+      : "–";
+
   return [
-    { label: "Duration", value: formatDuration(a.movingTime) },
-    a.distance
-      ? { label: "Distance", value: `${(a.distance / 1000).toFixed(2)} km` }
+    { label: "Duration", value: formatDuration(activity.movingTime) },
+    activity.distance
+      ? {
+          label: "Distance",
+          value: `${(activity.distance / 1000).toFixed(2)} km`,
+        }
       : null,
-    { label: "Avg HR", value: bpm(a.avgHeartRate) },
-    { label: "Max HR", value: bpm(a.maxHeartRate) },
-    a.avgSpeed
-      ? { label: "Avg speed", value: `${(a.avgSpeed * 3.6).toFixed(1)} km/h` }
+    { label: "Avg HR", value: bpm(activity.avgHeartRate) },
+    { label: "Max HR", value: bpm(activity.maxHeartRate) },
+    activity.activityType === "RUNNING"
+      ? { label: "Avg pace", value: pace }
+      : activity.avgSpeed != null
+        ? {
+            label: "Avg speed",
+            value: `${(activity.avgSpeed * 3.6).toFixed(1)} km/h`,
+          }
+        : null,
+    activity.avgPower != null
+      ? { label: "Avg power", value: `${activity.avgPower} W` }
       : null,
-    a.avgPower != null
-      ? { label: "Avg power", value: `${a.avgPower} W` }
-      : null,
-  ].filter((s): s is Stat => s !== null);
+  ].filter((stat): stat is Stat => stat !== null);
 };
 
 export const getSport = (type?: string | null) =>

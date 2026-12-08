@@ -12,12 +12,7 @@ import {
 } from "@/components";
 import { ActivityIndicator } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import {
-  useAsyncAction,
-  useRemovePlan,
-  useSheet,
-  useStrengthPlanForm,
-} from "@/hooks";
+import { useAsyncAction, useSheet, useStrengthPlanForm } from "@/hooks";
 import { StrengthPlanService } from "@/client";
 import { pluralize } from "@/utils";
 
@@ -28,7 +23,6 @@ export default function CreatePlanScreen() {
 
   const form = useStrengthPlanForm(externalId);
   const picker = useSheet();
-  const removePlan = useRemovePlan(() => router.back());
 
   const save = useAsyncAction(
     async () => {
@@ -100,16 +94,6 @@ export default function CreatePlanScreen() {
               disabled={!form.canSave}
               onPress={save.run}
             />
-            {isEditing && (
-              <Button
-                title="Remove plan"
-                variant="outline"
-                fullWidth
-                onPress={() =>
-                  removePlan({ externalId: externalId!, name: form.name })
-                }
-              />
-            )}
           </ScreenSection>
         </>
       )}

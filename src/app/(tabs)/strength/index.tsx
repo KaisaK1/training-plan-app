@@ -4,7 +4,7 @@ import {
   StrengthPlanService,
   StrengthSessionService,
 } from "@/client";
-import { useAsyncAction, useFetch, useRemovePlan } from "@/hooks";
+import { useAsyncAction, useFetch } from "@/hooks";
 import { useRouter } from "expo-router";
 import {
   AppText,
@@ -14,7 +14,7 @@ import {
   ScreenSection,
   EmptyState,
 } from "@/components";
-import { pluralize } from "@/utils";
+import { pluralize, confirmDestructive, withErrorAlert } from "@/utils";
 
 export default function StrengthScreen() {
   const router = useRouter();
@@ -23,7 +23,15 @@ export default function StrengthScreen() {
     () => StrengthPlanService.getStrengthPlans(),
     { refetchOnFocus: true },
   );
-  const removePlan = useRemovePlan(refetch);
+  const removePlan = (plan: StrengthPlanResponse) =>
+    confirmDestructive({
+      title: "Remove plan",
+      message: `"${plan.name}" will be removed from your workout plans.`,
+      onConfirm: withErrorAlert(async () => {
+        await StrengthPlanService.deactivateStrengthPlan(plan.externalId);
+        await refetch();
+      }, "Could not remove plan"),
+    });
 
   const startSession = useAsyncAction(
     async (plan: StrengthPlanResponse) => {
@@ -38,7 +46,7 @@ export default function StrengthScreen() {
     { errorTitle: "Could not start workout" },
   );
 
-  const activePlans = (plans ?? []).filter((p) => p.active);
+  const activePlans = (plans ?? []).filter((plan) => plan.active);
 
   return (
     <Screen

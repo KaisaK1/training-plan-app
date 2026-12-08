@@ -26,7 +26,6 @@ import {
   RaceService,
 } from "@/client";
 import { useAsyncAction, useCalendarMonth, useFetch, useSheet } from "@/hooks";
-import { useMemo } from "react";
 
 export default function CalendarScreen() {
   const calendar = useCalendarMonth();
@@ -47,17 +46,16 @@ export default function CalendarScreen() {
     RaceService.getRaces(),
   );
 
-  const plannedRaces = useMemo(
-    () => (races ?? []).filter((r) => r.status === RaceResponse.status.PLANNED),
-    [races],
+  const plannedRaces = (races ?? []).filter(
+    (race) => race.status === RaceResponse.status.PLANNED,
   );
-  const raceKeys = useMemo(
-    () => new Set(plannedRaces.map((r) => dateKey(parseRaceDate(r.date)))),
-    [plannedRaces],
+
+  const raceKeys = new Set(
+    plannedRaces.map((race) => dateKey(parseRaceDate(race.date))),
   );
-  const activitiesByDay = useMemo(
-    () => groupBy(activities ?? [], (a) => dateKey(new Date(a.startTime))),
-    [activities],
+
+  const activitiesByDay = groupBy(activities ?? [], (activity) =>
+    dateKey(new Date(activity.startTime)),
   );
 
   const saveRace = useAsyncAction(
@@ -81,7 +79,7 @@ export default function CalendarScreen() {
 
   const selectedActivities = activitiesByDay[calendar.selectedKey] ?? [];
   const dayTotal = selectedActivities.reduce(
-    (sum, a) => sum + (a.movingTime ?? 0),
+    (sum, activity) => sum + (activity.movingTime ?? 0),
     0,
   );
 
