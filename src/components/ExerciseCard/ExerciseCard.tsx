@@ -1,11 +1,13 @@
 import { StrengthSessionExerciseResponse } from "@/client";
 import { useEffect, useState } from "react";
-import { Pressable, View, Text } from "react-native";
-import Swipeable from "react-native-gesture-handler/ReanimatedSwipeable";
+import { Pressable, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { styles } from "@/components/ExerciseCard/ExerciseCard.styles";
-import { SetRowView } from "../SetRowView";
-import { SetPatch } from "@/components/SetRowView/SetRowView";
+import { styles } from "./ExerciseCard.styles";
+import { Colors } from "@/constants";
+import SetRowView, {SetPatch, SetTableHeader} from "./SetRowView";
+import {SwipeableCard} from "../Card";
+import {AppText} from "../AppText";
+import {Button} from "../Button";
 
 interface ExerciseCardProps {
   exercise: StrengthSessionExerciseResponse;
@@ -27,102 +29,61 @@ export default function ExerciseCard({
   onDeleteExercise,
 }: ExerciseCardProps) {
   const [expanded, setExpanded] = useState(defaultExpanded);
-
-  useEffect(() => {
-    setExpanded(defaultExpanded);
-  }, [defaultExpanded]);
+  useEffect(() => setExpanded(defaultExpanded), [defaultExpanded]);
 
   const sets = exercise.sets ?? [];
-  const doneCount = sets.filter((s) => s.completed).length;
-
-  const renderRightActions = () => (
-    <Pressable
-      style={{
-        backgroundColor: "#E53935",
-        justifyContent: "center",
-        alignItems: "center",
-        width: 85,
-        borderRadius: 16,
-        marginBottom: 10,
-        marginLeft: 8,
-      }}
-      onPress={onDeleteExercise}
-      accessibilityRole="button"
-      accessibilityLabel="Delete exercise"
-    >
-      <Ionicons name="trash-outline" size={24} color="#FFFFFF" />
-
-      <Text
-        style={{
-          color: "#FFFFFF",
-          fontWeight: "600",
-          marginTop: 4,
-        }}
-      >
-        Delete
-      </Text>
-    </Pressable>
-  );
+  const done = sets.filter((s) => s.completed).length;
 
   return (
-    <Swipeable
-      renderRightActions={renderRightActions}
-      rightThreshold={40}
-      overshootRight={false}
-      friction={2}
+    <SwipeableCard
+      direction="column"
+      actions={[
+        { title: "Delete", variant: "danger", onPress: onDeleteExercise },
+      ]}
     >
-      <View style={styles.card}>
-        <Pressable
-          style={styles.cardHeader}
-          onPress={() => setExpanded((e) => !e)}
-          accessibilityRole="button"
-          accessibilityState={{ expanded }}
-        >
-          <View style={{ flex: 1 }}>
-            <Text style={styles.exerciseName}>{exercise.exerciseName}</Text>
+      <Pressable
+        style={styles.header}
+        onPress={() => setExpanded((e) => !e)}
+        accessibilityRole="button"
+        accessibilityState={{ expanded }}
+      >
+        <View style={{ flex: 1 }}>
+          <AppText variant="title">{exercise.exerciseName}</AppText>
+          <AppText variant="caption">
+            {done}/{sets.length} done
+          </AppText>
+        </View>
+        <Ionicons
+          name={expanded ? "chevron-up" : "chevron-down"}
+          size={20}
+          color={Colors.subtitle}
+        />
+      </Pressable>
 
-            <Text style={styles.exerciseSub}>
-              {doneCount}/{sets.length} done
-            </Text>
+      {expanded && (
+        <>
+          <SetTableHeader />
+          <View style={styles.sets}>
+            {sets.map((s) => (
+              <SetRowView
+                key={s.externalId}
+                row={s}
+                canRemove={sets.length > 1}
+                onChange={(patch) => onChangeSet(s.externalId, patch)}
+                onCommit={(patch) => onCommitSet(s.externalId, patch)}
+                onRemove={() => onRemoveSet(s.externalId)}
+              />
+            ))}
           </View>
-
-          <Text style={styles.chevron}>{expanded ? "⌃" : "⌄"}</Text>
-        </Pressable>
-
-        {expanded && (
-          <>
-            <View style={styles.headerLabels}>
-              <Text style={[styles.colLabel, { width: 25 }]}>SET</Text>
-
-              <Text style={[styles.colLabel, styles.colCenter]}>KG</Text>
-
-              <Text style={[styles.colLabel, styles.colCenter]}>REPS</Text>
-
-              <View style={{ width: 88 }} />
-            </View>
-
-            <View style={{ gap: 8 }}>
-              {sets.map((s) => (
-                <SetRowView
-                  key={s.externalId}
-                  row={s}
-                  onChange={(patch) => onChangeSet(s.externalId, patch)}
-                  onCommit={(patch) => onCommitSet(s.externalId, patch)}
-                  onRemove={() => onRemoveSet(s.externalId)}
-                />
-              ))}
-            </View>
-
-            <Pressable
-              style={styles.addSet}
-              onPress={onAddSet}
-              accessibilityRole="button"
-            >
-              <Text style={styles.addSetText}>+ Add set</Text>
-            </Pressable>
-          </>
-        )}
-      </View>
-    </Swipeable>
+          <Button
+            title="+ Add set"
+            variant="dashed"
+            size="small"
+            fullWidth
+            onPress={onAddSet}
+          />
+        </>
+      )}
+    </SwipeableCard>
   );
 }

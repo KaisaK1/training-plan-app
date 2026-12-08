@@ -2,33 +2,8 @@ import { StyleSheet } from "react-native";
 import { Colors } from "@/constants";
 
 export const styles = StyleSheet.create({
-  modalRoot: {
-    flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: Colors.scrim,
-  },
-  sheet: {
-    maxHeight: "85%",
-    backgroundColor: Colors.card,
-    borderTopLeftRadius: 22,
-    borderTopRightRadius: 22,
-    paddingHorizontal: 20,
-    paddingTop: 10,
-    paddingBottom: 28,
-  },
-  handle: {
-    alignSelf: "center",
-    width: 40,
-    height: 5,
-    borderRadius: 3,
-    backgroundColor: "#C9C7BF",
-    marginBottom: 12,
-  },
-  sheetLoading: {
-    height: 200,
-    alignItems: "center",
-    justifyContent: "center",
-  },
+  sheetLoading: { height: 200, alignItems: "center", justifyContent: "center" },
+  scrollContent: { gap: 12, paddingBottom: 8 },
   sheetHeader: { flexDirection: "row", alignItems: "flex-start" },
   sportPill: {
     alignSelf: "flex-start",
@@ -45,15 +20,6 @@ export const styles = StyleSheet.create({
     color: Colors.ink,
   },
   sheetSub: { marginTop: 2, fontSize: 14, color: Colors.subtitle },
-  closeButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: Colors.track,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  closeText: { fontSize: 18, color: Colors.ink },
 
   statRow: { flexDirection: "row", gap: 8 },
   stat: {
@@ -70,17 +36,8 @@ export const styles = StyleSheet.create({
     color: Colors.ink,
   },
 
+  zones: { gap: 15 },
   blockTitle: { fontSize: 14, fontWeight: "700", color: Colors.ink },
-  zoneLegend: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    columnGap: 12,
-    rowGap: 4,
-  },
-  zoneLegendItem: { flexDirection: "row", alignItems: "center", gap: 4 },
-  zoneSwatch: { width: 8, height: 8, borderRadius: 2 },
-  zoneLegendText: { fontSize: 12, color: Colors.subtitle },
-
   exerciseRow: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -90,18 +47,11 @@ export const styles = StyleSheet.create({
   },
   exerciseName: { fontSize: 14, color: Colors.ink },
   exerciseSummary: { fontSize: 14, color: Colors.subtitle },
-
-  primaryButton: {
-    marginTop: 4,
-    minHeight: 48,
+  tile: {
+    flexGrow: 1,
+    flexBasis: "47%",
+    backgroundColor: Colors.background,
     borderRadius: 12,
-    backgroundColor: Colors.ink,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  primaryButtonText: {
-    fontSize: 15,
-    fontWeight: "600",
-    color: Colors.background,
+    padding: 12,
   },
 });

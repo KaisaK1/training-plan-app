@@ -1,5 +1,3 @@
-import { RaceResponse } from "@/client";
-
 export const parseRaceDate = (value: string | Date): Date => {
   if (value instanceof Date) {
     return new Date(value.getFullYear(), value.getMonth(), value.getDate());
@@ -27,14 +25,6 @@ export const getDaysUntil = (value: string | Date): number => {
   );
 };
 
-export const formatRaceDate = (value: string | Date): string => {
-  return parseRaceDate(value).toLocaleDateString("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-  });
-};
-
 export const formatDistance = (meters: number | null | undefined) => {
   if (meters == null || !Number.isFinite(meters)) return "";
 
@@ -55,19 +45,4 @@ export const formatGoalTime = (seconds: number | null | undefined) => {
   const pad = (n: number) => String(n).padStart(2, "0");
 
   return `${hours}:${pad(minutes)}:${pad(remainingSeconds)}`;
-};
-
-export const mapActivityType = (type: RaceResponse.type) => {
-  const keys: Record<RaceResponse.type, string> = {
-    [RaceResponse.type.RUNNING]: "Running",
-    [RaceResponse.type.CYCLING]: "Cycling",
-    [RaceResponse.type.XC_SKIING]: "XC skiing",
-    [RaceResponse.type.SWIMMING]: "Swimming",
-    [RaceResponse.type.HIKING]: "Hiking",
-    [RaceResponse.type.WALKING]: "Walking",
-    [RaceResponse.type.OTHER]: "Other",
-    [RaceResponse.type.STRENGTH_TRAINING]: "Strength",
-  };
-
-  return keys[type] ?? type;
 };

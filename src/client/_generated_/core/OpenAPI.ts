@@ -20,7 +20,7 @@ export type OpenAPIConfig = {
 };
 
 export const OpenAPI: OpenAPIConfig = {
-  BASE: "http://localhost:8080",
+  BASE: "http://192.168.1.3:8080",
   VERSION: "0",
   WITH_CREDENTIALS: false,
   CREDENTIALS: "include",

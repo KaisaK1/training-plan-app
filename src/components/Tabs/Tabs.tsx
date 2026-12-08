@@ -6,7 +6,7 @@ export default function Tabs() {
     <NativeTabs
       backgroundColor={Colors.background}
       indicatorColor={Colors.tabsElement}
-      labelStyle={{ selected: { color: Colors.text } }}
+      labelStyle={{ selected: { color: Colors.white } }}
     >
       <NativeTabs.Trigger name="dashboard">
         <NativeTabs.Trigger.Label>Dashboard</NativeTabs.Trigger.Label>

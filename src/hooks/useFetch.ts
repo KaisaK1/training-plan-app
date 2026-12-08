@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useFocusEffect } from "expo-router";
 
 interface UseFetchOptions {
   enabled?: boolean;
   key?: string | number;
+  refetchOnFocus?: boolean;
 }
 
 export function useFetch<T>(
   fetcher: () => Promise<T>,
-  { enabled = true, key }: UseFetchOptions = {},
+  { enabled = true, key, refetchOnFocus = false }: UseFetchOptions = {},
 ) {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(enabled);
@@ -61,5 +63,22 @@ export function useFetch<T>(
     };
   }, [enabled, key, refetch]);
 
-  return { data, loading, error, refetch };
+  const mutate = useCallback((updater: (prev: T | null) => T | null) => {
+    const next = updater(dataRef.current);
+    dataRef.current = next;
+    setData(next);
+  }, []);
+
+  const firstFocus = useRef(true);
+  useFocusEffect(
+    useCallback(() => {
+      if (firstFocus.current) {
+        firstFocus.current = false; // the mount effect already fetched
+        return;
+      }
+      if (refetchOnFocus && enabled) void refetch();
+    }, [refetchOnFocus, enabled, refetch]),
+  );
+
+  return { data, loading, error, refetch, mutate };
 }

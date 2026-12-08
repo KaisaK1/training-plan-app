@@ -2,6 +2,8 @@ import { StyleSheet } from "react-native";
 import { Colors } from "@/constants";
 
 export const styles = StyleSheet.create({
+  header: { flexDirection: "row", alignItems: "center" },
+  sets: { gap: 8 },
   card: {
     backgroundColor: Colors.card,
     borderWidth: 1,
@@ -65,5 +67,63 @@ export const styles = StyleSheet.create({
   addSetText: {
     fontSize: 14,
     color: Colors.ink,
+  },
+
+
+  flex: { flex: 1 },
+
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+
+  input: {
+    flex: 1,
+    height: 44,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 10,
+    backgroundColor: Colors.card,
+    textAlign: "center",
+    fontSize: 17,
+    fontWeight: "600",
+    color: Colors.ink,
+    paddingVertical: 0,
+  },
+
+  inputDone: {
+    backgroundColor: Colors.badgeBackground,
+  },
+
+  check: {
+    width: 44,
+    height: 44,
+    borderRadius: 10,
+    borderWidth: 2,
+    borderColor: Colors.ink,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  checkDone: {
+    backgroundColor: Colors.badgeText,
+    borderColor: Colors.badgeText,
+  },
+
+  checkMark: {
+    fontSize: 20,
+    color: "#FFFFFF",
+  },
+
+  steppers: { flexDirection: "row", gap: 20 },
+
+  box: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    backgroundColor: Colors.background,
+    borderRadius: 10,
+    padding: 6,
   },
 });

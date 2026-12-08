@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View, Text, Pressable, LayoutChangeEvent } from "react-native";
-import { styles } from "@/components/ProgressChart/ProgressChart.styles";
+import { styles } from "./ProgressChart.styles";
 import { Colors } from "@/constants";
 import { HistoricProgressResponse } from "@/client";
 import { formatTotalTime } from "@/utils";

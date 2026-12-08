@@ -1,45 +1,43 @@
-import { View, Text, Pressable } from "react-native";
-import { formatWeekRange } from "@/utils";
-import { styles } from "@/components/Navigator/Navigator.styles";
+import { View } from "react-native";
+import { AppText } from "../AppText";
+import {styles} from "./Navigator.styles";
+import {IconButton} from "../Button";
 
 interface NavigatorProps {
-  weekStart: string;
-  currentWeekStart: string;
-  onChangeWeek: (direction: -1 | 1) => void;
+  label: string;
+  labelVariant?: "caption" | "heading";
+  onPrev: () => void;
+  onNext: () => void;
+  canGoNext?: boolean;
+  prevLabel?: string;
+  nextLabel?: string;
 }
 
 export default function Navigator({
-  weekStart,
-  currentWeekStart,
-  onChangeWeek,
+  label,
+  labelVariant = "caption",
+  onPrev,
+  onNext,
+  canGoNext = true,
+  prevLabel = "Previous",
+  nextLabel = "Next",
 }: NavigatorProps) {
-  const isCurrentOrFutureWeek = weekStart >= currentWeekStart;
-
   return (
     <View style={styles.container}>
-      <Pressable
-        onPress={() => onChangeWeek(-1)}
-        style={styles.arrow}
-        accessibilityRole="button"
-        accessibilityLabel="Previous week"
-      >
-        <Text style={styles.arrowText}>‹</Text>
-      </Pressable>
-
-      <Text style={styles.range}>{formatWeekRange(weekStart)}</Text>
-
-      <Pressable
-        onPress={() => onChangeWeek(1)}
-        disabled={isCurrentOrFutureWeek}
-        style={[styles.arrow, isCurrentOrFutureWeek && styles.disabledArrow]}
-        accessibilityRole="button"
-        accessibilityLabel="Next week"
-        accessibilityState={{
-          disabled: isCurrentOrFutureWeek,
-        }}
-      >
-        <Text style={styles.arrowText}>›</Text>
-      </Pressable>
+      <IconButton
+        icon="chevron-back"
+        variant="filled"
+        accessibilityLabel={prevLabel}
+        onPress={onPrev}
+      />
+      <AppText variant={labelVariant}>{label}</AppText>
+      <IconButton
+        icon="chevron-forward"
+        variant="filled"
+        accessibilityLabel={nextLabel}
+        onPress={onNext}
+        disabled={!canGoNext}
+      />
     </View>
   );
 }

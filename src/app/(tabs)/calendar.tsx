@@ -1,6 +1,17 @@
-import { useState } from "react";
-import { AddRaceSheet, Calendar } from "@/components";
-import { useFetch } from "@/hooks";
+import {
+  ActivitySheet,
+  AddRaceSheet,
+  AppText,
+  ScreenSection,
+  Screen, MonthGrid, ActivityCard, RaceList, Navigator
+} from "@/components";
+import {
+  dateKey,
+  formatDayLabel,
+  formatTotalTime,
+  parseLocalDate,
+  parseRaceDate, confirmDestructive, groupBy
+} from "@/utils";
 import {
   ActivityResponse,
   ActivityService,
@@ -8,149 +19,145 @@ import {
   RaceResponse,
   RaceService,
 } from "@/client";
-import { dateKey } from "@/utils";
-import {
-  parseGoalTime,
-  toLocalDateString,
-} from "@/components/AddRaceSheet/AddRaceSheet";
+import {useAsyncAction, useCalendarMonth, useFetch, useSheet} from "@/hooks";
+import { useMemo } from "react";
 
 export default function CalendarScreen() {
-  const today = new Date();
-  const [month, setMonth] = useState(
-    () => new Date(today.getFullYear(), today.getMonth(), 1),
-  );
-  const [selectedKey, setSelectedKey] = useState(dateKey(today));
+  const calendar = useCalendarMonth();
+  const activitySheet = useSheet<ActivityResponse>();
+  const raceSheet = useSheet<RaceResponse>();
 
-  const [detail, setDetail] = useState<ActivityResponse | null>(null);
-  const [detailVisible, setDetailVisible] = useState(false);
-
-  const [raceSheet, setRaceSheet] = useState(false);
-  const [editingRace, setEditingRace] = useState<RaceResponse | null>(null);
-
-  const from = new Date(month.getFullYear(), month.getMonth(), 1);
-  const to = new Date(month.getFullYear(), month.getMonth() + 1, 0, 23, 59, 59);
-
-  const { data: activities } = useFetch<ActivityResponse[]>(
+  const { data: activities, refetch: refetchActivities } = useFetch<
+    ActivityResponse[]
+  >(
     () =>
       ActivityService.getActivitiesForTimeRange(
-        from.toISOString(),
-        to.toISOString(),
+        calendar.from.toISOString(),
+        calendar.to.toISOString(),
       ),
-    {
-      key: from.toString(),
-    },
+    { key: dateKey(calendar.from) },
   );
-
-  const { data: races } = useFetch<RaceResponse[]>(() =>
+  const { data: races, refetch: refetchRaces } = useFetch<RaceResponse[]>(() =>
     RaceService.getRaces(),
   );
 
-  const plannedRaces = races?.filter(
-    (race) => race.status == RaceResponse.status.PLANNED,
+  const plannedRaces = useMemo(
+    () => (races ?? []).filter((r) => r.status === RaceResponse.status.PLANNED),
+    [races],
+  );
+  const raceKeys = useMemo(
+    () => new Set(plannedRaces.map((r) => dateKey(parseRaceDate(r.date)))),
+    [plannedRaces],
+  );
+  const activitiesByDay = useMemo(
+    () => groupBy(activities ?? [], (a) => dateKey(new Date(a.startTime))),
+    [activities],
   );
 
-  const groupedActivities: Record<string, ActivityResponse[]> = {};
-  (activities ?? []).forEach((activity) => {
-    const key = dateKey(new Date(activity.startTime));
+  const saveRace = useAsyncAction(
+    async (race: RaceCreateRequest) => {
+      if (raceSheet.item)
+        await RaceService.updateRace(raceSheet.item.externalId, race);
+      else await RaceService.createRace(race);
+      raceSheet.close();
+      await refetchRaces();
+    },
+    { errorTitle: "Could not save race" },
+  );
 
-    (groupedActivities[key] ??= []).push(activity);
-  });
+  const deleteRace = useAsyncAction(
+    async (race: RaceResponse) => {
+      await RaceService.deleteRace(race.externalId);
+      await refetchRaces();
+    },
+    { errorTitle: "Could not remove race" },
+  );
 
-  const onChangeMonth = (delta: number) => {
-    setMonth((m) => new Date(m.getFullYear(), m.getMonth() + delta, 1));
-  };
-
-  const onSelectDate = (date: Date) => {
-    setSelectedKey(dateKey(date));
-
-    setMonth((m) =>
-      m.getMonth() === date.getMonth() && m.getFullYear() === date.getFullYear()
-        ? m
-        : new Date(date.getFullYear(), date.getMonth(), 1),
-    );
-  };
-
-  const onOpenActivity = (activityId: string) => {
-    const activity = activities?.find((a) => a.garminActivityId === activityId);
-
-    if (activity) {
-      setDetail(activity);
-      setDetailVisible(true);
-    }
-  };
-
-  const onAddRace = () => {
-    setEditingRace(null);
-    setRaceSheet(true);
-  };
-
-  const onEditRace = (race: RaceResponse) => {
-    setEditingRace(race);
-    setRaceSheet(true);
-  };
-
-  const onSaveRace = async (race: RaceCreateRequest) => {
-    try {
-      const payload = {
-        adaptTrainingPlan: race.adaptTrainingPlan,
-        name: race.name.trim(),
-        date: toLocalDateString(race.date),
-        type: race.type,
-        priority: race.priority,
-        distance: race.distance,
-        goalTime: race.goalTime,
-      };
-
-      if (editingRace) {
-        await RaceService.updateRace(editingRace.externalId, payload);
-      } else {
-        await RaceService.createRace(payload);
-      }
-
-      setRaceSheet(false);
-      setEditingRace(null);
-    } catch (error) {
-      console.error("Failed to save race:", error);
-    }
-  };
-
-  const onCancelRace = async (externalId: string) => {
-    try {
-      await RaceService.deleteRace(externalId);
-      setRaceSheet(false);
-    } catch (error) {
-      console.error("Failed to cancel race:", error);
-    }
-  };
+  const selectedActivities = activitiesByDay[calendar.selectedKey] ?? [];
+  const dayTotal = selectedActivities.reduce(
+    (sum, a) => sum + (a.movingTime ?? 0),
+    0,
+  );
 
   return (
-    <>
-      <Calendar
-        month={month}
-        selectedKey={selectedKey}
-        todayKey={dateKey(today)}
-        groupedActivities={groupedActivities}
-        detail={detail}
-        detailVisible={detailVisible}
-        onSelectDate={onSelectDate}
-        onChangeMonth={onChangeMonth}
-        onOpenActivity={onOpenActivity}
-        onCloseDetail={() => setDetailVisible(false)}
-        races={plannedRaces ?? []}
-        onAddRace={onAddRace}
-        onEditRace={onEditRace}
-        onCancelRace={onCancelRace}
+    <Screen
+      onRefresh={() =>
+        Promise.allSettled([refetchActivities(), refetchRaces()])
+      }
+    >
+      <ScreenSection>
+        <Navigator
+          label={calendar.month.toLocaleDateString("en-US", {
+            month: "long",
+            year: "numeric",
+          })}
+          labelVariant="heading"
+          onPrev={() => calendar.changeMonth(-1)}
+          onNext={() => calendar.changeMonth(1)}
+          prevLabel="Previous month"
+          nextLabel="Next month"
+        />
+        <MonthGrid
+          grid={calendar.grid}
+          selectedKey={calendar.selectedKey}
+          todayKey={dateKey(new Date())}
+          activitiesByDay={activitiesByDay}
+          raceKeys={raceKeys}
+          onSelectDate={calendar.selectDate}
+        />
+      </ScreenSection>
+
+      <ScreenSection
+        gap={8}
+        title={formatDayLabel(parseLocalDate(calendar.selectedKey), {
+          weekday: "long",
+        })}
+        action={
+          dayTotal > 0 ? (
+            <AppText variant="caption">
+              {formatTotalTime(dayTotal)} total
+            </AppText>
+          ) : undefined
+        }
+      >
+        {selectedActivities.length === 0 ? (
+          <AppText variant="caption">No activities on this day</AppText>
+        ) : (
+          selectedActivities.map((activity) => (
+            <ActivityCard
+              key={activity.garminActivityId}
+              activity={activity}
+              onPress={() => activitySheet.open(activity)}
+            />
+          ))
+        )}
+      </ScreenSection>
+
+      <RaceList
+        races={plannedRaces}
+        onAdd={() => raceSheet.open()}
+        onEdit={raceSheet.open}
+        onDelete={(race) =>
+          confirmDestructive({
+            title: "Remove race?",
+            message: `"${race.name}" will be removed from your calendar.`,
+            onConfirm: () => deleteRace.run(race),
+          })
+        }
       />
 
-      <AddRaceSheet
-        visible={raceSheet}
-        initial={editingRace ?? undefined}
-        onClose={() => {
-          setRaceSheet(false);
-          setEditingRace(null);
-        }}
-        onSave={onSaveRace}
+      <ActivitySheet
+        visible={activitySheet.visible}
+        activity={activitySheet.item ?? null}
+        onClose={activitySheet.close}
       />
-    </>
+      <AddRaceSheet
+        visible={raceSheet.visible}
+        initial={raceSheet.item}
+        saving={saveRace.loading}
+        onClose={raceSheet.close}
+        onSave={saveRace.run}
+      />
+    </Screen>
   );
 }

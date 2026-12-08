@@ -54,3 +54,19 @@ export const PwrZones: { id: PwrZoneId; label: string; color: string }[] = [
   { id: "Z6", label: "Anaerobic", color: Colors.anaerobic },
   { id: "Z7", label: "Neuromuscular", color: Colors.neuromuscular },
 ];
+
+export const RacePriorityColors = {
+  A: { color: Colors.ink, textColor: Colors.white },
+  B: { color: Colors.subtitle, textColor: Colors.white },
+  C: { color: Colors.track, textColor: Colors.ink },
+} as const;
+
+export const MUSCLE_GROUPS = [
+  "Chest",
+  "Back",
+  "Legs",
+  "Glutes",
+  "Shoulders",
+  "Arms",
+  "Core",
+] as const;

@@ -2,18 +2,27 @@ import { StyleSheet } from "react-native";
 import { Colors } from "@/constants";
 
 export const styles = StyleSheet.create({
-  container: {
+  safe: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
     backgroundColor: Colors.background,
   },
-  title: {
-    fontSize: 20,
-    fontWeight: "600",
+  content: {
+    paddingHorizontal: 20,
+    paddingTop: 28,
+    paddingBottom: 32,
+    gap: 16,
   },
-  subtitle: {
-    marginTop: 8,
-    color: Colors.subtitle,
+  header: {
+    gap: 6,
   },
+  sections: {
+    gap: 24,
+  },
+  sectionHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+  },
+  title: { flexShrink: 1 },
 });

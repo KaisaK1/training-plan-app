@@ -24,7 +24,6 @@ export const Colors = {
   borderDark: "#9A9890",
   badgeBackground: "#DDEBD8",
   badgeText: "#2F6B3A",
-  alert: "#B04444",
   scrim: "rgba(22,24,26,0.45)",
   run: "#3A6EA5",
   swim: "#1F9AA8",
@@ -39,4 +38,5 @@ export const Colors = {
   dark: "#17191A",
   race: "#C58B00",
   raceBackground: "#F4E9C9",
+  disabledText: "#8A8D91",
 } as const;

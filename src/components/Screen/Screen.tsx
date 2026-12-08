@@ -1,22 +1,59 @@
-import { Text, View } from "react-native";
-import type { ReactNode } from "react";
-import { styles } from "@/components/Screen/Screen.styles";
+import { ReactNode, useState } from "react";
+import {
+  RefreshControl,
+  ScrollView,
+  StyleProp,
+  View,
+  ViewStyle,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { styles } from "./Screen.styles";
+import { AppText } from "../AppText";
 
-interface ScreenProps {
-  children?: ReactNode;
-}
+type ScreenProps = {
+  header?: ReactNode | string;
+  children: ReactNode;
+  onRefresh?: () => void;
+  contentStyle?: StyleProp<ViewStyle>;
+};
 
-export default function Screen({ children }: Readonly<ScreenProps>) {
+export default function Screen({
+  header,
+  children,
+  onRefresh,
+  contentStyle,
+}: ScreenProps) {
+  const [refreshing, setRefreshing] = useState(false);
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    try {
+      onRefresh?.();
+    } finally {
+      setRefreshing(false);
+    }
+  };
   return (
-    <View style={styles.container}>
-      {children ?? (
-        <>
-          <Text style={styles.title}>Coming soon</Text>
-          <Text style={styles.subtitle}>
-            This feature is currently under development.
-          </Text>
-        </>
-      )}
-    </View>
+    <SafeAreaView style={styles.safe}>
+      <ScrollView
+        contentContainerStyle={[styles.content, contentStyle]}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive"
+        automaticallyAdjustKeyboardInsets
+        refreshControl={
+          onRefresh ? (
+            <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
+          ) : undefined
+        }
+      >
+        {typeof header === "string" ? (
+          <AppText variant="display">{header}</AppText>
+        ) : header ? (
+          <View style={styles.header}>{header}</View>
+        ) : null}
+        <View style={styles.sections}>{children}</View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
