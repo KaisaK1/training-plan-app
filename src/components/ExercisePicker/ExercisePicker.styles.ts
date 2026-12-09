@@ -13,4 +13,5 @@ export const styles = StyleSheet.create({
   selected: { backgroundColor: Colors.ink },
   row: { flexDirection: "row", gap: 9 },
   wrap: { flexWrap: "wrap" },
+  scroll: { flexGrow: 0, flexShrink: 0 },
 });

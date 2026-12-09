@@ -25,11 +25,12 @@ export default function ChipGroup({
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
+      style={styles.scroll}
       contentContainerStyle={styles.row}
     >
       {chips}
     </ScrollView>
   ) : (
-    <View style={[styles.row, { flexWrap: "wrap" }]}>{chips}</View>
+    <View style={[styles.row, styles.wrap]}>{chips}</View>
   );
 }

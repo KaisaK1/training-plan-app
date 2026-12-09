@@ -781,6 +781,10 @@
           },
           "active": {
             "type": "boolean"
+          },
+          "activeSessionExternalId": {
+            "type": "string",
+            "format": "uuid"
           }
         },
         "required": ["active", "externalId", "name"]

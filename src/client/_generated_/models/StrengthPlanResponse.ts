@@ -8,4 +8,5 @@ export type StrengthPlanResponse = {
   name: string;
   exercises?: Array<StrengthPlanExerciseResponse>;
   active: boolean;
+  activeSessionExternalId?: string;
 };

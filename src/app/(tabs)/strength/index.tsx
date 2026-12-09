@@ -87,8 +87,7 @@ export default function StrengthScreen() {
               </AppText>
             </View>
             <Button
-              title="Start"
-              disabled={startSession.loading}
+              title={plan.activeSessionExternalId ? "Continue" : "Start"}
               onPress={() => startSession.run(plan)}
             />
           </SwipeableCard>
