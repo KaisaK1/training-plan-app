@@ -3,9 +3,10 @@ import { styles } from "./ActivitySheet.styles";
 import {
   formatClock,
   formatDayLabel,
+  formatGroup,
   getActivityStats,
-  getExerciseSummary,
   getSport,
+  groupSets,
 } from "@/utils";
 import { ActivityResponse } from "@/client";
 import { HrZones, PwrZones } from "@/constants";
@@ -69,14 +70,31 @@ export default function ActivitySheet({
 
           {!!activity.exercises?.length && (
             <ScreenSection title="Exercises" gap={0}>
-              {activity.exercises.map((e, i) => (
-                <View key={`${e.exerciseName}-${i}`} style={styles.exerciseRow}>
-                  <AppText size="sm">{e.exerciseName}</AppText>
-                  <AppText size="sm" color="subtitle">
-                    {getExerciseSummary(e)}
-                  </AppText>
-                </View>
-              ))}
+              {activity.exercises.map((exercise, i) => {
+                const groups = groupSets(exercise.sets);
+                return (
+                  <View
+                    key={`${exercise.exerciseName}-${i}`}
+                    style={styles.exerciseRow}
+                  >
+                    <AppText
+                      size="sm"
+                      weight="medium"
+                      style={styles.exerciseName}
+                    >
+                      {exercise.exerciseName}
+                    </AppText>
+
+                    <View style={styles.setsColumn}>
+                      {groups.map((group, gi) => (
+                        <AppText key={gi} size="sm" color="subtitle">
+                          {formatGroup(group)}
+                        </AppText>
+                      ))}
+                    </View>
+                  </View>
+                );
+              })}
             </ScreenSection>
           )}
         </>

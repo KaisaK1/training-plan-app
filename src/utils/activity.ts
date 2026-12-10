@@ -25,7 +25,7 @@ export const getActivityStats = (activity: ActivityResponse): Stat[] => {
     { label: "Max HR", value: bpm(activity.maxHeartRate) },
     activity.activityType === "RUNNING"
       ? { label: "Avg pace", value: pace }
-      : activity.avgSpeed != null
+      : activity.avgSpeed != null && activity.avgSpeed > 0
         ? {
             label: "Avg speed",
             value: `${(activity.avgSpeed * 3.6).toFixed(1)} km/h`,

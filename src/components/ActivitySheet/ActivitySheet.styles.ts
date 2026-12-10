@@ -41,11 +41,17 @@ export const styles = StyleSheet.create({
   exerciseRow: {
     flexDirection: "row",
     justifyContent: "space-between",
-    paddingVertical: 9,
+    alignItems: "flex-start",
+    paddingVertical: 12,
+    gap: 16,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: Colors.border,
   },
-  exerciseName: { fontSize: 14, color: Colors.ink },
+  exerciseName: { fontSize: 14, color: Colors.ink, flex: 1 },
+  setsColumn: {
+    alignItems: "flex-end",
+    gap: 2,
+  },
   exerciseSummary: { fontSize: 14, color: Colors.subtitle },
   tile: {
     flexGrow: 1,
