@@ -1,56 +1,121 @@
-# Welcome to your Expo app 👋
+# Personal Training App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A personal training management application built with **React Native and Expo**, designed to bring endurance training, strength workouts, and race planning together in one place.
+The application integrates with Garmin to retrieve training data and provides tools for tracking strength workouts, reviewing training history, monitoring training volume, and managing upcoming races.
 
-## Get started
+## Screenshots
 
-1. Install dependencies
+### Training overview
 
-   ```bash
-   npm install
-   ```
+| Dashboard | Training calendar |
+|:---:|:---:|
+| ![Dashboard](assets/screenshots/dashboard.png) | ![Calendar](/assets/screenshots/calendar.png) |
 
-2. Start the app
+### Strength training
 
-   ```bash
-   npx expo start
-   ```
+| Workout plans | Active workout |
+|:---:|:---:|
+| ![Workout plans](assets/screenshots/workoutPlans.png) | ![Active workout](assets/screenshots/workout.png) |
 
-In the output, you'll find options to open the app in a
+## Features
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Training Dashboard
+- Overview of weekly training volume.
+- Analysis of time spent in different heart rate zones.
+- Training distribution across different sports.
+- Historical weekly training volume trends.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Training Calendar
+- Calendar view of training activities.
+- Activity history across multiple sports.
+- Detailed activity summaries, including heart rate, pace, distance, duration, and other available metrics.
+- Upcoming race events with target distances and times.
 
-## Get a fresh project
+### Strength Training
+- Create and manage personalized workout plans.
+- Track exercises, sets, weights, and repetitions.
+- Record completed sets during workouts.
 
-When you're ready, run:
+### Garmin Integration
+- Retrieve personal training data through Garmin integration.
+- Combine endurance and strength training in one application.
+- Use training history to review overall training activity.
+
+## Tech Stack
+
+- **React Native** – Mobile application development.
+- **Expo** – Development environment and application tooling.
+- **TypeScript** – Application logic and type safety.
+- **OpenAPI** – Generated API client for backend communication.
+- **Garmin API** – Integration with personal training data.
+
+## Related Repository
+
+The application communicates with a separate backend service responsible for handling backend operations and Garmin integration.
+- **Backend:** [Backend repository](https://github.com/KaisaK1/training-plan-service.git)
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Expo Go or a compatible development build.
+- Access to the application's backend service.
+- Valid Garmin API Key for Garmin-dependent functionality.
+
+### Installation
+
+Install dependencies:
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+### Environment Configuration
 
-### Other setup steps
+Create a `.env.local` file in the project root and configure the required environment variables.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+For example:
 
-## Learn more
+```env
+EXPO_PUBLIC_API_BASE_URL=<Backend URL>
+EXPO_PUBLIC_API_KEY=<API key>
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### Running the Application
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Start the Expo development server:
 
-## Join the community
+```bash
+npx expo start
+```
 
-Join our community of developers creating universal apps.
+Follow the instructions in the terminal to open the application on a device or emulator.
+For a physical device, make sure it can communicate with the backend service. A `localhost` address on your computer will generally need to be replaced with your computer's local network IP address.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Project Structure
+
+```text
+src/
+├── app/          # Application screens and routing
+├── client/       # Generated OpenAPI client
+├── components/   # Reusable UI components
+├── constants/    # Shared constants
+├── hooks/        # Custom React hooks
+└── utils/        # Utility functions
+```
+
+
+
+## Future Development
+
+- AI-assisted training planning based on training history and upcoming races.
+- Personalized training recommendations.
+- Improved analysis of training progress and performance.
+
+## Project Status
+
+This is a personal project developed to support my own training and explore mobile application development with React Native and Expo.
+The application is designed around my personal training workflow. Some functionality depends on access to Garmin data and a properly configured backend service.
+The project is actively developed, with additional features and improvements planned.
