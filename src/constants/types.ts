@@ -64,9 +64,13 @@ export const RacePriorityColors = {
 export const MUSCLE_GROUPS = [
   "Chest",
   "Back",
-  "Legs",
-  "Glutes",
   "Shoulders",
-  "Arms",
+  "Biceps",
+  "Triceps",
+  "Forearms",
+  "Quadriceps",
+  "Hamstrings",
+  "Glutes",
+  "Calves",
   "Core",
 ] as const;
