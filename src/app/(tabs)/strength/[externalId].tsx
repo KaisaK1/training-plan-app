@@ -54,35 +54,37 @@ export default function StrengthSessionScreen() {
       }
     >
       <ScreenSection gap={10}>
-        {session.exercises.map((exercise, i) => (
-          <ExerciseCard
-            key={exercise.externalId}
-            exercise={exercise}
-            defaultExpanded={i === session.activeIndex}
-            onChangeSet={(setId, patch) =>
-              session.updateSet(exercise.externalId, setId, patch)
-            }
-            onCommitSet={(setId, patch) =>
-              session.commitSet(exercise.externalId, setId, patch)
-            }
-            onAddSet={() => session.addSet(exercise)}
-            onRemoveSet={(setId) =>
-              confirmDestructive({
-                title: "Remove set?",
-                message: "Are you sure you want to remove this set?",
-                onConfirm: () => session.removeSet(exercise, setId),
-              })
-            }
-            onDeleteExercise={() =>
-              confirmDestructive({
-                title: "Remove exercise?",
-                message:
-                  "Are you sure you want to remove this exercise from your workout?",
-                onConfirm: () => session.removeExercise(exercise),
-              })
-            }
-          />
-        ))}
+        {session.exercises
+          .toSorted((a, b) => a.position - b.position)
+          .map((exercise, i) => (
+            <ExerciseCard
+              key={exercise.externalId}
+              exercise={exercise}
+              defaultExpanded={i === session.activeIndex}
+              onChangeSet={(setId, patch) =>
+                session.updateSet(exercise.externalId, setId, patch)
+              }
+              onCommitSet={(setId, patch) =>
+                session.commitSet(exercise.externalId, setId, patch)
+              }
+              onAddSet={() => session.addSet(exercise)}
+              onRemoveSet={(setId) =>
+                confirmDestructive({
+                  title: "Remove set?",
+                  message: "Are you sure you want to remove this set?",
+                  onConfirm: () => session.removeSet(exercise, setId),
+                })
+              }
+              onDeleteExercise={() =>
+                confirmDestructive({
+                  title: "Remove exercise?",
+                  message:
+                    "Are you sure you want to remove this exercise from your workout?",
+                  onConfirm: () => session.removeExercise(exercise),
+                })
+              }
+            />
+          ))}
 
         <Button
           title="+ Add exercise"
