@@ -1,7 +1,7 @@
 import { ExerciseRequest } from "@/client";
 import { useState } from "react";
 import { ScrollView } from "react-native";
-import { FormField, TextField } from "../Form";
+import { FormField, Select, TextField } from "../Form";
 import { MUSCLE_GROUPS } from "@/constants";
 import { Button } from "../Button";
 import ChipGroup from "./ChipGroup";
@@ -19,13 +19,27 @@ export default function ExerciseCreateForm({
 }: ExerciseCreateFormProps) {
   const [name, setName] = useState("");
   const [groups, setGroups] = useState<string[]>([]);
-  const [equipment, setEquipment] = useState("");
+  const [equipment, setEquipment] = useState<ExerciseRequest.equipment>(
+    ExerciseRequest.equipment.BODYWEIGHT,
+  );
   const [description, setDescription] = useState("");
 
   const toggleGroup = (g: string) =>
     setGroups((cur) =>
       cur.includes(g) ? cur.filter((x) => x !== g) : [...cur, g],
     );
+
+  const equipmentOptions = [
+    { value: ExerciseRequest.equipment.BARBELL, label: "Barbell" },
+    { value: ExerciseRequest.equipment.DUMBBELL, label: "Dumbbell" },
+    { value: ExerciseRequest.equipment.MACHINE, label: "Machine" },
+    { value: ExerciseRequest.equipment.CABLE, label: "Cable" },
+    { value: ExerciseRequest.equipment.SMITH_MACHINE, label: "Smith Machine" },
+    { value: ExerciseRequest.equipment.KETTLEBELL, label: "Kettlebell" },
+    { value: ExerciseRequest.equipment.MEDICINE_BALL, label: "Medicine Ball" },
+    { value: ExerciseRequest.equipment.BODYWEIGHT, label: "Bodyweight" },
+    { value: ExerciseRequest.equipment.OTHER, label: "Other" },
+  ] as const;
 
   return (
     <ScrollView
@@ -52,13 +66,12 @@ export default function ExerciseCreateForm({
         />
       </FormField>
 
-      <FormField label="Equipment">
-        <TextField
-          value={equipment}
-          onChangeText={setEquipment}
-          placeholder="e.g. Dumbbell, Barbell, Cable"
-        />
-      </FormField>
+      <Select
+        label="Equipment"
+        value={equipment}
+        options={[...equipmentOptions]}
+        onChange={setEquipment}
+      />
 
       <FormField label="Description">
         <TextField
@@ -79,7 +92,7 @@ export default function ExerciseCreateForm({
           onSubmit({
             name: name.trim(),
             muscleGroup: groups.join(", "),
-            equipment: equipment.trim(),
+            equipment,
             description: description.trim(),
           })
         }

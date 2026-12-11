@@ -6,6 +6,19 @@ export type ExerciseResponse = {
   externalId: string;
   name: string;
   muscleGroup?: string;
-  equipment?: string;
+  equipment?: ExerciseResponse.equipment;
   description?: string;
 };
+export namespace ExerciseResponse {
+  export enum equipment {
+    BARBELL = "BARBELL",
+    DUMBBELL = "DUMBBELL",
+    MACHINE = "MACHINE",
+    CABLE = "CABLE",
+    SMITH_MACHINE = "SMITH_MACHINE",
+    KETTLEBELL = "KETTLEBELL",
+    MEDICINE_BALL = "MEDICINE_BALL",
+    BODYWEIGHT = "BODYWEIGHT",
+    OTHER = "OTHER",
+  }
+}

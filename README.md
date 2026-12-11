@@ -7,36 +7,40 @@ The application integrates with Garmin to retrieve training data and provides to
 
 ### Training overview
 
-| Dashboard | Training calendar |
-|:---:|:---:|
+|                   Dashboard                    |               Training calendar               |
+| :--------------------------------------------: | :-------------------------------------------: |
 | ![Dashboard](assets/screenshots/dashboard.png) | ![Calendar](/assets/screenshots/calendar.png) |
 
 ### Strength training
 
-| Workout plans | Active workout |
-|:---:|:---:|
+|                     Workout plans                     |                  Active workout                   |
+| :---------------------------------------------------: | :-----------------------------------------------: |
 | ![Workout plans](assets/screenshots/workoutPlans.png) | ![Active workout](assets/screenshots/workout.png) |
 
 ## Features
 
 ### Training Dashboard
+
 - Overview of weekly training volume.
 - Analysis of time spent in different heart rate zones.
 - Training distribution across different sports.
 - Historical weekly training volume trends.
 
 ### Training Calendar
+
 - Calendar view of training activities.
 - Activity history across multiple sports.
 - Detailed activity summaries, including heart rate, pace, distance, duration, and other available metrics.
 - Upcoming race events with target distances and times.
 
 ### Strength Training
+
 - Create and manage personalized workout plans.
 - Track exercises, sets, weights, and repetitions.
 - Record completed sets during workouts.
 
 ### Garmin Integration
+
 - Retrieve personal training data through Garmin integration.
 - Combine endurance and strength training in one application.
 - Use training history to review overall training activity.
@@ -52,6 +56,7 @@ The application integrates with Garmin to retrieve training data and provides to
 ## Related Repository
 
 The application communicates with a separate backend service responsible for handling backend operations and Garmin integration.
+
 - **Backend:** [Backend repository](https://github.com/KaisaK1/training-plan-service.git)
 
 ## Getting Started
@@ -105,8 +110,6 @@ src/
 ├── hooks/        # Custom React hooks
 └── utils/        # Utility functions
 ```
-
-
 
 ## Future Development
 

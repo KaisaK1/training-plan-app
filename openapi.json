@@ -912,6 +912,13 @@
             "items": {
               "$ref": "#/components/schemas/StrengthSessionSetResponse"
             }
+          },
+          "suggestionType": {
+            "type": "string",
+            "enum": ["INCREASE", "DECREASE", "MAINTAIN", "NO_HISTORY"]
+          },
+          "previousWeightKg": {
+            "type": "number"
           }
         },
         "required": [
@@ -1049,7 +1056,18 @@
             "type": "string"
           },
           "equipment": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "BARBELL",
+              "DUMBBELL",
+              "MACHINE",
+              "CABLE",
+              "SMITH_MACHINE",
+              "KETTLEBELL",
+              "MEDICINE_BALL",
+              "BODYWEIGHT",
+              "OTHER"
+            ]
           },
           "description": {
             "type": "string"
@@ -1071,7 +1089,18 @@
             "type": "string"
           },
           "equipment": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "BARBELL",
+              "DUMBBELL",
+              "MACHINE",
+              "CABLE",
+              "SMITH_MACHINE",
+              "KETTLEBELL",
+              "MEDICINE_BALL",
+              "BODYWEIGHT",
+              "OTHER"
+            ]
           },
           "description": {
             "type": "string"

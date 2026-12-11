@@ -8,6 +8,7 @@ import SetRowView, { SetPatch, SetTableHeader } from "./SetRowView";
 import { SwipeableCard } from "../Card";
 import { AppText } from "../AppText";
 import { Button } from "../Button";
+import ProgressionIndicator from "./ProgressIndicator";
 
 interface ExerciseCardProps {
   exercise: StrengthSessionExerciseResponse;
@@ -49,9 +50,25 @@ export default function ExerciseCard({
       >
         <View style={{ flex: 1 }}>
           <AppText variant="title">{exercise.exerciseName}</AppText>
-          <AppText variant="caption">
-            {done}/{sets.length} done
-          </AppText>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+            <AppText variant="caption">
+              {done}/{sets.length} done
+            </AppText>
+
+            {(exercise.suggestionType === "DECREASE" ||
+              exercise.suggestionType === "INCREASE") && (
+              <ProgressionIndicator
+                type={exercise.suggestionType}
+                previousWeightKg={exercise.previousWeightKg ?? null}
+                suggestedWeightKg={
+                  exercise.sets?.reduce(
+                    (max, set) => Math.max(max, set.weightKg),
+                    0,
+                  ) ?? 0
+                }
+              />
+            )}
+          </View>
         </View>
         <Ionicons
           name={expanded ? "chevron-up" : "chevron-down"}

@@ -9,4 +9,14 @@ export type StrengthSessionExerciseResponse = {
   exerciseName: string;
   position: number;
   sets?: Array<StrengthSessionSetResponse>;
+  suggestionType?: StrengthSessionExerciseResponse.suggestionType;
+  previousWeightKg?: number;
 };
+export namespace StrengthSessionExerciseResponse {
+  export enum suggestionType {
+    INCREASE = "INCREASE",
+    DECREASE = "DECREASE",
+    MAINTAIN = "MAINTAIN",
+    NO_HISTORY = "NO_HISTORY",
+  }
+}
