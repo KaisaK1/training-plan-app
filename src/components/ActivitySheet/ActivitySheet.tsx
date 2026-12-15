@@ -98,18 +98,21 @@ export default function ActivitySheet({
                   </View>
                 );
               })}
-              <Button
-                title="Open full session"
-                fullWidth
-                onPress={() =>
-                  router.push({
-                    pathname: "/(tabs)/strength/session-details",
-                    params: {
-                      externalId: activity.strengthSessionExternalId,
-                    },
-                  })
-                }
-              />
+              <View style={{ marginTop: 20 }}>
+                <Button
+                    title="Open full session"
+                    fullWidth
+                    onPress={() => {
+                      onClose();
+                      router.push({
+                        pathname: "/(tabs)/strength/session-details",
+                        params: {
+                          externalId: activity.strengthSessionExternalId,
+                        },
+                      });
+                    }}
+                />
+              </View>
             </ScreenSection>
           )}
         </>
