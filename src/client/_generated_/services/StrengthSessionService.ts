@@ -4,11 +4,64 @@
 /* eslint-disable */
 import type { StrengthSessionResponse } from "../models/StrengthSessionResponse";
 import type { StrengthSessionSetResponse } from "../models/StrengthSessionSetResponse";
+import type { StrengthSessionUpdateRequest } from "../models/StrengthSessionUpdateRequest";
 import type { UpdateStrengthSetRequest } from "../models/UpdateStrengthSetRequest";
 import type { CancelablePromise } from "../core/CancelablePromise";
 import { OpenAPI } from "../core/OpenAPI";
 import { request as __request } from "../core/request";
 export class StrengthSessionService {
+  /**
+   * @param sessionExternalId
+   * @returns StrengthSessionResponse OK
+   * @throws ApiError
+   */
+  public static getStrengthSession(
+    sessionExternalId: string,
+  ): CancelablePromise<StrengthSessionResponse> {
+    return __request(OpenAPI, {
+      method: "GET",
+      url: "/api/strength-sessions/{sessionExternalId}",
+      path: {
+        sessionExternalId: sessionExternalId,
+      },
+    });
+  }
+  /**
+   * @param sessionExternalId
+   * @param requestBody
+   * @returns StrengthSessionResponse OK
+   * @throws ApiError
+   */
+  public static updateNotes(
+    sessionExternalId: string,
+    requestBody: StrengthSessionUpdateRequest,
+  ): CancelablePromise<StrengthSessionResponse> {
+    return __request(OpenAPI, {
+      method: "PUT",
+      url: "/api/strength-sessions/{sessionExternalId}",
+      path: {
+        sessionExternalId: sessionExternalId,
+      },
+      body: requestBody,
+      mediaType: "application/json",
+    });
+  }
+  /**
+   * @param sessionExternalId
+   * @returns any OK
+   * @throws ApiError
+   */
+  public static deleteSession(
+    sessionExternalId: string,
+  ): CancelablePromise<any> {
+    return __request(OpenAPI, {
+      method: "DELETE",
+      url: "/api/strength-sessions/{sessionExternalId}",
+      path: {
+        sessionExternalId: sessionExternalId,
+      },
+    });
+  }
   /**
    * @param strengthPlanExternalId
    * @returns StrengthSessionResponse OK
@@ -133,16 +186,37 @@ export class StrengthSessionService {
     });
   }
   /**
+   * @param strengthPlanExternalId
+   * @param limit
+   * @returns StrengthSessionResponse OK
+   * @throws ApiError
+   */
+  public static getRecentSessions(
+    strengthPlanExternalId: string,
+    limit: number = 5,
+  ): CancelablePromise<Array<StrengthSessionResponse>> {
+    return __request(OpenAPI, {
+      method: "GET",
+      url: "/api/strength-sessions/{strengthPlanExternalId}/recent",
+      path: {
+        strengthPlanExternalId: strengthPlanExternalId,
+      },
+      query: {
+        limit: limit,
+      },
+    });
+  }
+  /**
    * @param sessionExternalId
    * @returns StrengthSessionResponse OK
    * @throws ApiError
    */
-  public static getStrengthSession(
+  public static getStrengthSessionWithDetails(
     sessionExternalId: string,
   ): CancelablePromise<StrengthSessionResponse> {
     return __request(OpenAPI, {
       method: "GET",
-      url: "/api/strength-sessions/{sessionExternalId}",
+      url: "/api/strength-sessions/{sessionExternalId}/details",
       path: {
         sessionExternalId: sessionExternalId,
       },

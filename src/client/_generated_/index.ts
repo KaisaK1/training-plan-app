@@ -21,6 +21,7 @@ export type { StrengthPlanResponse } from "./models/StrengthPlanResponse";
 export { StrengthSessionExerciseResponse } from "./models/StrengthSessionExerciseResponse";
 export { StrengthSessionResponse } from "./models/StrengthSessionResponse";
 export type { StrengthSessionSetResponse } from "./models/StrengthSessionSetResponse";
+export type { StrengthSessionUpdateRequest } from "./models/StrengthSessionUpdateRequest";
 export type { UpdateStrengthSetRequest } from "./models/UpdateStrengthSetRequest";
 export type { WeeklySummaryResponse } from "./models/WeeklySummaryResponse";
 

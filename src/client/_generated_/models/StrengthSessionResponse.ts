@@ -11,6 +11,7 @@ export type StrengthSessionResponse = {
   startedAt: string;
   endedAt?: string;
   exercises?: Array<StrengthSessionExerciseResponse>;
+  notes?: string;
 };
 export namespace StrengthSessionResponse {
   export enum status {

@@ -8,4 +8,6 @@ export type StrengthSessionSetResponse = {
   weightKg: number;
   reps: number;
   completed: boolean;
+  previousWeightKg?: number;
+  previousReps?: number;
 };

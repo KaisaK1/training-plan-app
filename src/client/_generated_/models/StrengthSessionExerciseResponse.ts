@@ -8,6 +8,7 @@ export type StrengthSessionExerciseResponse = {
   exerciseExternalId: string;
   exerciseName: string;
   position: number;
+  muscleGroup?: string;
   sets?: Array<StrengthSessionSetResponse>;
   suggestionType?: StrengthSessionExerciseResponse.suggestionType;
   previousWeightKg?: number;

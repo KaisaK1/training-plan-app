@@ -18,6 +18,7 @@ export type ActivityResponse = {
   startTime: string;
   endTime?: string;
   exercises?: Array<StrengthSessionExerciseResponse>;
+  strengthSessionExternalId?: string;
 };
 export namespace ActivityResponse {
   export enum activityType {
