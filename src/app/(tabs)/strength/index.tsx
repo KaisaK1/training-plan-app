@@ -1,10 +1,6 @@
-import { View } from "react-native";
-import {
-  StrengthPlanResponse,
-  StrengthPlanService,
-  StrengthSessionService,
-} from "@/client";
-import { useAsyncAction, useFetch } from "@/hooks";
+import { Pressable, View } from "react-native";
+import { StrengthPlanResponse, StrengthPlanService } from "@/client";
+import { useFetch } from "@/hooks";
 import { useRouter } from "expo-router";
 import {
   AppText,
@@ -14,36 +10,16 @@ import {
   ScreenSection,
   EmptyState,
 } from "@/components";
-import { pluralize, confirmDestructive, withErrorAlert } from "@/utils";
+import { pluralize } from "@/utils";
+import { removePlan, useStartSession } from "@/actions";
 
 export default function StrengthScreen() {
   const router = useRouter();
+  const startSession = useStartSession();
 
   const { data: plans, refetch } = useFetch<StrengthPlanResponse[]>(
     () => StrengthPlanService.getStrengthPlans(),
     { refetchOnFocus: true },
-  );
-  const removePlan = (plan: StrengthPlanResponse) =>
-    confirmDestructive({
-      title: "Remove plan",
-      message: `"${plan.name}" will be removed from your workout plans.`,
-      onConfirm: withErrorAlert(async () => {
-        await StrengthPlanService.deactivateStrengthPlan(plan.externalId);
-        await refetch();
-      }, "Could not remove plan"),
-    });
-
-  const startSession = useAsyncAction(
-    async (plan: StrengthPlanResponse) => {
-      const session = await StrengthSessionService.startStrengthSession(
-        plan.externalId,
-      );
-      router.push({
-        pathname: "/(tabs)/strength/[externalId]",
-        params: { externalId: session.externalId },
-      });
-    },
-    { errorTitle: "Could not start workout" },
   );
 
   const activePlans = (plans ?? []).filter((plan) => plan.active);
@@ -62,35 +38,45 @@ export default function StrengthScreen() {
         )}
 
         {activePlans.map((plan) => (
-          <SwipeableCard
+          <Pressable
             key={plan.externalId}
-            actions={[
-              {
-                title: "Edit",
-                onPress: () =>
-                  router.push({
-                    pathname: "/(tabs)/strength/create-plan",
-                    params: { externalId: plan.externalId },
-                  }),
-              },
-              {
-                title: "Remove",
-                variant: "danger",
-                onPress: () => removePlan(plan),
-              },
-            ]}
+            onPress={() =>
+              router.push({
+                pathname: "/(tabs)/strength/details",
+                params: { externalId: plan.externalId },
+              })
+            }
           >
-            <View style={{ flex: 1 }}>
-              <AppText variant="heading">{plan.name}</AppText>
-              <AppText variant="caption">
-                {pluralize(plan.exercises?.length ?? 0, "exercise")}
-              </AppText>
-            </View>
-            <Button
-              title={plan.activeSessionExternalId ? "Continue" : "Start"}
-              onPress={() => startSession.run(plan)}
-            />
-          </SwipeableCard>
+            <SwipeableCard
+              key={plan.externalId}
+              actions={[
+                {
+                  title: "Edit",
+                  onPress: () =>
+                    router.push({
+                      pathname: "/(tabs)/strength/create-plan",
+                      params: { externalId: plan.externalId },
+                    }),
+                },
+                {
+                  title: "Remove",
+                  variant: "danger",
+                  onPress: () => removePlan(plan, refetch),
+                },
+              ]}
+            >
+              <View style={{ flex: 1 }}>
+                <AppText variant="heading">{plan.name}</AppText>
+                <AppText variant="caption">
+                  {pluralize(plan.exercises?.length ?? 0, "exercise")}
+                </AppText>
+              </View>
+              <Button
+                title={plan.activeSessionExternalId ? "Continue" : "Start"}
+                onPress={() => startSession.run(plan)}
+              />
+            </SwipeableCard>
+          </Pressable>
         ))}
 
         <Button

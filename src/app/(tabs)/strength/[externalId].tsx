@@ -20,7 +20,10 @@ export default function StrengthSessionScreen() {
   const finish = useAsyncAction(
     async () => {
       await session.finish();
-      router.replace("/strength");
+      router.replace({
+        pathname: "/strength/session-details",
+        params: { externalId },
+      });
     },
     { errorTitle: "Could not finish workout" },
   );
@@ -55,7 +58,7 @@ export default function StrengthSessionScreen() {
     >
       <ScreenSection gap={10}>
         {session.exercises
-          .toSorted((a, b) => a.position - b.position)
+          .sort((a, b) => a.position - b.position)
           .map((exercise, i) => (
             <ExerciseCard
               key={exercise.externalId}

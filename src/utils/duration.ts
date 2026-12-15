@@ -32,3 +32,17 @@ export const formatDuration = (seconds: number | undefined) => {
   if (m > 0) return `${m}m ${s.toString().padStart(2, "0")}s`;
   return `${s}s`;
 };
+
+export const calculateSessionDuration = (
+  startedAt?: string | null,
+  endedAt?: string | null,
+): string => {
+  if (!startedAt || !endedAt) return "";
+  const start = new Date(startedAt).getTime();
+  const end = new Date(endedAt).getTime();
+  const diffMs = end - start;
+
+  return Number.isNaN(diffMs) || diffMs < 0
+    ? ""
+    : formatDuration(diffMs / 1000);
+};

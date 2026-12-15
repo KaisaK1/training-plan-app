@@ -1,5 +1,4 @@
 export * from "./ExercisePicker";
-
 export * from "./ActivityCard";
 export * from "./ActivitySheet";
 export * from "./AddRaceSheet";
@@ -19,3 +18,6 @@ export * from "./Screen";
 export * from "./SportList";
 export * from "./Tabs";
 export * from "./ZoneDistribution";
+export * from "./Menu";
+export * from "./MuscleMap";
+export * from "./StatisticsCard";

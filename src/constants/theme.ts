@@ -39,4 +39,8 @@ export const Colors = {
   race: "#C58B00",
   raceBackground: "#F4E9C9",
   disabledText: "#8A8D91",
+  intensity1: "#FFE08A",
+  intensity2: "#FFB347",
+  intensity3: "#FF6B35",
+  intensity4: "#D7263D",
 } as const;

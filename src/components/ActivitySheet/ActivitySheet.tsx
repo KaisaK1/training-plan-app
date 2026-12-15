@@ -16,6 +16,8 @@ import { Badge } from "../Badge";
 import { ScreenSection } from "../Screen";
 import { ZoneDistribution } from "../ZoneDistribution";
 import { AppText } from "../AppText";
+import { Button } from "../Button";
+import { useRouter } from "expo-router";
 
 interface ActivitySheetProps {
   visible: boolean;
@@ -28,6 +30,7 @@ export default function ActivitySheet({
   activity,
   onClose,
 }: ActivitySheetProps) {
+  const router = useRouter();
   const sport = getSport(activity?.activityType);
   const hasTime = (s?: number[] | null) => !!s?.some((v) => v > 0);
 
@@ -95,6 +98,18 @@ export default function ActivitySheet({
                   </View>
                 );
               })}
+              <Button
+                title="Open full session"
+                fullWidth
+                onPress={() =>
+                  router.push({
+                    pathname: "/(tabs)/strength/session-details",
+                    params: {
+                      externalId: activity.strengthSessionExternalId,
+                    },
+                  })
+                }
+              />
             </ScreenSection>
           )}
         </>

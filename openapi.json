@@ -16,6 +16,92 @@
     }
   ],
   "paths": {
+    "/api/strength-sessions/{sessionExternalId}": {
+      "get": {
+        "tags": ["Strength session"],
+        "operationId": "getStrengthSession",
+        "parameters": [
+          {
+            "name": "sessionExternalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StrengthSessionResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["Strength session"],
+        "operationId": "updateNotes",
+        "parameters": [
+          {
+            "name": "sessionExternalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StrengthSessionUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StrengthSessionResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Strength session"],
+        "operationId": "deleteSession",
+        "parameters": [
+          {
+            "name": "sessionExternalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/strength-plans/{externalId}": {
       "get": {
         "tags": ["Strength plan"],
@@ -562,10 +648,52 @@
         }
       }
     },
-    "/api/strength-sessions/{sessionExternalId}": {
+    "/api/strength-sessions/{strengthPlanExternalId}/recent": {
       "get": {
         "tags": ["Strength session"],
-        "operationId": "getStrengthSession",
+        "operationId": "getRecentSessions",
+        "parameters": [
+          {
+            "name": "strengthPlanExternalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 5
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StrengthSessionResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/strength-sessions/{sessionExternalId}/details": {
+      "get": {
+        "tags": ["Strength session"],
+        "operationId": "getStrengthSessionWithDetails",
         "parameters": [
           {
             "name": "sessionExternalId",
@@ -685,6 +813,131 @@
   },
   "components": {
     "schemas": {
+      "StrengthSessionUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "notes": {
+            "type": "string"
+          }
+        }
+      },
+      "StrengthSessionExerciseResponse": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "exerciseExternalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "exerciseName": {
+            "type": "string"
+          },
+          "position": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "muscleGroup": {
+            "type": "string"
+          },
+          "sets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StrengthSessionSetResponse"
+            }
+          },
+          "suggestionType": {
+            "type": "string",
+            "enum": ["INCREASE", "DECREASE", "MAINTAIN", "NO_HISTORY"]
+          },
+          "previousWeightKg": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "exerciseExternalId",
+          "exerciseName",
+          "externalId",
+          "position"
+        ]
+      },
+      "StrengthSessionResponse": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "strengthPlanExternalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "planName": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["IN_PROGRESS", "COMPLETED", "CANCELED"]
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "exercises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StrengthSessionExerciseResponse"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "externalId",
+          "planName",
+          "startedAt",
+          "status",
+          "strengthPlanExternalId"
+        ]
+      },
+      "StrengthSessionSetResponse": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "setNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "weightKg": {
+            "type": "number"
+          },
+          "reps": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "previousWeightKg": {
+            "type": "number"
+          },
+          "previousReps": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": ["completed", "externalId", "reps", "setNumber", "weightKg"]
+      },
       "StrengthPlanExerciseRequest": {
         "type": "object",
         "properties": {
@@ -888,110 +1141,6 @@
           "status",
           "type"
         ]
-      },
-      "StrengthSessionExerciseResponse": {
-        "type": "object",
-        "properties": {
-          "externalId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "exerciseExternalId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "exerciseName": {
-            "type": "string"
-          },
-          "position": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "sets": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StrengthSessionSetResponse"
-            }
-          },
-          "suggestionType": {
-            "type": "string",
-            "enum": ["INCREASE", "DECREASE", "MAINTAIN", "NO_HISTORY"]
-          },
-          "previousWeightKg": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "exerciseExternalId",
-          "exerciseName",
-          "externalId",
-          "position"
-        ]
-      },
-      "StrengthSessionResponse": {
-        "type": "object",
-        "properties": {
-          "externalId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "strengthPlanExternalId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "planName": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string",
-            "enum": ["IN_PROGRESS", "COMPLETED", "CANCELED"]
-          },
-          "startedAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "endedAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "exercises": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StrengthSessionExerciseResponse"
-            }
-          }
-        },
-        "required": [
-          "externalId",
-          "planName",
-          "startedAt",
-          "status",
-          "strengthPlanExternalId"
-        ]
-      },
-      "StrengthSessionSetResponse": {
-        "type": "object",
-        "properties": {
-          "externalId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "setNumber": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "weightKg": {
-            "type": "number"
-          },
-          "reps": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "completed": {
-            "type": "boolean"
-          }
-        },
-        "required": ["completed", "externalId", "reps", "setNumber", "weightKg"]
       },
       "RaceCreateRequest": {
         "type": "object",
@@ -1217,6 +1366,10 @@
             "items": {
               "$ref": "#/components/schemas/StrengthSessionExerciseResponse"
             }
+          },
+          "strengthSessionExternalId": {
+            "type": "string",
+            "format": "uuid"
           }
         },
         "required": ["garminActivityId", "startTime"]

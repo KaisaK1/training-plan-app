@@ -18,7 +18,7 @@ const FONT_WEIGHTS = {
   bold: "700",
 } as const;
 
-type ColorName = "ink" | "textSecondary" | "error" | "text";
+type ColorName = "ink" | "textSecondary" | "error" | "text" | "success";
 
 const VARIANTS = {
   display: {
@@ -77,8 +77,13 @@ export default function AppText({
 }: AppTextProps) {
   const preset = VARIANTS[variant];
 
-  const resolveColor = (value: string) =>
-    value in Colors ? (Colors as Record<string, string>)[value] : value;
+  const resolveColor = (value: string) => {
+    if (value === "success") {
+      return Colors.badgeText;
+    }
+
+    return value in Colors ? (Colors as Record<string, string>)[value] : value;
+  };
 
   return (
     <Text
