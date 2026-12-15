@@ -17,12 +17,7 @@ export default function ScreenHeader({
     <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
       {left}
       <View style={{ flex: 1, minWidth: 0 }}>
-        <AppText
-          variant="display"
-          size="xl"
-          numberOfLines={1}
-          style={{ flex: 1 }}
-        >
+        <AppText variant="display" size="xl" numberOfLines={1}>
           {title}
         </AppText>
         {subtitle && (
