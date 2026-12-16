@@ -59,11 +59,13 @@ export default function DashboardScreen() {
     });
   };
 
-  const sports = Object.entries(stats?.secondsByType ?? {})
-    .map(([type, seconds]) => ({
+  const sports = Object.entries(stats?.typeSummary ?? {})
+    .map(([type, summary]) => ({
       key: type,
       label: Sports[type as ActivityResponse.activityType]?.label ?? type,
-      seconds,
+      seconds: summary.seconds ?? 0,
+      distance: summary.distance ?? 0,
+      count: summary.count ?? 0,
     }))
     .sort((a, b) => b.seconds - a.seconds);
 

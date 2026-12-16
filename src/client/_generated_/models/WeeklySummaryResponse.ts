@@ -2,8 +2,9 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
+import type { TypeSummary } from "./TypeSummary";
 export type WeeklySummaryResponse = {
   weekStart?: string;
   secondsInHrZone?: Array<number>;
-  secondsByType?: Record<string, number>;
+  typeSummary?: Record<string, TypeSummary>;
 };

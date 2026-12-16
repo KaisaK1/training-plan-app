@@ -1272,6 +1272,23 @@
           }
         }
       },
+      "TypeSummary": {
+        "type": "object",
+        "properties": {
+          "seconds": {
+            "type": "number",
+            "format": "double"
+          },
+          "distance": {
+            "type": "number",
+            "format": "double"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "WeeklySummaryResponse": {
         "type": "object",
         "properties": {
@@ -1286,11 +1303,10 @@
               "format": "double"
             }
           },
-          "secondsByType": {
+          "typeSummary": {
             "type": "object",
             "additionalProperties": {
-              "type": "number",
-              "format": "double"
+              "$ref": "#/components/schemas/TypeSummary"
             }
           }
         }

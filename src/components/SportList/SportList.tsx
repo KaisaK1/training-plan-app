@@ -7,6 +7,8 @@ interface Sport {
   key: string;
   label: string;
   seconds: number;
+  distance: number;
+  count: number;
 }
 
 export default function SportList({ sports }: { sports: Sport[] }) {
@@ -16,14 +18,21 @@ export default function SportList({ sports }: { sports: Sport[] }) {
     return <AppText variant="caption">No activities yet this week</AppText>;
   }
 
+  const formatDetail = (sport: Sport) => {
+    if (sport.label === "Strength") {
+      return `${sport.count} ${sport.count === 1 ? "session" : "sessions"}`;
+    }
+    return `${(sport.distance / 1000).toFixed(1)} km`;
+  };
+
   return (
     <View style={{ gap: 12 }}>
       {sports.map((sport) => (
         <View key={sport.key} style={{ gap: 5 }}>
           <View style={styles.header}>
             <AppText size="sm">{sport.label}</AppText>
-            <AppText size="sm" weight="bold">
-              {formatDuration(sport.seconds)}
+            <AppText variant="title" size="xs">
+              {formatDuration(sport.seconds)} / {formatDetail(sport)}
             </AppText>
           </View>
           <View style={styles.track}>

@@ -3,7 +3,7 @@ import { StyleProp, Text, TextProps, TextStyle } from "react-native";
 import { Colors } from "@/constants";
 
 const FONT_SIZES = {
-  xs: 12,
+  xs: 13,
   sm: 14,
   md: 15,
   lg: 18,
