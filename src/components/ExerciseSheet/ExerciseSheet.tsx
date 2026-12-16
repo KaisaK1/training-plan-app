@@ -10,6 +10,7 @@ interface ExerciseSheetProps {
   visible: boolean;
   exercise: ExerciseResponse | null;
   lastSessionWeightKg: number | null;
+  lastSessionReps: number | null;
   onClose: () => void;
 }
 
@@ -17,6 +18,7 @@ export default function ExerciseSheet({
   visible,
   exercise,
   lastSessionWeightKg,
+  lastSessionReps,
   onClose,
 }: ExerciseSheetProps) {
   return (
@@ -38,6 +40,11 @@ export default function ExerciseSheet({
                 value={
                   exercise?.prWeight != null ? `${exercise.prWeight} kg` : "-"
                 }
+                sub={
+                  exercise?.prReps != null
+                    ? `${exercise.prReps} reps`
+                    : undefined
+                }
               />
             )}
             {lastSessionWeightKg !== 0 && (
@@ -47,6 +54,11 @@ export default function ExerciseSheet({
                   lastSessionWeightKg != null
                     ? `${lastSessionWeightKg} kg`
                     : "-"
+                }
+                sub={
+                  lastSessionReps != null
+                    ? `${lastSessionReps} reps`
+                    : undefined
                 }
               />
             )}

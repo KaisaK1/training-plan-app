@@ -47,15 +47,18 @@ export default function PlanDetailsScreen() {
   const [lastSessionWeightKg, setLastSessionWeightKg] = useState<number | null>(
     null,
   );
+  const [lastSessionReps, setLastSessionReps] = useState<number | null>(null);
   const [exerciseSheetVisible, setExerciseSheetVisible] = useState(false);
 
   const handleExercisePress = (
     exercise: ExerciseResponse,
     lastWeight: number | null,
+    lastReps: number | null,
   ) => {
     setSelectedExercise(exercise);
     setLastSessionWeightKg(lastWeight);
     setExerciseSheetVisible(true);
+    setLastSessionReps(lastReps);
   };
 
   const handleExerciseSheetClose = () => {
@@ -184,6 +187,7 @@ export default function PlanDetailsScreen() {
                   handleExercisePress(
                     exercise.exercise,
                     history.lastSessionWeightKg,
+                    history.lastSessionReps,
                   )
                 }
               >
@@ -292,6 +296,7 @@ export default function PlanDetailsScreen() {
         visible={exerciseSheetVisible}
         exercise={selectedExercise}
         lastSessionWeightKg={lastSessionWeightKg}
+        lastSessionReps={lastSessionReps}
         onClose={handleExerciseSheetClose}
       />
     </>

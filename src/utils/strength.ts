@@ -100,6 +100,7 @@ export function getExerciseHistory(
   sessions: StrengthSessionResponse[],
 ): {
   lastSessionWeightKg: number | null;
+  lastSessionReps: number | null;
   lastSessionDate: string | null;
 } {
   const relevantSessions = sessions
@@ -119,6 +120,7 @@ export function getExerciseHistory(
   if (!lastSession) {
     return {
       lastSessionWeightKg: null,
+      lastSessionReps: null,
       lastSessionDate: null,
     };
   }
@@ -127,17 +129,17 @@ export function getExerciseHistory(
     (exercise) => exercise.exercise.externalId === exerciseExternalId,
   );
 
-  const heaviestWeight =
-    sessionExercise?.sets
-      ?.filter((set) => set.completed)
-      .reduce<number | null>(
-        (max, set) =>
-          max === null ? set.weightKg : Math.max(max, set.weightKg),
-        null,
-      ) ?? null;
+  const heaviestSet = sessionExercise?.sets
+    ?.filter((set) => set.completed)
+    .reduce<(typeof sessionExercise.sets)[number] | null>(
+      (heaviest, set) =>
+        heaviest === null || set.weightKg > heaviest.weightKg ? set : heaviest,
+      null,
+    );
 
   return {
-    lastSessionWeightKg: heaviestWeight,
+    lastSessionWeightKg: heaviestSet?.weightKg ?? null,
+    lastSessionReps: heaviestSet?.reps ?? null,
     lastSessionDate: lastSession.startedAt,
   };
 }
