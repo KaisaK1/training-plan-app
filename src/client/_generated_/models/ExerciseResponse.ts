@@ -8,6 +8,9 @@ export type ExerciseResponse = {
   muscleGroup?: string;
   equipment?: ExerciseResponse.equipment;
   description?: string;
+  prWeight?: number;
+  prReps?: number;
+  prAchievedAt?: string;
 };
 export namespace ExerciseResponse {
   export enum equipment {

@@ -36,28 +36,40 @@ export const parseMuscleGroups = (value?: string | null) =>
     .map((g) => g.trim())
     .filter(Boolean);
 
+export function calculateMuscleGroupSets(
+  muscleGroup?: string,
+  sets = 1,
+): Partial<Record<(typeof MUSCLE_GROUPS)[number], number>> {
+  const groupMap = new Map(
+    MUSCLE_GROUPS.map((group) => [group.toLowerCase(), group]),
+  );
+
+  const result: Partial<Record<(typeof MUSCLE_GROUPS)[number], number>> = {};
+
+  for (const group of muscleGroup?.split(",") ?? []) {
+    const normalizedGroup = groupMap.get(group.trim().toLowerCase());
+
+    if (normalizedGroup) {
+      result[normalizedGroup] = (result[normalizedGroup] ?? 0) + sets;
+    }
+  }
+
+  return result;
+}
+
 export function calculatePlanMuscleGroupSets(plan: StrengthPlanResponse) {
   const result = Object.fromEntries(
     MUSCLE_GROUPS.map((group) => [group, 0]),
   ) as Record<(typeof MUSCLE_GROUPS)[number], number>;
 
-  const groupMap = new Map(
-    MUSCLE_GROUPS.map((group) => [group.toLowerCase(), group]),
-  );
-
   for (const exercise of plan.exercises ?? []) {
-    if (!exercise.muscleGroup) continue;
+    const muscleGroups = calculateMuscleGroupSets(
+      exercise.exercise.muscleGroup,
+      exercise.sets ?? 0,
+    );
 
-    const muscleGroups = exercise.muscleGroup
-      .split(",")
-      .map((group) => group.trim().toLowerCase());
-
-    for (const group of muscleGroups) {
-      const normalizedGroup = groupMap.get(group);
-
-      if (normalizedGroup) {
-        result[normalizedGroup] += exercise.sets ?? 0;
-      }
+    for (const [group, sets] of Object.entries(muscleGroups)) {
+      result[group as keyof typeof result] += sets;
     }
   }
 
@@ -94,7 +106,7 @@ export function getExerciseHistory(
     .filter((session) => session.endedAt != null)
     .filter((session) =>
       session.exercises?.some(
-        (exercise) => exercise.exerciseExternalId === exerciseExternalId,
+        (exercise) => exercise.exercise.externalId === exerciseExternalId,
       ),
     )
     .sort(
@@ -112,7 +124,7 @@ export function getExerciseHistory(
   }
 
   const sessionExercise = lastSession.exercises?.find(
-    (exercise) => exercise.exerciseExternalId === exerciseExternalId,
+    (exercise) => exercise.exercise.externalId === exerciseExternalId,
   );
 
   const heaviestWeight =

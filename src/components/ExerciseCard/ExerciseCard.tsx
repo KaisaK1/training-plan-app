@@ -49,7 +49,7 @@ export default function ExerciseCard({
         accessibilityState={{ expanded }}
       >
         <View style={{ flex: 1 }}>
-          <AppText variant="title">{exercise.exerciseName}</AppText>
+          <AppText variant="title">{exercise.exercise.name}</AppText>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
             <AppText variant="caption">
               {done}/{sets.length} done

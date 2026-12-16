@@ -173,10 +173,12 @@ export default function SessionDetailsScreen() {
                     }}
                   >
                     <View style={{ flex: 1 }}>
-                      <AppText variant="title">{exercise.exerciseName}</AppText>
+                      <AppText variant="title">
+                        {exercise.exercise.name}
+                      </AppText>
 
                       <AppText variant="caption">
-                        {exercise.muscleGroup} ·{" "}
+                        {exercise.exercise.muscleGroup} ·{" "}
                         {exercise.sets?.filter((set) => set.completed).length ??
                           0}{" "}
                         sets

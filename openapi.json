@@ -821,6 +821,50 @@
           }
         }
       },
+      "ExerciseResponse": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "muscleGroup": {
+            "type": "string"
+          },
+          "equipment": {
+            "type": "string",
+            "enum": [
+              "BARBELL",
+              "DUMBBELL",
+              "MACHINE",
+              "CABLE",
+              "SMITH_MACHINE",
+              "KETTLEBELL",
+              "MEDICINE_BALL",
+              "BODYWEIGHT",
+              "OTHER"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "prWeight": {
+            "type": "number"
+          },
+          "prReps": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "prAchievedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": ["externalId", "name"]
+      },
       "StrengthSessionExerciseResponse": {
         "type": "object",
         "properties": {
@@ -828,19 +872,12 @@
             "type": "string",
             "format": "uuid"
           },
-          "exerciseExternalId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "exerciseName": {
-            "type": "string"
+          "exercise": {
+            "$ref": "#/components/schemas/ExerciseResponse"
           },
           "position": {
             "type": "integer",
             "format": "int32"
-          },
-          "muscleGroup": {
-            "type": "string"
           },
           "sets": {
             "type": "array",
@@ -856,12 +893,7 @@
             "type": "number"
           }
         },
-        "required": [
-          "exerciseExternalId",
-          "exerciseName",
-          "externalId",
-          "position"
-        ]
+        "required": ["exercise", "externalId", "position"]
       },
       "StrengthSessionResponse": {
         "type": "object",
@@ -993,12 +1025,8 @@
             "type": "string",
             "format": "uuid"
           },
-          "exerciseExternalId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string"
+          "exercise": {
+            "$ref": "#/components/schemas/ExerciseResponse"
           },
           "position": {
             "type": "integer",
@@ -1014,12 +1042,9 @@
           },
           "weightKg": {
             "type": "number"
-          },
-          "muscleGroup": {
-            "type": "string"
           }
         },
-        "required": ["exerciseExternalId", "externalId", "name", "reps", "sets"]
+        "required": ["exercise", "externalId", "reps", "sets"]
       },
       "StrengthPlanResponse": {
         "type": "object",
@@ -1223,39 +1248,6 @@
           }
         },
         "required": ["name"]
-      },
-      "ExerciseResponse": {
-        "type": "object",
-        "properties": {
-          "externalId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string"
-          },
-          "muscleGroup": {
-            "type": "string"
-          },
-          "equipment": {
-            "type": "string",
-            "enum": [
-              "BARBELL",
-              "DUMBBELL",
-              "MACHINE",
-              "CABLE",
-              "SMITH_MACHINE",
-              "KETTLEBELL",
-              "MEDICINE_BALL",
-              "BODYWEIGHT",
-              "OTHER"
-            ]
-          },
-          "description": {
-            "type": "string"
-          }
-        },
-        "required": ["externalId", "name"]
       },
       "UpdateStrengthSetRequest": {
         "type": "object",

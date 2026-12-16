@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 import {
   ScreenSection,
   Screen,
@@ -15,10 +15,12 @@ import {
   StatisticsCard,
   MenuButton,
   Badge,
+  ExerciseSheet,
 } from "@/components";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useFetch } from "@/hooks";
 import {
+  ExerciseResponse,
   StrengthPlanResponse,
   StrengthPlanService,
   StrengthSessionResponse,
@@ -40,6 +42,26 @@ export default function PlanDetailsScreen() {
   const startSession = useStartSession();
   const { externalId } = useLocalSearchParams<{ externalId: string }>();
   const [menuVisible, setMenuVisible] = useState(false);
+  const [selectedExercise, setSelectedExercise] =
+    useState<ExerciseResponse | null>(null);
+  const [lastSessionWeightKg, setLastSessionWeightKg] = useState<number | null>(
+    null,
+  );
+  const [exerciseSheetVisible, setExerciseSheetVisible] = useState(false);
+
+  const handleExercisePress = (
+    exercise: ExerciseResponse,
+    lastWeight: number | null,
+  ) => {
+    setSelectedExercise(exercise);
+    setLastSessionWeightKg(lastWeight);
+    setExerciseSheetVisible(true);
+  };
+
+  const handleExerciseSheetClose = () => {
+    setExerciseSheetVisible(false);
+    setSelectedExercise(null);
+  };
 
   const { data: plan, refetch } = useFetch<StrengthPlanResponse>(
     () => StrengthPlanService.getStrengthPlanByExternalId(externalId),
@@ -152,40 +174,50 @@ export default function PlanDetailsScreen() {
         >
           {plan.exercises?.map((exercise, i) => {
             const history = getExerciseHistory(
-              exercise.exerciseExternalId,
+              exercise.exercise.externalId,
               sessions ?? [],
             );
             return (
-              <Card key={exercise.externalId}>
-                <View style={{ alignItems: "center" }}>
-                  <Badge
-                    label={(i + 1).toString()}
-                    color={Colors.chip}
-                    textColor={Colors.ink}
-                  />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <AppText variant="title">{exercise.name}</AppText>
-                  <AppText variant="caption" size="xs">
-                    {exercise.muscleGroup}{" "}
-                    {history.lastSessionWeightKg != null &&
-                    history.lastSessionWeightKg > 0
-                      ? `· Last ${history.lastSessionWeightKg} kg`
-                      : null}
-                  </AppText>
-                </View>
-                <View style={{ alignItems: "flex-end" }}>
-                  <AppText variant="title">
-                    {exercise.sets} × {exercise.reps}
-                  </AppText>
+              <Pressable
+                key={exercise.externalId}
+                onPress={() =>
+                  handleExercisePress(
+                    exercise.exercise,
+                    history.lastSessionWeightKg,
+                  )
+                }
+              >
+                <Card>
+                  <View style={{ alignItems: "center" }}>
+                    <Badge
+                      label={(i + 1).toString()}
+                      color={Colors.chip}
+                      textColor={Colors.ink}
+                    />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <AppText variant="title">{exercise.exercise.name}</AppText>
+                    <AppText variant="caption" size="xs">
+                      {exercise.exercise.muscleGroup}{" "}
+                      {history.lastSessionWeightKg != null &&
+                      history.lastSessionWeightKg > 0
+                        ? `· Last ${history.lastSessionWeightKg} kg`
+                        : null}
+                    </AppText>
+                  </View>
+                  <View style={{ alignItems: "flex-end" }}>
+                    <AppText variant="title">
+                      {exercise.sets} × {exercise.reps}
+                    </AppText>
 
-                  <AppText variant="caption">
-                    {exercise.weightKg != null
-                      ? `${exercise.weightKg} kg`
-                      : null}
-                  </AppText>
-                </View>
-              </Card>
+                    <AppText variant="caption">
+                      {exercise.weightKg != null
+                        ? `${exercise.weightKg} kg`
+                        : null}
+                    </AppText>
+                  </View>
+                </Card>
+              </Pressable>
             );
           })}
         </ScreenSection>
@@ -255,6 +287,13 @@ export default function PlanDetailsScreen() {
           />
         </MenuGroup>
       </BottomSheet>
+
+      <ExerciseSheet
+        visible={exerciseSheetVisible}
+        exercise={selectedExercise}
+        lastSessionWeightKg={lastSessionWeightKg}
+        onClose={handleExerciseSheetClose}
+      />
     </>
   );
 }

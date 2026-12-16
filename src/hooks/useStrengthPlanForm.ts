@@ -24,7 +24,7 @@ type PlanExerciseResponse = StrengthPlanExerciseResponse & {
 const toDraft = (e: PlanExerciseResponse): PlanExerciseDraft => ({
   externalId: e.externalId,
   exerciseExternalId: e.exerciseExternalId,
-  name: e.name,
+  name: e.exercise.name,
   muscleGroup: e.muscleGroup ?? "",
   sets: e.sets,
   reps: e.reps,

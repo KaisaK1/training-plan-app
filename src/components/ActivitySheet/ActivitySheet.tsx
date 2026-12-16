@@ -77,7 +77,7 @@ export default function ActivitySheet({
                 const groups = groupSets(exercise.sets);
                 return (
                   <View
-                    key={`${exercise.exerciseName}-${i}`}
+                    key={`${exercise.exercise.name}-${i}`}
                     style={styles.exerciseRow}
                   >
                     <AppText
@@ -85,7 +85,7 @@ export default function ActivitySheet({
                       weight="medium"
                       style={styles.exerciseName}
                     >
-                      {exercise.exerciseName}
+                      {exercise.exercise.name}
                     </AppText>
 
                     <View style={styles.setsColumn}>

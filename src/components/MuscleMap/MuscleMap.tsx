@@ -36,6 +36,20 @@ const NEUTRAL_DATA: ExtendedBodyPart[] = NEUTRAL_PARTS.map((slug) => ({
   color: NEUTRAL_FILL,
 }));
 
+type Side = "front" | "back";
+const SIDE_GROUPS: Record<Side, (typeof MUSCLE_GROUPS)[number][]> = {
+  front: ["Chest", "Shoulders", "Biceps", "Forearms", "Quadriceps", "Core"],
+  back: [
+    "Back",
+    "Shoulders",
+    "Triceps",
+    "Forearms",
+    "Hamstrings",
+    "Glutes",
+    "Calves",
+  ],
+};
+
 const getIntensity = (sets: number): number => {
   if (sets <= 0) return 0;
   if (sets <= 3) return 1;
@@ -64,33 +78,30 @@ export default function MuscleMap({ muscleGroupSets }: MuscleMapProps) {
     },
   );
 
+  const trainedSides = (["front", "back"] as const).filter((side) =>
+    SIDE_GROUPS[side].some((group) => (muscleGroupSets[group] ?? 0) > 0),
+  );
+
+  const visibleSides: Side[] =
+    trainedSides.length > 0 ? trainedSides : ["front", "back"];
+
   const bodyData: ExtendedBodyPart[] = [...muscleData, ...NEUTRAL_DATA];
 
   return (
     <View style={styles.container}>
-      <View style={styles.body}>
-        <Body
-          data={bodyData}
-          side="front"
-          gender="male"
-          scale={0.7}
-          colors={INTENSITY_COLORS}
-          defaultFill={NEUTRAL_FILL}
-          border="none"
-        />
-      </View>
-
-      <View style={styles.body}>
-        <Body
-          data={bodyData}
-          side="back"
-          gender="male"
-          scale={0.7}
-          colors={INTENSITY_COLORS}
-          defaultFill={NEUTRAL_FILL}
-          border="none"
-        />
-      </View>
+      {visibleSides.map((side) => (
+        <View key={side} style={styles.body}>
+          <Body
+            data={bodyData}
+            side={side}
+            gender="male"
+            scale={0.7}
+            colors={INTENSITY_COLORS}
+            defaultFill={NEUTRAL_FILL}
+            border="none"
+          />
+        </View>
+      ))}
     </View>
   );
 }

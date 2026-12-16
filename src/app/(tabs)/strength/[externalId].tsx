@@ -99,7 +99,7 @@ export default function StrengthSessionScreen() {
 
       <ExercisePicker
         visible={picker.visible}
-        excludeIds={session.exercises.map((e) => e.exerciseExternalId)}
+        excludeIds={session.exercises.map((e) => e.exercise.externalId)}
         onClose={picker.close}
         onPick={session.addExercise}
       />

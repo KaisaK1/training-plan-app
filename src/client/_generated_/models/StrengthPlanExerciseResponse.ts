@@ -2,13 +2,12 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
+import type { ExerciseResponse } from "./ExerciseResponse";
 export type StrengthPlanExerciseResponse = {
   externalId: string;
-  exerciseExternalId: string;
-  name: string;
+  exercise: ExerciseResponse;
   position?: number;
   sets: number;
   reps: number;
   weightKg?: number;
-  muscleGroup?: string;
 };

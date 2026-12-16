@@ -74,7 +74,7 @@ export function useStrengthSession(sessionId: string) {
   const addSet = withErrorAlert(async (exercise: SessionExercise) => {
     const next = await StrengthSessionService.addSet(
       sessionId,
-      exercise.exerciseExternalId,
+      exercise.exercise.externalId,
     );
     updateExercise(exercise.externalId, (e) => ({
       ...e,
@@ -107,7 +107,7 @@ export function useStrengthSession(sessionId: string) {
   const removeExercise = withErrorAlert(async (exercise: SessionExercise) => {
     await StrengthSessionService.removeExerciseFromSession(
       sessionId,
-      exercise.exerciseExternalId,
+      exercise.exercise.externalId,
     );
     mutate(
       (prev) =>
