@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, StyleProp, View, ViewStyle } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { AppText } from "../AppText";
 import { Colors } from "@/constants";
@@ -17,6 +17,7 @@ interface SelectProps<T extends string> {
   options: SelectOption<T>[];
   onChange: (value: T) => void;
   disabled?: boolean;
+  style?: StyleProp<ViewStyle>;
 }
 
 export default function Select<T extends string>({
@@ -25,6 +26,7 @@ export default function Select<T extends string>({
   options,
   onChange,
   disabled,
+  style,
 }: SelectProps<T>) {
   const [open, setOpen] = useState(false);
   const selected = options.find((o) => o.value === value);
@@ -32,7 +34,7 @@ export default function Select<T extends string>({
   return (
     <FormField label={label}>
       <Pressable
-        style={[styles.box, styles.boxRow, disabled && styles.disabled]}
+        style={[styles.box, styles.boxRow, style, disabled && styles.disabled]}
         disabled={disabled}
         onPress={() => setOpen((o) => !o)}
         accessibilityRole="button"

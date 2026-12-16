@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Alert, StyleSheet, View } from "react-native";
-import { AppText, Button, Screen } from "@/components";
+import { AppText, Button, Card, Screen, ScreenSection } from "@/components";
 import { GarminService } from "@/client";
 import { Colors } from "@/constants";
+import { useRouter } from "expo-router";
 
 export default function ProfileScreen() {
   const [isSyncing, setIsSyncing] = useState(false);
+  const router = useRouter();
 
   const handleSync = async () => {
     if (isSyncing) return;
@@ -43,22 +45,48 @@ export default function ProfileScreen() {
         </View>
       </View>
 
-      <View style={styles.garminCard}>
-        <View style={styles.connectionHeader}>
-          <View style={styles.statusDot} />
-          <AppText size="lg" weight="bold" color="text">
-            Garmin Connect
-          </AppText>
-        </View>
+      <ScreenSection>
+        <Card direction="column">
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+            <View style={styles.statusDot} />
+            <AppText variant="heading">Garmin Connect</AppText>
+          </View>
+          <Button
+            title="Sync now"
+            loadingText="Syncing..."
+            loading={isSyncing}
+            onPress={handleSync}
+            fullWidth
+          />
+        </Card>
+      </ScreenSection>
 
-        <Button
-          title="Sync now"
-          loadingText="Syncing..."
-          loading={isSyncing}
-          onPress={handleSync}
-          fullWidth
-        />
-      </View>
+      <ScreenSection>
+        <Card
+          onPress={() =>
+            router.push({
+              pathname: "/(tabs)/profile/personal-records",
+            })
+          }
+        >
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              width: "100%",
+            }}
+          >
+            <AppText variant="heading" weight="medium">
+              Personal records
+            </AppText>
+
+            <AppText variant="heading" size="xl">
+              ›
+            </AppText>
+          </View>
+        </Card>
+      </ScreenSection>
     </Screen>
   );
 }
@@ -74,15 +102,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   profileInfo: { flex: 1, gap: 3 },
-  garminCard: {
-    backgroundColor: Colors.card,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 17,
-    padding: 16,
-    gap: 12,
-  },
-  connectionHeader: { flexDirection: "row", alignItems: "center", gap: 10 },
   statusDot: {
     width: 11,
     height: 11,

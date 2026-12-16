@@ -216,7 +216,7 @@ export default function PlanDetailsScreen() {
 
                     <AppText variant="caption">
                       {exercise.weightKg != null
-                        ? `${exercise.weightKg} kg`
+                        ? `Base ${exercise.weightKg} kg`
                         : null}
                     </AppText>
                   </View>
