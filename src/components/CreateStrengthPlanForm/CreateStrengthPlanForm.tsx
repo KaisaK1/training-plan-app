@@ -1,14 +1,6 @@
 import { useEffect } from "react";
 import { Controller, useFormState, useWatch } from "react-hook-form";
-import {
-  AppText,
-  Button,
-  ScreenSection,
-  PlanExerciseCard,
-  FormField,
-  TextField,
-  ExercisePicker,
-} from "@/components";
+import { AppText } from "../AppText";
 import { useForm, useSheet } from "@/hooks";
 import { ExerciseResponse, StrengthPlanResponse } from "@/client";
 import { pluralize } from "@/utils";
@@ -16,6 +8,11 @@ import {
   getStrengthPlanSchema,
   StrengthPlanFormData,
 } from "./strengthPlanSchema";
+import { FormField, TextField } from "../Form";
+import { ScreenSection } from "../Screen";
+import { PlanExerciseCard } from "../ExerciseCard";
+import { Button } from "../Button";
+import { ExercisePicker } from "../ExercisePicker";
 
 interface CreateStrengthPlanFormProps {
   saving?: boolean;

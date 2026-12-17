@@ -1,10 +1,12 @@
 import { ExerciseRequest } from "@/client";
-import { useState } from "react";
 import { ScrollView } from "react-native";
+import { Controller } from "react-hook-form";
 import { FormField, Select, TextField } from "../Form";
 import { MUSCLE_GROUPS } from "@/constants";
 import { Button } from "../Button";
 import ChipGroup from "./ChipGroup";
+import { useForm } from "@/hooks";
+import { exerciseSchema, ExerciseFormData } from "./exerciseSchema";
 
 interface ExerciseCreateFormProps {
   loading: boolean;
@@ -17,17 +19,18 @@ export default function ExerciseCreateForm({
   onSubmit,
   onCancel,
 }: ExerciseCreateFormProps) {
-  const [name, setName] = useState("");
-  const [groups, setGroups] = useState<string[]>([]);
-  const [equipment, setEquipment] = useState<ExerciseRequest.equipment>(
-    ExerciseRequest.equipment.BODYWEIGHT,
+  const { control, handleSubmit } = useForm<ExerciseFormData, ExerciseFormData>(
+    {
+      schema: exerciseSchema,
+      defaultValues: {
+        name: "",
+        muscleGroup: "",
+        equipment: ExerciseRequest.equipment.BODYWEIGHT,
+        description: "",
+      },
+      onSubmit: (values) => onSubmit(values),
+    },
   );
-  const [description, setDescription] = useState("");
-
-  const toggleGroup = (g: string) =>
-    setGroups((cur) =>
-      cur.includes(g) ? cur.filter((x) => x !== g) : [...cur, g],
-    );
 
   const equipmentOptions = [
     { value: ExerciseRequest.equipment.BARBELL, label: "Barbell" },
@@ -46,57 +49,95 @@ export default function ExerciseCreateForm({
       contentContainerStyle={{ gap: 18 }}
       keyboardShouldPersistTaps="handled"
     >
-      <FormField label="Exercise name *">
-        <TextField
-          value={name}
-          onChangeText={setName}
-          placeholder="e.g. Cable Fly"
-          autoFocus
-        />
-      </FormField>
-
-      <FormField
-        label="Muscle groups"
-        helper="Select all muscle groups involved in this exercise."
-      >
-        <ChipGroup
-          options={MUSCLE_GROUPS}
-          selected={groups}
-          onToggle={toggleGroup}
-        />
-      </FormField>
-
-      <Select
-        label="Equipment"
-        value={equipment}
-        options={[...equipmentOptions]}
-        onChange={setEquipment}
+      <Controller
+        control={control}
+        name="name"
+        render={({ field, fieldState }) => (
+          <FormField label="Exercise name" error={fieldState.error?.message}>
+            <TextField
+              value={field.value}
+              onChangeText={field.onChange}
+              onBlur={field.onBlur}
+              placeholder="e.g. Cable Fly"
+              autoFocus
+            />
+          </FormField>
+        )}
       />
 
-      <FormField label="Description">
-        <TextField
-          value={description}
-          onChangeText={setDescription}
-          placeholder="Describe how to perform the exercise..."
-          multiline
-          style={{ height: 110, paddingTop: 14, textAlignVertical: "top" }}
-        />
-      </FormField>
+      <Controller
+        control={control}
+        name="muscleGroup"
+        render={({ field, fieldState }) => {
+          const selected = field.value
+            ? field.value.split(", ").filter(Boolean)
+            : [];
+
+          const toggleGroup = (group: string) => {
+            const nextGroups = selected.includes(group)
+              ? selected.filter((item) => item !== group)
+              : [...selected, group];
+
+            field.onChange(nextGroups.join(", "));
+          };
+
+          return (
+            <FormField
+              label="Muscle groups"
+              helper="Select all muscle groups involved in this exercise."
+              error={fieldState.error?.message}
+            >
+              <ChipGroup
+                options={MUSCLE_GROUPS}
+                selected={selected}
+                onToggle={toggleGroup}
+              />
+            </FormField>
+          );
+        }}
+      />
+
+      <Controller
+        control={control}
+        name="equipment"
+        render={({ field }) => (
+          <Select
+            label="Equipment"
+            value={field.value}
+            options={[...equipmentOptions]}
+            onChange={field.onChange}
+          />
+        )}
+      />
+
+      <Controller
+        control={control}
+        name="description"
+        render={({ field }) => (
+          <FormField label="Description">
+            <TextField
+              value={field.value}
+              onChangeText={field.onChange}
+              onBlur={field.onBlur}
+              placeholder="Describe how to perform the exercise..."
+              multiline
+              style={{
+                height: 110,
+                paddingTop: 14,
+                textAlignVertical: "top",
+              }}
+            />
+          </FormField>
+        )}
+      />
 
       <Button
         title="Create exercise"
         fullWidth
         loading={loading}
-        disabled={!name.trim() || groups.length === 0}
-        onPress={() =>
-          onSubmit({
-            name: name.trim(),
-            muscleGroup: groups.join(", "),
-            equipment,
-            description: description.trim(),
-          })
-        }
+        onPress={handleSubmit}
       />
+
       <Button
         title="Back to library"
         variant="ghost"

@@ -1,5 +1,3 @@
-import { pad } from "@/utils/date";
-
 export type DurationParts = { hours: string; minutes: string; seconds: string };
 
 export const formatDuration = (seconds: number | undefined) => {
