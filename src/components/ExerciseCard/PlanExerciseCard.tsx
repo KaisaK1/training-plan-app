@@ -3,14 +3,14 @@ import { View } from "react-native";
 import { NumberField, FormField } from "../Form";
 import Stepper from "./Stepper";
 import { Colors } from "@/constants";
-import { PlanExerciseDraft } from "@/hooks";
 import { IconButton } from "../Button";
 import { styles } from "./ExerciseCard.styles";
 import { Card } from "../Card";
+import { StrengthPlanExerciseFormData } from "../CreateStrengthPlanForm";
 
 interface PlanExerciseCardProps {
-  exercise: PlanExerciseDraft;
-  onChange: (patch: Partial<PlanExerciseDraft>) => void;
+  exercise: StrengthPlanExerciseFormData;
+  onChange: (patch: Partial<StrengthPlanExerciseFormData>) => void;
   onRemove: () => void;
 }
 
@@ -43,8 +43,8 @@ export default function PlanExerciseCard({
           <FormField label="Sets">
             <Stepper
               label="sets"
-              value={exercise.sets}
-              onChange={(sets) => onChange({ sets })}
+              value={exercise.targetSets}
+              onChange={(targetSets) => onChange({ targetSets })}
             />
           </FormField>
         </View>
@@ -52,8 +52,8 @@ export default function PlanExerciseCard({
           <FormField label="Reps">
             <Stepper
               label="reps"
-              value={exercise.reps}
-              onChange={(reps) => onChange({ reps })}
+              value={exercise.targetReps}
+              onChange={(targetReps) => onChange({ targetReps })}
             />
           </FormField>
         </View>
@@ -62,8 +62,8 @@ export default function PlanExerciseCard({
       <FormField label="Weight (kg, optional)">
         <NumberField
           decimal
-          value={exercise.weightKg}
-          onChange={(weightKg) => onChange({ weightKg })}
+          value={exercise.targetWeightKg}
+          onChange={(targetWeightKg) => onChange({ targetWeightKg })}
           placeholder="Enter weight"
         />
       </FormField>

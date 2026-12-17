@@ -99,7 +99,6 @@ export default function AddRaceSheet({
               onChangeText={field.onChange}
               onBlur={field.onBlur}
               placeholder="e.g. Winter 10K"
-              maxLength={80}
             />
           </FormField>
         )}

@@ -22,3 +22,4 @@ export * from "./Menu";
 export * from "./MuscleMap";
 export * from "./StatisticsCard";
 export * from "./ExerciseSheet";
+export * from "./CreateStrengthPlanForm";

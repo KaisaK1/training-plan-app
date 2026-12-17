@@ -6,6 +6,7 @@ import {
 } from "@/client";
 import { useRouter } from "expo-router";
 import { confirmDestructive, withErrorAlert } from "@/utils";
+import { StrengthPlanFormData } from "@/components";
 
 export const useStartSession = () => {
   const router = useRouter();
@@ -40,3 +41,37 @@ export const removePlan = (
       onSuccess?.();
     }, "Could not remove plan"),
   });
+
+export function createStrengthPlan({
+  name,
+  exerciseRequests,
+}: StrengthPlanFormData) {
+  return StrengthPlanService.createStrengthPlan({
+    name,
+    exerciseRequests: exerciseRequests.map((exercise, index) => ({
+      externalId: exercise.externalId,
+      exerciseExternalId: exercise.exerciseExternalId,
+      targetSets: exercise.targetSets,
+      targetReps: exercise.targetReps,
+      targetWeightKg: exercise.targetWeightKg,
+      position: index,
+    })),
+  });
+}
+
+export function updateStrengthPlan(
+  planExternalId: string,
+  { name, exerciseRequests }: StrengthPlanFormData,
+) {
+  return StrengthPlanService.updateStrengthPlan(planExternalId, {
+    name,
+    exerciseRequests: exerciseRequests.map((exercise, index) => ({
+      externalId: exercise.externalId,
+      exerciseExternalId: exercise.exerciseExternalId,
+      targetSets: exercise.targetSets,
+      targetReps: exercise.targetReps,
+      targetWeightKg: exercise.targetWeightKg,
+      position: index,
+    })),
+  });
+}
