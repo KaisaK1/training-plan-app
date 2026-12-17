@@ -599,7 +599,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateStrengthSetRequest"
+                "$ref": "#/components/schemas/StrengthSetUpdateRequest"
               }
             }
           },
@@ -817,7 +817,9 @@
         "type": "object",
         "properties": {
           "notes": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 0
           }
         }
       },
@@ -983,27 +985,33 @@
           },
           "targetSets": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "minimum": 0
           },
           "targetReps": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "minimum": 0
           },
           "targetWeightKg": {
-            "type": "number"
+            "type": "number",
+            "minimum": 0
           },
           "position": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "minimum": 0
           }
         },
-        "required": ["exerciseExternalId"]
+        "required": ["exerciseExternalId", "targetReps", "targetSets"]
       },
       "StrengthPlanRequest": {
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "description": {
             "type": "string"
@@ -1076,7 +1084,9 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "date": {
             "type": "string",
@@ -1087,11 +1097,13 @@
             "enum": ["A", "B", "C"]
           },
           "distance": {
-            "type": "number"
+            "type": "number",
+            "minimum": 0
           },
           "goalTime": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "minimum": 0
           },
           "location": {
             "type": "string"
@@ -1171,7 +1183,9 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "date": {
             "type": "string",
@@ -1195,11 +1209,13 @@
             "enum": ["A", "B", "C"]
           },
           "distance": {
-            "type": "number"
+            "type": "number",
+            "minimum": 0
           },
           "goalTime": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "minimum": 0
           },
           "location": {
             "type": "string"
@@ -1224,10 +1240,14 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "muscleGroup": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "equipment": {
             "type": "string",
@@ -1249,15 +1269,17 @@
         },
         "required": ["name"]
       },
-      "UpdateStrengthSetRequest": {
+      "StrengthSetUpdateRequest": {
         "type": "object",
         "properties": {
           "weightKg": {
-            "type": "number"
+            "type": "number",
+            "minimum": 0
           },
           "reps": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "minimum": 0
           },
           "completed": {
             "type": "boolean"

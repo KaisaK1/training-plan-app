@@ -5,7 +5,7 @@
 import type { StrengthSessionResponse } from "../models/StrengthSessionResponse";
 import type { StrengthSessionSetResponse } from "../models/StrengthSessionSetResponse";
 import type { StrengthSessionUpdateRequest } from "../models/StrengthSessionUpdateRequest";
-import type { UpdateStrengthSetRequest } from "../models/UpdateStrengthSetRequest";
+import type { StrengthSetUpdateRequest } from "../models/StrengthSetUpdateRequest";
 import type { CancelablePromise } from "../core/CancelablePromise";
 import { OpenAPI } from "../core/OpenAPI";
 import { request as __request } from "../core/request";
@@ -173,7 +173,7 @@ export class StrengthSessionService {
    */
   public static updateSet(
     setExternalId: string,
-    requestBody: UpdateStrengthSetRequest,
+    requestBody: StrengthSetUpdateRequest,
   ): CancelablePromise<StrengthSessionSetResponse> {
     return __request(OpenAPI, {
       method: "PATCH",

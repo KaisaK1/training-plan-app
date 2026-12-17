@@ -5,8 +5,8 @@
 export type StrengthPlanExerciseRequest = {
   externalId?: string;
   exerciseExternalId: string;
-  targetSets?: number;
-  targetReps?: number;
+  targetSets: number;
+  targetReps: number;
   targetWeightKg?: number;
   position?: number;
 };

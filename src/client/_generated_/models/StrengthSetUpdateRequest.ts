@@ -2,7 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-export type UpdateStrengthSetRequest = {
+export type StrengthSetUpdateRequest = {
   weightKg?: number;
   reps?: number;
   completed?: boolean;
