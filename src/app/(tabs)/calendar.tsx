@@ -8,6 +8,7 @@ import {
   ActivityCard,
   RaceList,
   Navigator,
+  RaceFormData,
 } from "@/components";
 import {
   dateKey,
@@ -21,11 +22,11 @@ import {
 import {
   ActivityResponse,
   ActivityService,
-  RaceCreateRequest,
   RaceResponse,
   RaceService,
 } from "@/client";
 import { useAsyncAction, useCalendarMonth, useFetch, useSheet } from "@/hooks";
+import { createRace, updateRace } from "@/actions";
 
 export default function CalendarScreen() {
   const calendar = useCalendarMonth();
@@ -59,10 +60,9 @@ export default function CalendarScreen() {
   );
 
   const saveRace = useAsyncAction(
-    async (race: RaceCreateRequest) => {
-      if (raceSheet.item)
-        await RaceService.updateRace(raceSheet.item.externalId, race);
-      else await RaceService.createRace(race);
+    async (data: RaceFormData) => {
+      if (raceSheet.item) await updateRace(raceSheet.item.externalId, data);
+      else await createRace(data);
       raceSheet.close();
       await refetchRaces();
     },
@@ -156,8 +156,9 @@ export default function CalendarScreen() {
         onClose={activitySheet.close}
       />
       <AddRaceSheet
+        key={raceSheet.item?.externalId ?? "new"}
         visible={raceSheet.visible}
-        initial={raceSheet.item}
+        editableRace={raceSheet.item}
         saving={saveRace.loading}
         onClose={raceSheet.close}
         onSave={saveRace.run}

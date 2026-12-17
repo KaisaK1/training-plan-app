@@ -40,12 +40,6 @@ export const parseLocalDate = (value: string): Date => {
   return new Date(year, month - 1, day);
 };
 
-export const toLocalDateString = (d: string | Date) => {
-  const date = d instanceof Date ? d : parseLocalDate(d);
-
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-};
-
 export const startOfToday = () => {
   const d = new Date();
   return new Date(d.getFullYear(), d.getMonth(), d.getDate());
