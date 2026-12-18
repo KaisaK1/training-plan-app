@@ -1,5 +1,6 @@
 import { Colors } from "@/constants/theme";
 import { ActivityResponse } from "@/client";
+import type { ExtendedBodyPart } from "react-native-body-highlighter";
 
 export const Months = [
   "Jan",
@@ -61,16 +62,34 @@ export const RacePriorityColors = {
   C: { color: Colors.track, textColor: Colors.ink },
 } as const;
 
-export const MUSCLE_GROUPS = [
-  "Chest",
-  "Back",
-  "Shoulders",
-  "Biceps",
-  "Triceps",
-  "Forearms",
-  "Quadriceps",
-  "Hamstrings",
-  "Glutes",
-  "Calves",
-  "Core",
-] as const;
+export type Side = "front" | "back";
+const FRONT = ["front"] as const;
+const BACK = ["back"] as const;
+const BOTH = ["front", "back"] as const;
+
+export const MUSCLES = {
+  Chest: { category: "Chest", slug: "chest", sides: FRONT },
+  "Upper Back": { category: "Back", slug: "upper-back", sides: BACK },
+  "Lower Back": { category: "Back", slug: "lower-back", sides: BACK },
+  Trapezius: { category: "Back", slug: "trapezius", sides: BOTH },
+  Quadriceps: { category: "Legs", slug: "quadriceps", sides: FRONT },
+  Hamstrings: { category: "Legs", slug: "hamstring", sides: BACK },
+  Adductors: { category: "Legs", slug: "adductors", sides: BOTH },
+  Abductors: { category: "Legs", slug: "gluteal", sides: BACK },
+  Calves: { category: "Legs", slug: "calves", sides: BOTH },
+  Tibialis: { category: "Legs", slug: "tibialis", sides: FRONT },
+  Glutes: { category: "Glutes", slug: "gluteal", sides: BACK },
+  "Front Deltoids": { category: "Shoulders", slug: "deltoids", sides: BOTH },
+  "Rear Deltoids": { category: "Shoulders", slug: "deltoids", sides: BOTH },
+  Deltoids: { category: "Shoulders", slug: "deltoids", sides: BOTH },
+  Biceps: { category: "Biceps", slug: "biceps", sides: FRONT },
+  Triceps: { category: "Triceps", slug: "triceps", sides: BOTH },
+  Forearms: { category: "Forearms", slug: "forearm", sides: BOTH },
+  Abs: { category: "Core", slug: "abs", sides: FRONT },
+  Obliques: { category: "Core", slug: "obliques", sides: FRONT },
+} as const satisfies Record<
+  string,
+  { category: string; slug: ExtendedBodyPart["slug"]; sides: readonly Side[] }
+>;
+
+export const MUSCLE_GROUPS = Object.keys(MUSCLES) as (keyof typeof MUSCLES)[];

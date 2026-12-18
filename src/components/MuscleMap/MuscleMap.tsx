@@ -1,103 +1,72 @@
 import Body, { type ExtendedBodyPart } from "react-native-body-highlighter";
 import { View } from "react-native";
-import { Colors, MUSCLE_GROUPS } from "@/constants";
+import { Colors, MUSCLES, Side } from "@/constants";
 import { styles } from "./MuscleMap.styles";
 
 interface MuscleMapProps {
-  muscleGroupSets: Partial<Record<(typeof MUSCLE_GROUPS)[number], number>>;
+  muscleGroupSets: Partial<Record<keyof typeof MUSCLES, number>>;
 }
 
-const MUSCLE_MAP: Record<(typeof MUSCLE_GROUPS)[number], string[]> = {
-  Chest: ["chest"],
-  Back: ["upper-back", "lower-back", "trapezius"],
-  Shoulders: ["deltoids"],
-  Biceps: ["biceps"],
-  Triceps: ["triceps"],
-  Forearms: ["forearm"],
-  Quadriceps: ["quadriceps"],
-  Hamstrings: ["hamstring"],
-  Glutes: ["gluteal"],
-  Calves: ["calves"],
-  Core: ["abs", "obliques"],
-};
-
-const NEUTRAL_PARTS = ["neck", "adductors", "knees", "tibialis"] as const;
-
-const NEUTRAL_FILL = Colors.border;
+const SIDES: Side[] = ["front", "back"];
 const INTENSITY_COLORS = [
   Colors.intensity1,
   Colors.intensity2,
   Colors.intensity3,
   Colors.intensity4,
 ];
+const INTENSITY_THRESHOLDS = [0, 3, 6, 10];
+const STATIC_SLUGS: ExtendedBodyPart["slug"][] = ["knees", "neck", "hands", "feet", "ankles"];
+const NEUTRAL_SLUGS = [
+  ...new Set([
+    ...Object.values(MUSCLES).flatMap((m) => (m.slug ? [m.slug] : [])),
+    ...STATIC_SLUGS,
+  ]),
+];
 
-const NEUTRAL_DATA: ExtendedBodyPart[] = NEUTRAL_PARTS.map((slug) => ({
-  slug: slug as ExtendedBodyPart["slug"],
-  color: NEUTRAL_FILL,
-}));
-
-type Side = "front" | "back";
-const SIDE_GROUPS: Record<Side, (typeof MUSCLE_GROUPS)[number][]> = {
-  front: ["Chest", "Shoulders", "Biceps", "Forearms", "Quadriceps", "Core"],
-  back: [
-    "Back",
-    "Shoulders",
-    "Triceps",
-    "Forearms",
-    "Hamstrings",
-    "Glutes",
-    "Calves",
-  ],
-};
-
-const getIntensity = (sets: number): number => {
-  if (sets <= 0) return 0;
-  if (sets <= 3) return 1;
-  if (sets <= 6) return 2;
-  if (sets <= 10) return 3;
-  return 4;
-};
+const getIntensity = (sets: number) =>
+  INTENSITY_THRESHOLDS.filter((t) => sets > t).length;
 
 export default function MuscleMap({ muscleGroupSets }: MuscleMapProps) {
-  const muscleData: ExtendedBodyPart[] = Object.entries(MUSCLE_MAP).flatMap(
-    ([group, slugs]) => {
-      const sets = muscleGroupSets[group as keyof typeof muscleGroupSets] ?? 0;
-      const intensity = getIntensity(sets);
+  const setsBySlug = new Map<ExtendedBodyPart["slug"], number>();
+  const trainedSides = new Set<Side>();
 
-      return slugs.map((slug) =>
-        intensity === 0
-          ? ({
-              slug: slug as ExtendedBodyPart["slug"],
-              color: NEUTRAL_FILL,
-            } as ExtendedBodyPart)
-          : ({
-              slug: slug as ExtendedBodyPart["slug"],
-              intensity,
-            } as ExtendedBodyPart),
-      );
-    },
+  for (const [group, sets] of Object.entries(muscleGroupSets) as [
+    keyof typeof MUSCLES,
+    number,
+  ][]) {
+    if (sets <= 0) continue;
+    const { slug, sides } = MUSCLES[group];
+    if (!slug) continue;
+
+    setsBySlug.set(slug, (setsBySlug.get(slug) ?? 0) + sets);
+    sides.forEach((s) => trainedSides.add(s));
+  }
+
+  const neutralData: ExtendedBodyPart[] = NEUTRAL_SLUGS.filter(
+    (slug) => !setsBySlug.has(slug),
+  ).map((slug) => ({ slug, color: Colors.border }));
+
+  const trainedData: ExtendedBodyPart[] = [...setsBySlug].map(
+    ([slug, sets]) => ({ slug, intensity: getIntensity(sets) }),
   );
 
-  const trainedSides = (["front", "back"] as const).filter((side) =>
-    SIDE_GROUPS[side].some((group) => (muscleGroupSets[group] ?? 0) > 0),
-  );
+  const data = [...neutralData, ...trainedData];
 
-  const visibleSides: Side[] =
-    trainedSides.length > 0 ? trainedSides : ["front", "back"];
-
-  const bodyData: ExtendedBodyPart[] = [...muscleData, ...NEUTRAL_DATA];
+  const visibleSides = trainedSides.size
+    ? SIDES.filter((s) => trainedSides.has(s))
+    : SIDES;
 
   return (
     <View style={styles.container}>
       {visibleSides.map((side) => (
         <View key={side} style={styles.body}>
           <Body
-            data={bodyData}
+            data={data}
             side={side}
             gender="male"
             scale={0.7}
             colors={INTENSITY_COLORS}
-            defaultFill={NEUTRAL_FILL}
+            defaultFill={Colors.border}
             border="none"
           />
         </View>

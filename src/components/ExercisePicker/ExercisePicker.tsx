@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ExerciseRequest, ExerciseResponse, ExerciseService } from "@/client";
 import { useAsyncAction, useFetch } from "@/hooks";
 import { parseMuscleGroups } from "@/utils";
-import { MUSCLE_GROUPS } from "@/constants";
+import { MUSCLES } from "@/constants";
 import { SheetHeader } from "../BottomSheet";
 import { TextField } from "../Form";
 import ExerciseCreateForm from "./ExerciseCreateForm";
@@ -56,15 +56,23 @@ export default function ExercisePicker({
   );
 
   const query = search.trim().toLowerCase();
+  const categoryGroups = Object.entries(MUSCLES)
+    .filter(([, m]) => m.category === category)
+    .map(([name]) => name.toLowerCase());
+
   const exercises = (library ?? []).filter(
     (e) =>
       !excludeIds.includes(e.externalId) &&
       e.name.toLowerCase().includes(query) &&
       (category === "All" ||
-        parseMuscleGroups(e.muscleGroup).some(
-          (g) => g.toLowerCase() === category.toLowerCase(),
+        parseMuscleGroups(e.muscleGroup).some((g) =>
+          categoryGroups.includes(g.toLowerCase()),
         )),
   );
+
+  const categories = [
+    ...new Set(Object.values(MUSCLES).map((m) => m.category)),
+  ];
 
   return (
     <Modal
@@ -95,7 +103,7 @@ export default function ExercisePicker({
 
             <ChipGroup
               scrollable
-              options={["All", ...MUSCLE_GROUPS]}
+              options={["All", ...categories]}
               selected={[category]}
               onToggle={setCategory}
             />
