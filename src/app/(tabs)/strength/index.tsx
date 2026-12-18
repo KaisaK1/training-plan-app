@@ -42,7 +42,7 @@ export default function StrengthScreen() {
             key={plan.externalId}
             onPress={() =>
               router.push({
-                pathname: "/(tabs)/strength/details",
+                pathname: "/(tabs)/strength/plan-details",
                 params: { externalId: plan.externalId },
               })
             }
