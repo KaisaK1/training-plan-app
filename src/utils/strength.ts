@@ -77,23 +77,16 @@ export function calculatePlanMuscleGroupSets(plan: StrengthPlanResponse) {
 }
 
 export const calculateSessionVolume = (
-  session: StrengthSessionResponse,
-  mode: "current" | "previous" = "current",
+  exercises: StrengthSessionExerciseResponse[],
 ): number =>
-  (session.exercises ?? []).reduce((total, exercise) => {
-    const exerciseVolume = (exercise.sets ?? [])
-      .filter((set) => set.completed)
-      .reduce((sum, set) => {
-        if (mode === "previous") {
-          return set.previousWeightKg != null && set.previousReps != null
-            ? sum + set.previousWeightKg * set.previousReps
-            : sum;
-        }
-        return sum + Number(set.weightKg) * set.reps;
-      }, 0);
-
-    return total + exerciseVolume;
-  }, 0);
+  exercises.reduce(
+    (total, exercise) =>
+      total +
+      (exercise.sets ?? [])
+        .filter((set) => set.completed)
+        .reduce((sum, set) => sum + Number(set.weightKg) * set.reps, 0),
+    0,
+  );
 
 export function getExerciseHistory(
   exerciseExternalId: string,

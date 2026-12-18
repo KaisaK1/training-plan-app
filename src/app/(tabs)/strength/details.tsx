@@ -258,7 +258,7 @@ export default function PlanDetailsScreen() {
                 </View>
 
                 <AppText variant="caption" size="md">
-                  {`${calculateSessionVolume(session).toLocaleString()} kg`}
+                  {`${calculateSessionVolume(session.exercises ?? []).toLocaleString()} kg`}
                 </AppText>
 
                 <AppText variant="caption" size="lg" style={{ marginLeft: 8 }}>

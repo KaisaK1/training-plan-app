@@ -102,8 +102,10 @@ export default function SessionDetailsScreen() {
     return <AppText variant="caption">Could not load this session</AppText>;
   }
 
-  const currentVolume = calculateSessionVolume(session);
-  const previousVolume = calculateSessionVolume(session, "previous");
+  const currentVolume = calculateSessionVolume(session.exercises ?? []);
+  const previousVolume = calculateSessionVolume(
+    session.previousExercises ?? [],
+  );
   const volumePercentageChange =
     previousVolume > 0
       ? ((currentVolume - previousVolume) / previousVolume) * 100
@@ -136,7 +138,7 @@ export default function SessionDetailsScreen() {
 
             <StatisticsCard
               label="Volume"
-              value={`${calculateSessionVolume(session).toLocaleString()} kg`}
+              value={`${calculateSessionVolume(session.exercises ?? []).toLocaleString()} kg`}
               sub={
                 volumePercentageChange !== null && volumePercentageChange !== 0
                   ? `${volumePercentageChange > 0 ? "+" : ""}${volumePercentageChange.toFixed(1)}% vs last time`

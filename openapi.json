@@ -929,6 +929,12 @@
               "$ref": "#/components/schemas/StrengthSessionExerciseResponse"
             }
           },
+          "previousExercises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StrengthSessionExerciseResponse"
+            }
+          },
           "notes": {
             "type": "string"
           }
