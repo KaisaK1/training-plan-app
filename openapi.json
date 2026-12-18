@@ -648,6 +648,47 @@
         }
       }
     },
+    "/api/wellness/start/{startDate}/end/{endDate}": {
+      "get": {
+        "tags": ["Wellness"],
+        "operationId": "getWellnessData",
+        "parameters": [
+          {
+            "name": "startDate",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WellnessResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/strength-sessions/{strengthPlanExternalId}/recent": {
       "get": {
         "tags": ["Strength session"],
@@ -1291,6 +1332,38 @@
             "type": "boolean"
           }
         }
+      },
+      "WellnessResponse": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "restingHeartRate": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hrvOvernightAvg": {
+            "type": "number"
+          },
+          "hrvStatus": {
+            "type": "string"
+          },
+          "sleepSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "stressAvg": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "steps": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": ["date"]
       },
       "TypeSummary": {
         "type": "object",

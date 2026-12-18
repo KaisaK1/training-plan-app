@@ -15,7 +15,13 @@ const INTENSITY_COLORS = [
   Colors.intensity4,
 ];
 const INTENSITY_THRESHOLDS = [0, 3, 6, 10];
-const STATIC_SLUGS: ExtendedBodyPart["slug"][] = ["knees", "neck", "hands", "feet", "ankles"];
+const STATIC_SLUGS: ExtendedBodyPart["slug"][] = [
+  "knees",
+  "neck",
+  "hands",
+  "feet",
+  "ankles",
+];
 const NEUTRAL_SLUGS = [
   ...new Set([
     ...Object.values(MUSCLES).flatMap((m) => (m.slug ? [m.slug] : [])),

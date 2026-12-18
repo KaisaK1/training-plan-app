@@ -25,6 +25,7 @@ export type { StrengthSessionUpdateRequest } from "./models/StrengthSessionUpdat
 export type { StrengthSetUpdateRequest } from "./models/StrengthSetUpdateRequest";
 export type { TypeSummary } from "./models/TypeSummary";
 export type { WeeklySummaryResponse } from "./models/WeeklySummaryResponse";
+export type { WellnessResponse } from "./models/WellnessResponse";
 
 export { ActivityService } from "./services/ActivityService";
 export { ExerciseService } from "./services/ExerciseService";
@@ -32,3 +33,4 @@ export { GarminService } from "./services/GarminService";
 export { RaceService } from "./services/RaceService";
 export { StrengthPlanService } from "./services/StrengthPlanService";
 export { StrengthSessionService } from "./services/StrengthSessionService";
+export { WellnessService } from "./services/WellnessService";

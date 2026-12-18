@@ -43,4 +43,6 @@ export const Colors = {
   intensity2: "#FFB347",
   intensity3: "#FF6B35",
   intensity4: "#D7263D",
+  warning: "#F6E3C6",
+  warningText: "#7A4A00",
 } as const;

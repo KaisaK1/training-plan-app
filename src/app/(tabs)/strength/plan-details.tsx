@@ -16,6 +16,8 @@ import {
   MenuButton,
   Badge,
   ExerciseSheet,
+  EmptyState,
+  NavigationCard,
 } from "@/components";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useFetch } from "@/hooks";
@@ -228,43 +230,29 @@ export default function PlanDetailsScreen() {
 
         <ScreenSection title="Recent sessions">
           {sessions === null || sessions.length === 0 ? (
-            <AppText size="sm" variant="caption">
-              No sessions yet. Start one to see your history here.
-            </AppText>
+            <EmptyState
+              title="No sessions yet."
+              message="Start one to see your history here."
+            />
           ) : (
             sessions.map((session) => (
-              <Card
+              <NavigationCard
                 key={session.externalId}
+                title={formatDayLabel(parseLocalDate(session.startedAt), {
+                  weekday: "long",
+                })}
+                caption={calculateSessionDuration(
+                  session.startedAt,
+                  session.endedAt,
+                )}
+                value={`${calculateSessionVolume(session.exercises ?? []).toLocaleString()} kg`}
                 onPress={() =>
                   router.push({
                     pathname: "/(tabs)/strength/session-details",
                     params: { externalId: session.externalId },
                   })
                 }
-              >
-                <View style={{ flex: 1 }}>
-                  <AppText variant="title">
-                    {formatDayLabel(parseLocalDate(session.startedAt), {
-                      weekday: "long",
-                    })}
-                  </AppText>
-
-                  <AppText variant="caption">
-                    {calculateSessionDuration(
-                      session.startedAt,
-                      session.endedAt,
-                    )}
-                  </AppText>
-                </View>
-
-                <AppText variant="caption" size="md">
-                  {`${calculateSessionVolume(session.exercises ?? []).toLocaleString()} kg`}
-                </AppText>
-
-                <AppText variant="caption" size="lg" style={{ marginLeft: 8 }}>
-                  ›
-                </AppText>
-              </Card>
+              />
             ))
           )}
         </ScreenSection>

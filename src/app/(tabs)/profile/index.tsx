@@ -1,13 +1,45 @@
 import { useState } from "react";
 import { Alert, StyleSheet, View } from "react-native";
-import { AppText, Button, Card, Screen, ScreenSection } from "@/components";
-import { GarminService } from "@/client";
-import { Colors } from "@/constants";
 import { useRouter } from "expo-router";
+import {
+  AppText,
+  Button,
+  Card,
+  NavigationCard,
+  Screen,
+  ScreenSection,
+} from "@/components";
+import { GarminService, WellnessResponse, WellnessService } from "@/client";
+import { Colors } from "@/constants";
+import { useFetch } from "@/hooks";
+import { formatSleep, getDateRange, lastValue } from "@/utils";
 
 export default function ProfileScreen() {
   const [isSyncing, setIsSyncing] = useState(false);
   const router = useRouter();
+  const { startDate, endDate } = getDateRange(7);
+
+  const { data: health, refetch: refetchHealth } = useFetch<WellnessResponse[]>(
+    () => WellnessService.getWellnessData(startDate, endDate),
+    {
+      key: `${startDate}-${endDate}`,
+      refetchOnFocus: true,
+    },
+  );
+
+  const healthCaption = (() => {
+    if (!health) return undefined;
+    const rhr = lastValue(health.map((d) => d.restingHeartRate));
+    const hrv = lastValue(health.map((d) => d.hrvOvernightAvg));
+    const sleep = lastValue(health.map((d) => d.sleepSeconds));
+    const parts = [
+      rhr != null ? `RHR ${rhr} bpm` : null,
+      hrv != null ? `HRV ${hrv} ms` : null,
+      sleep != null ? `Sleep ${formatSleep(sleep)}` : null,
+    ].filter((part): part is string => part != null);
+
+    return parts.length ? parts.join(" · ") : undefined;
+  })();
 
   const handleSync = async () => {
     if (isSyncing) return;
@@ -15,6 +47,7 @@ export default function ProfileScreen() {
     try {
       setIsSyncing(true);
       await GarminService.syncGarminData();
+      await refetchHealth();
       Alert.alert(
         "Sync successful",
         "Garmin Connect data has been synchronized.",
@@ -31,7 +64,7 @@ export default function ProfileScreen() {
   };
 
   return (
-    <Screen>
+    <Screen onRefresh={refetchHealth}>
       <View style={styles.profileHeader}>
         <View style={styles.avatar}>
           <AppText size="xl" weight="bold" color="white">
@@ -61,31 +94,29 @@ export default function ProfileScreen() {
         </Card>
       </ScreenSection>
 
-      <ScreenSection>
-        <Card
+      <ScreenSection title="Progress" gap={10}>
+        <NavigationCard
+          title="Personal records"
           onPress={() =>
             router.push({
               pathname: "/(tabs)/profile/personal-records",
             })
           }
-        >
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "space-between",
-              width: "100%",
-            }}
-          >
-            <AppText variant="heading" weight="medium">
-              Personal records
-            </AppText>
+        />
 
-            <AppText variant="heading" size="xl">
-              ›
-            </AppText>
-          </View>
-        </Card>
+        <NavigationCard
+          title="Health trends"
+          caption={
+            health
+              ? (healthCaption ?? "No health data available")
+              : undefined
+          }
+          onPress={() =>
+            router.push({
+              pathname: "/(tabs)/profile/health-trends",
+            })
+          }
+        />
       </ScreenSection>
     </Screen>
   );

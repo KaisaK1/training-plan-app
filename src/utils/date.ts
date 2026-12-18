@@ -67,7 +67,7 @@ export const formatDayLabel = (
   opts: { weekday?: "short" | "long"; year?: boolean } = {},
 ) =>
   date.toLocaleDateString("en-US", {
-    weekday: opts.weekday ?? "short",
+    ...(opts.weekday && { weekday: opts.weekday }),
     month: "short",
     day: "numeric",
     year: opts.year ? "numeric" : undefined,

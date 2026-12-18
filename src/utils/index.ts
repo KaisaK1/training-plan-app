@@ -8,3 +8,4 @@ export * from "./race";
 export * from "./strength";
 export * from "./time";
 export * from "./text";
+export * from "./health";
