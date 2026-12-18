@@ -35,6 +35,7 @@ export default function ProgressChart({
             tooltipWidth={104}
             gap={4}
             barRadius={4}
+            onOutsidePress={() => setSelected(null)}
             onBarPress={(index) =>
               setSelected((current) => (current === index ? null : index))
             }

@@ -120,6 +120,25 @@ export default function HealthTrendsScreen() {
                 values={rhr}
                 color={Colors.error}
                 height={CHART_HEIGHT}
+                tooltipWidth={100}
+                renderTooltip={(index, value) => (
+                  <View
+                    style={{
+                      backgroundColor: Colors.ink,
+                      borderRadius: 8,
+                      paddingHorizontal: 10,
+                      paddingVertical: 6,
+                    }}
+                  >
+                    <AppText size="xs" color="white">
+                      {formatDayLabel(parseLocalDate(days[index].date))}
+                    </AppText>
+
+                    <AppText size="sm" weight="bold" color="white">
+                      {value} bpm
+                    </AppText>
+                  </View>
+                )}
               />
             </MetricCard>
 
@@ -140,6 +159,25 @@ export default function HealthTrendsScreen() {
                 values={hrv}
                 color={Colors.badgeText}
                 height={CHART_HEIGHT}
+                tooltipWidth={100}
+                renderTooltip={(index, value) => (
+                  <View
+                    style={{
+                      backgroundColor: Colors.ink,
+                      borderRadius: 8,
+                      paddingHorizontal: 10,
+                      paddingVertical: 6,
+                    }}
+                  >
+                    <AppText size="xs" color="white">
+                      {formatDayLabel(parseLocalDate(days[index].date))}
+                    </AppText>
+
+                    <AppText size="sm" weight="bold" color="white">
+                      {value.toFixed()} ms
+                    </AppText>
+                  </View>
+                )}
               />
             </MetricCard>
 
@@ -165,6 +203,7 @@ export default function HealthTrendsScreen() {
                 maxScale={9}
                 selectedIndex={selectedSleep}
                 tooltipWidth={80}
+                onOutsidePress={() => setSelectedSleep(null)}
                 onBarPress={(index) => {
                   setSelectedSleep((current) =>
                     current === index ? null : index,

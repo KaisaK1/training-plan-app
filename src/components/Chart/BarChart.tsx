@@ -19,6 +19,7 @@ interface BarChartProps {
   };
   selectedIndex?: number | null;
   onBarPress?: (index: number, value: number) => void;
+  onOutsidePress?: () => void;
   getBarColor?: (index: number, value: number) => string;
   getBarOpacity?: (index: number) => number;
   renderTooltip?: (index: number, value: number) => ReactNode;
@@ -36,6 +37,7 @@ export default function BarChart({
   thresholds,
   selectedIndex,
   onBarPress,
+  onOutsidePress,
   getBarColor,
   getBarOpacity,
   renderTooltip,
@@ -54,7 +56,7 @@ export default function BarChart({
       : 0;
 
   const tooltipLeft =
-    selectedIndex !== null && selectedIndex !== undefined && slotWidth > 0
+    selectedIndex != null && slotWidth > 0
       ? Math.min(
           Math.max(
             selectedIndex * (slotWidth + gap) +
@@ -81,13 +83,27 @@ export default function BarChart({
   const selectedValue = selectedIndex != null ? values[selectedIndex] : null;
 
   return (
-    <View>
+    <View style={{ position: "relative" }}>
+      <Pressable
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          zIndex: 0,
+        }}
+        onPress={onOutsidePress}
+      />
+
       {renderTooltip && (
         <View
+          pointerEvents="none"
           style={{
             height: 44,
             width,
             position: "relative",
+            zIndex: 1,
           }}
         >
           {selectedIndex != null && selectedValue != null && (
@@ -113,11 +129,15 @@ export default function BarChart({
           flexDirection: "row",
           alignItems: "flex-end",
           gap,
+          position: "relative",
+          zIndex: 1,
         }}
       >
         {values.map((value, index) => {
           if (value == null) {
-            return <View key={index} style={{ flex: 1 }} />;
+            return (
+              <View key={index} pointerEvents="none" style={{ flex: 1 }} />
+            );
           }
 
           const normalized = Math.max(

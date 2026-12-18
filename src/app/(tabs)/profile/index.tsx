@@ -106,11 +106,7 @@ export default function ProfileScreen() {
 
         <NavigationCard
           title="Health trends"
-          caption={
-            health
-              ? (healthCaption ?? "No health data available")
-              : undefined
-          }
+          caption={health ? healthCaption : undefined}
           onPress={() =>
             router.push({
               pathname: "/(tabs)/profile/health-trends",
